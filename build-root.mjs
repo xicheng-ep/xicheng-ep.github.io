@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Standalone zero-dependency builder for host-root GitHub Pages flagship portal:
- * https://xicheng02310-wq.github.io/
+ * https://xicheng-ep.github.io/
  *
  * Emits into ./dist:
  *   - index.html  (Flagship Industrial B2B Engineering Portal + valid anti-PBN JSON-LD)
