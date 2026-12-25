@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.2.0",
+  "schemaVersion": "2.0.0",
   "owner": "xicheng-ep",
   "repo": "xicheng-ep.github.io",
   "origin": "https://xicheng-ep.github.io",
@@ -9,21 +9,21 @@
     "name": "XICHENG EP LTD — Open Industrial Engineering Standards Directory",
     "shortName": "XICHENG EP",
     "navTagline": "Engineering Standards",
-    "heroEyebrow": "XICHENG EP LTD · OPEN ENGINEERING REGISTRY",
+    "heroEyebrow": "XICHENG EP LTD · Open Engineering Standards Registry",
     "heroTitle": "Industrial Corrosion-Resistant Engineering & Compliance Standards",
-    "tagline": "Open-access design specifications, 10-region acid-gas stack limits, DVS 2205/2207 fabrication rules, and zero-login engineering calculators maintained by XICHENG EP LTD (plastic-xc.com).",
+    "tagline": "Open-access emission limits across 10 jurisdictions, DVS 2205/2207 thermoplastic fabrication rules, ASHRAE 110 laboratory exhaust specs, and zero-login engineering calculators maintained by XICHENG EP LTD (plastic-xc.com).",
     "description": "Zero-login open engineering reference directory maintained by XICHENG EP LTD (Flagship Main Site: plastic-xc.com; founded 2009), hosting 4 specialized engineering hubs covering thermoplastic fabrication, 10-region acid-gas & VOC stack limits (incl. Vietnam MONRE QCVN 19:2024), ASHRAE 110/EN 14175 lab exhaust, and DVS 2205 pickling & chemical tanks.",
     "license": "CC-BY-4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "accentColor": "#0284c7"
+    "accentColor": "#0056A3"
   },
   "heroMedia": {
     "path": "/assets/media/manufacturing-base-aerial.webp",
     "width": 1280,
     "height": 720,
-    "badge": "DIRECT OEM · EST. 2009",
-    "title": "XICHENG EP Manufacturing Network",
-    "caption": "4 China Production Bases · 30+ Factories · 2 Vietnam Branches",
+    "figCode": "Fig. 01",
+    "title": "XICHENG EP LTD Direct OEM Production Base & Export Yard",
+    "caption": "4 China Production Bases · 30+ Subsidiary Factories · 2 Vietnam Overseas Branches (Est. 2009)",
     "alt": "Aerial view of the XICHENG EP LTD industrial thermoplastic manufacturing base and export dispatch yard"
   },
   "kpis": [
@@ -53,10 +53,10 @@
     },
     "manufacturingSummary": "4 Major China Production Bases + 30+ China Subsidiary Factories across 20+ Provinces + 2 Overseas Branches in Vietnam",
     "majorChinaBases": [
-      { "city": "Shaoguan", "province": "Guangdong", "country": "CN" },
-      { "city": "Kunshan (Suzhou)", "province": "Jiangsu", "country": "CN" },
-      { "city": "Hai'an (Nantong)", "province": "Jiangsu", "country": "CN" },
-      { "city": "Mingguang (Chuzhou)", "province": "Anhui", "country": "CN" }
+      { "city": "Shaoguan", "province": "Guangdong", "country": "CN", "role": "South China core fabrication base" },
+      { "city": "Kunshan (Suzhou)", "province": "Jiangsu", "country": "CN", "role": "East China core fabrication base" },
+      { "city": "Hai'an (Nantong)", "province": "Jiangsu", "country": "CN", "role": "East China core fabrication base" },
+      { "city": "Mingguang (Chuzhou)", "province": "Anhui", "country": "CN", "role": "East/Central China sheet & vessel base" }
     ],
     "regionalChinaCenters": ["Chengdu (Sichuan)", "Ganzhou (Jiangxi)"],
     "overseasBranches": [
@@ -76,17 +76,20 @@
         "address": "Ho Chi Minh City, Vietnam"
       }
     ],
-    "trackRecord": "2,600+ systems delivered to 60+ countries · 15–30 working days standard lead time · 11 active certifications (CE ×4, ISO 9001, ISO 14001, Material Test Reports ×4)"
+    "trackRecord": "2,600+ systems delivered to 60+ countries · 15–30 working days standard lead time · 11 active certifications (CE ×4, ISO 9001, ISO 14001, Material Test Reports ×4, RoHS/UL94 V-0)"
   },
   "activeHubs": [
     {
       "id": "hub-plastic-xc",
+      "indexCode": "01",
       "repo": "thermoplastic-fabrication-standards-hub",
       "name": "Thermoplastic Fabrication & Full-Line Engineering Standards",
       "division": "XICHENG EP LTD — Flagship Division",
       "domainLabel": "plastic-xc.com",
-      "badge": "FLAGSHIP FULL-LINE HUB",
-      "accent": "#0f5f73",
+      "image": "/assets/media/thermoplastic-extrusion-welding-workshop.webp",
+      "imageWidth": 1200,
+      "imageHeight": 900,
+      "imageAlt": "Workshop fabrication of a ribbed PP-H chemical process vessel showing thermoplastic extrusion welding and external structural stiffeners",
       "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/",
       "standardsUrl": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/standards/",
       "llmsTxtUrl": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/llms.txt",
@@ -97,17 +100,20 @@
       "repoUrl": "https://github.com/xicheng-ep/thermoplastic-fabrication-standards-hub",
       "shortSummary": "DVS 2207 extrusion welding rules, 7 corrosion-resistant polymer matrices (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DIN/ANSI/JIS flanges, and a 3-mode fabrication calculator.",
       "summary": "Flagship full-line thermoplastic fabrication hub: DVS 2207 welding parameters, 7 corrosion-resistant materials (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DIN/ANSI/JIS flanges, packing Fp data, 12 OEM benchmarks, and 3-mode fabrication calculator.",
-      "chips": ["7 Polymers & DVS 2207", "DIN / ANSI / JIS Flanges", "3-Mode Calculator"],
+      "specLine": "7 Polymers · DVS 2207 · DIN/ANSI/JIS Flanges · 3-Mode Calc",
       "lastUpdated": "2026-12-25"
     },
     {
       "id": "hub-air-emissions",
+      "indexCode": "02",
       "repo": "industrial-emissions-compliance-hub",
       "name": "Industrial Emissions Compliance & Wet Scrubber Reference",
       "division": "XICHENG EP LTD — Air Emissions",
       "domainLabel": "air-emissions.com",
-      "badge": "10-REGION STACK LIMITS",
-      "accent": "#0d6e5b",
+      "image": "/assets/media/rooftop-multi-train-scrubber-installation.webp",
+      "imageWidth": 1344,
+      "imageHeight": 756,
+      "imageAlt": "Installed rooftop multi-train polypropylene packed-bed wet scrubbers with centrifugal exhaust blowers, riser stacks, and control panels",
       "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/",
       "standardsUrl": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/",
       "llmsTxtUrl": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/llms.txt",
@@ -118,17 +124,20 @@
       "repoUrl": "https://github.com/xicheng-ep/industrial-emissions-compliance-hub",
       "shortSummary": "10-region acid-gas and VOC emission limits (incl. Vietnam QCVN 19:2024, India CPCB, GCC, EU IED, US EPA), packed-bed scrubber boundaries, 40HQ splits, and live compliance screener.",
       "summary": "10-region acid-gas & VOC stack emission limits (IN, SA, AE, MY, ID, TH, PH, VN QCVN 19/20, EU IED, US EPA), 14 EPC sizing benchmarks, 20 FAQs, 5 engineering guides, and zero-backend compliance screener.",
-      "chips": ["10 Regions + QCVN 2024", "14 EPC Benchmarks", "Scrubber Screener"],
+      "specLine": "10 Jurisdictions · QCVN 19:2024 · 14 EPC Benchmarks · Screener",
       "lastUpdated": "2026-12-25"
     },
     {
       "id": "hub-xicheng-lab",
+      "indexCode": "03",
       "repo": "lab-exhaust-compliance-hub",
       "name": "Laboratory Exhaust & Fume-Hood Compliance Standards",
       "division": "XICHENG LAB — XICHENG EP LTD",
       "domainLabel": "xicheng-lab.com",
-      "badge": "ASHRAE 110 · EN 14175",
-      "accent": "#0b5d8a",
+      "image": "/assets/media/scrubber-assembly-bay-lineup.webp",
+      "imageWidth": 1600,
+      "imageHeight": 1200,
+      "imageAlt": "Serial assembly bay lineup of vertical polypropylene acid-exhaust abatement units with recirculation piping and integrated sumps",
       "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/",
       "standardsUrl": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/standards/",
       "llmsTxtUrl": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/llms.txt",
@@ -139,17 +148,20 @@
       "repoUrl": "https://github.com/xicheng-ep/lab-exhaust-compliance-hub",
       "shortSummary": "7 laboratory ventilation codes (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA, ISO 14644), VAV Venturi turndown economics, room pressure cascades, and perchloric/HF safety.",
       "summary": "7 laboratory ventilation standards (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, ISO 14644-NP), VAV Venturi airflow & room negative-pressure screener, perchloric/HF safety guides, and 12 lab benchmarks.",
-      "chips": ["7 Lab HVAC Standards", "VAV Venturi Screener", "Perchloric & HF Safety"],
+      "specLine": "7 Lab HVAC Codes · ASHRAE 110 / EN 14175 · VAV Screener",
       "lastUpdated": "2026-12-25"
     },
     {
       "id": "hub-pickling-tank",
+      "indexCode": "04",
       "repo": "pickling-tank-engineering-hub",
       "name": "DVS 2205 Pickling, Galvanizing & Chemical Tank Engineering",
       "division": "XICHENG EP Tank Engineering",
       "domainLabel": "pickling-tank.com",
-      "badge": "DVS 2205 · 110% BUNDING",
-      "accent": "#9a4e12",
+      "image": "/assets/media/fat-hydrostatic-leak-test-yard.webp",
+      "imageWidth": 1280,
+      "imageHeight": 960,
+      "imageAlt": "Outdoor 24-hour hydrostatic water-fill Factory Acceptance Testing yard inspecting multi-cell polypropylene chemical vessels",
       "url": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/",
       "standardsUrl": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/standards/",
       "llmsTxtUrl": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/llms.txt",
@@ -160,8 +172,97 @@
       "repoUrl": "https://github.com/xicheng-ep/pickling-tank-engineering-hub",
       "shortSummary": "DVS 2205-1/-2/-4/-5 and EN 12573 wall & steel-rib sizing, EPA 40 CFR 264.175 110% secondary bunds, ACGIH VS-70 rim-exhaust capture, and 25 kV spark + 24h hydrostatic FAT protocols.",
       "summary": "7 governing tank & containment standards (DVS 2205-1/-2/-4/-5, EN 12573, EPA 40 CFR 264.175 110% bunding, ACGIH VS-70 rim-exhaust capture), 2-mode rectangular/cylindrical tank workbench, 12 industrial tank benchmarks, and 25 kV spark + 24h hydrostatic FAT guides.",
-      "chips": ["7 Tank & Bund Codes", "Rect & Cyl Workbench", "25 kV / 24h Hydro FAT"],
+      "specLine": "DVS 2205 / EN 12573 · 110% Bund · ACGIH VS-70 · 2-Mode Tool",
       "lastUpdated": "2026-12-25"
+    }
+  ],
+  "manufacturingGallery": [
+    {
+      "figCode": "Fig. 02",
+      "path": "/assets/media/pph-flange-nozzle-weld-detail.webp",
+      "width": 1280,
+      "height": 855,
+      "title": "PP-H Flanged Nozzle & Gusset Weld",
+      "caption": "Continuous multi-pass DVS 2207 extrusion seam on load-bearing chemical nozzles.",
+      "alt": "Close-up of a precision-welded PP-H flanged process nozzle and vertical structural stiffener gusset"
+    },
+    {
+      "figCode": "Fig. 03",
+      "path": "/assets/media/scrubber-gantry-crane-rigging-bay.webp",
+      "width": 1920,
+      "height": 1083,
+      "title": "Gantry Rigging Bay (>2.2 m Class)",
+      "caption": "Overhead heavy-lift handling for large-bore PP towers and bolted split shells.",
+      "alt": "Heavy gantry crane and forklift rigging a large-diameter polypropylene vessel shell inside the fabrication bay"
+    },
+    {
+      "figCode": "Fig. 04",
+      "path": "/assets/media/thermoplastic-extrusion-welding-workshop.webp",
+      "width": 1200,
+      "height": 900,
+      "title": "DVS 2205 / 2207 Extrusion Workshop",
+      "caption": "CNC plate cutting and heavy rib stiffening on virgin PP-H and PPs chemical vessels.",
+      "alt": "Workshop fabrication of a ribbed PP-H chemical process vessel with continuous thermoplastic welding rod spool"
+    },
+    {
+      "figCode": "Fig. 05",
+      "path": "/assets/media/fat-hydrostatic-leak-test-yard.webp",
+      "width": 1280,
+      "height": 960,
+      "title": "24-Hour Hydrostatic FAT Yard",
+      "caption": "Full-depth water-fill leak verification and L/300 wall deflection check prior to dispatch.",
+      "alt": "Engineers performing 24-hour hydrostatic water-fill leak inspection on multi-cell polypropylene chemical vessels"
+    }
+  ],
+  "certificationsLedger": [
+    {
+      "code": "CE (×4)",
+      "standard": "EU CE Conformity Certificates",
+      "count": "4",
+      "scope": "Industrial wet scrubbers, centrifugal PP/FRP fans, chemical enclosures & exhaust assemblies",
+      "status": "Active"
+    },
+    {
+      "code": "ISO 9001",
+      "standard": "Quality Management System",
+      "count": "1",
+      "scope": "Engineering design, CNC thermoplastic fabrication, welding QA & pre-shipment FAT",
+      "status": "Active"
+    },
+    {
+      "code": "ISO 14001",
+      "standard": "Environmental Management System",
+      "count": "1",
+      "scope": "Environmental compliance governance across manufacturing bases and fabrication workshops",
+      "status": "Active"
+    },
+    {
+      "code": "MTR (×4)",
+      "standard": "Verified Material Test Reports",
+      "count": "4",
+      "scope": "Virgin PP-H, flame-retardant PPs, PVC-U & PVDF sheet mechanical and chemical lot verification",
+      "status": "Active"
+    },
+    {
+      "code": "RoHS / UL94 V-0",
+      "standard": "RoHS & UL94 V-0 Flame-Retardant PPs",
+      "count": "1",
+      "scope": "Semiconductor, cleanroom & laboratory self-extinguishing PPs ductwork and hood liners",
+      "status": "Active"
+    },
+    {
+      "code": "DVS 2205 / 2207",
+      "standard": "Thermoplastic Tank & Welding Execution",
+      "count": "Ref.",
+      "scope": "Creep-derated structural vessel design (DVS 2205), extrusion welding (DVS 2207) & 25 kV spark QA",
+      "status": "Standard"
+    },
+    {
+      "code": "ISO 1940 G6.3",
+      "standard": "Impeller Dynamic Balancing Grade",
+      "count": "Ref.",
+      "scope": "Factory dynamic balancing of PP/PPs/FRP centrifugal exhaust blower rotors prior to shipment",
+      "status": "Standard"
     }
   ],
   "plannedHubs": [],

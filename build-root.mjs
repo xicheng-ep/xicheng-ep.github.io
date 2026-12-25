@@ -1,11 +1,19 @@
 #!/usr/bin/env node
 /**
- * Standalone zero-dependency builder for host-root GitHub Pages flagship portal:
+ * Standalone zero-dependency builder for host-root GitHub Pages portal:
  * https://xicheng-ep.github.io/
  *
+ * Swiss-DIN Industrial System v2.0:
+ *   - 88%+ pure architectural white (#FFFFFF) & cool engineering stone (#F4F6F8)
+ *   - Unified XICHENG Industrial Blue (#0056A3)
+ *   - Self-hosted SIL OFL 1.1 IBM Plex Sans (Variable) + IBM Plex Mono (400/600) — zero CDN requests
+ *   - Native transparent xicheng-logo.webp on #FFFFFF topbar & #F4F6F8 footer (zero white sticker box)
+ *   - Bright unobstructed real factory & equipment photography (zero dark scrims / corner tags)
+ *   - Bosch-style connected 1px hairline 2x2 hub grid + horizontal-hairline 11-certification ledger
+ *
  * Emits into ./dist:
- *   - index.html  (Flagship Industrial B2B Engineering Portal + valid anti-PBN JSON-LD)
- *   - assets/**   (Copied local verified WebP photography, skipping OS desktop.ini)
+ *   - index.html  (Swiss-DIN Industrial Engineering Standards Portal + valid anti-PBN JSON-LD)
+ *   - assets/**   (Copied self-hosted IBM Plex .woff2 fonts + verified local .webp photography)
  *   - robots.txt  (RFC 9309 host-root allowlist for 16 AI & search crawlers + all 5 sitemaps)
  *   - llms.txt    (Host-root llmstxt.org directory linking active subpath hubs & APIs)
  *   - sitemap.xml (Host-root & all 4 active hub entry URLs)
@@ -25,6 +33,12 @@ const CONFIG_PATH = path.join(__dirname, 'root-config.json');
 const ASSETS_SRC_DIR = path.join(__dirname, 'assets');
 const DIST_DIR = path.join(__dirname, 'dist');
 const IGNORED_OS_FILES = new Set(['desktop.ini', '.ds_store', 'thumbs.db']);
+
+const REQUIRED_FONTS = [
+  'assets/fonts/ibm-plex-sans-latin-wght-normal.woff2',
+  'assets/fonts/ibm-plex-mono-latin-400-normal.woff2',
+  'assets/fonts/ibm-plex-mono-latin-600-normal.woff2',
+];
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -79,203 +93,263 @@ async function copyDirRecursive(srcDir, destDir) {
   return count;
 }
 
-const BRAND_MARK_LOGO = `<span class="brand-mark-logo"><img src="/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="34" height="34" decoding="async" fetchpriority="high"></span>`;
-
-const INLINE_CSS = `:root{
-  --navy-950:#0b1628;
-  --navy-900:#0d1b30;
-  --navy-850:#10243e;
-  --navy-800:#132c4c;
-  --bg:#f4f6f9;
-  --surface:#ffffff;
-  --surface-subtle:#eef2f7;
-  --ink:#0f1c2e;
-  --ink-secondary:#334155;
-  --ink-muted:#526277;
-  --border:#d6e0eb;
-  --border-strong:#bcc9d9;
-  --accent:#0284c7;
-  --accent-bright:#38bdf8;
-  --accent-hover:#0369a1;
-  --container-max:1320px;
-  --section-py:clamp(2.75rem,4vw,4rem);
-  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+const INLINE_CSS = `@font-face{
+  font-family:"IBM Plex Sans";
+  font-style:normal;
+  font-weight:100 700;
+  font-display:swap;
+  src:url("/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Mono";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("/assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Mono";
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url("/assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+}
+:root{
+  --bg-canvas:#FFFFFF;
+  --bg-stone:#F4F6F8;
+  --bg-hover:#EAEEF2;
+  --ink-primary:#111827;
+  --ink-secondary:#374151;
+  --ink-muted:#5B6675;
+  --border-weak:#E5E9EF;
+  --border-std:#CFD7E0;
+  --border-strong:#111827;
+  --brand-primary:#0056A3;
+  --brand-hover:#003F7A;
+  --brand-tint:#EDF4FB;
+  --status-ok:#15803D;
+  --status-warn:#B45309;
+  --status-danger:#B91C1C;
+  --container-max:1360px;
+  --section-py:clamp(3rem,4.6vw,4.5rem);
+  --font-sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{font-size:100%;scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip;max-width:100%}
-body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:clip;max-width:100%;-webkit-font-smoothing:antialiased}
+html{font-size:100%;scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip;max-width:100%}
+body{margin:0;font-family:var(--font-sans);color:var(--ink-primary);background:var(--bg-canvas);line-height:1.62;overflow-x:clip;max-width:100%;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--accent-hover);text-decoration-thickness:1px;text-underline-offset:3px}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.wrap{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 clamp(1rem,2.4vw,2rem)}
+a{color:var(--brand-primary);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--brand-hover)}
+a:focus-visible,summary:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px}
+p{text-wrap:pretty}
+h1,h2,th{text-wrap:balance}
+.wrap{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 clamp(1rem,2.8vw,2.5rem)}
 
-/* Executive Topbar */
-.topbar{position:sticky;top:0;z-index:40;background:rgba(11,22,40,0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1);min-height:64px;display:flex;align-items:center}
-.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
-.brand{display:inline-flex;align-items:center;gap:0.7rem;text-decoration:none;color:#f8fafc;min-width:0;flex-shrink:0}
-.brand-mark-logo{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:3px;background:#ffffff;border-radius:7px;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(2,6,23,0.38);overflow:hidden;flex-shrink:0}
-.brand-mark-logo img{width:100%;height:100%;object-fit:contain;display:block}
-.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.brand-name{font-weight:800;font-size:0.98rem;letter-spacing:0.04em;color:#f8fafc;white-space:nowrap}
-.brand-sub{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;color:#94a3b8;white-space:nowrap}
-.topbar-nav{display:flex;align-items:center;gap:1.75rem}
-.topbar-nav a{color:#cbd5e1;text-decoration:none;font-size:0.9rem;font-weight:500;white-space:nowrap;transition:color .15s ease}
-.topbar-nav a:hover{color:#ffffff}
+/* Pure White 68px Architectural Topbar — Native Transparent Logo */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.98);border-bottom:1px solid var(--border-weak);min-block-size:68px;display:flex;align-items:center}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-block-size:68px}
+.brand{display:inline-flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--ink-primary);min-width:0;flex-shrink:0}
+.brand:hover{color:var(--ink-primary)}
+.brand-logo{width:36px;height:36px;object-fit:contain;background:transparent;border:0;box-shadow:none;padding:0;flex-shrink:0}
+.brand-sep{width:1px;height:22px;background:var(--border-std);flex-shrink:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-name{font-weight:600;font-size:0.95rem;letter-spacing:0.015em;color:var(--ink-primary);white-space:nowrap}
+.brand-sub{font-size:0.75rem;font-weight:500;color:var(--ink-muted);white-space:nowrap}
+.topbar-nav{display:flex;align-items:stretch;gap:1.75rem;align-self:stretch}
+.topbar-nav a{position:relative;display:inline-flex;align-items:center;color:var(--ink-secondary);text-decoration:none;font-size:0.9rem;font-weight:500;white-space:nowrap;padding:0.25rem 0;transition:color .14s ease}
+.topbar-nav a:hover{color:var(--brand-primary)}
+.topbar-nav a[aria-current="page"]{color:var(--ink-primary);font-weight:600}
+.topbar-nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;border-block-end:2px solid var(--brand-primary)}
 .topbar-actions{display:flex;align-items:center;gap:0.75rem;flex-shrink:0}
-.btn-top-cta{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 0.95rem;border-radius:4px;background:var(--accent);border:1px solid rgba(56,189,248,0.45);color:#ffffff;font-size:0.86rem;font-weight:600;text-decoration:none;white-space:nowrap;min-block-size:40px;transition:background .15s ease,transform .15s ease}
-.btn-top-cta:hover{background:var(--accent-hover);color:#ffffff}
+.btn-top-cta{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.5rem 1rem;border-radius:2px;background:var(--brand-primary);border:1px solid var(--brand-primary);color:#FFFFFF;font-size:0.86rem;font-weight:500;text-decoration:none;white-space:nowrap;min-block-size:38px;transition:background .14s ease,border-color .14s ease}
+.btn-top-cta:hover{background:var(--brand-hover);border-color:var(--brand-hover);color:#FFFFFF}
 
-/* Zero-JS Accessible Mobile Menu */
+/* Zero-JS Accessible Light Mobile Drawer */
 .mobile-nav{display:none;position:relative}
-.mobile-nav summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.45rem 0.85rem;min-block-size:42px;border-radius:4px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.06);color:#f8fafc;font-size:0.86rem;font-weight:600;cursor:pointer;user-select:none}
+.mobile-nav summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.45rem 0.85rem;min-block-size:44px;border-radius:2px;border:1px solid var(--border-std);background:var(--bg-canvas);color:var(--ink-primary);font-size:0.875rem;font-weight:500;cursor:pointer;user-select:none}
 .mobile-nav summary::-webkit-details-marker{display:none}
-.mobile-nav-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(280px,calc(100vw - 24px));background:#0d1b30;border:1px solid rgba(255,255,255,0.16);border-radius:6px;padding:0.75rem;box-shadow:0 20px 44px rgba(2,6,23,0.65);display:flex;flex-direction:column;gap:0.35rem;z-index:60}
-.mobile-nav-panel a{display:flex;align-items:center;justify-content:space-between;padding:0.65rem 0.75rem;min-block-size:44px;border-radius:4px;color:#e2e8f0;text-decoration:none;font-size:0.92rem;font-weight:500}
-.mobile-nav-panel a:hover{background:rgba(255,255,255,0.08);color:#ffffff}
-.mobile-nav-panel a.mobile-cta{margin-top:0.35rem;background:var(--accent);color:#ffffff;font-weight:600;justify-content:center}
+.mobile-nav-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(280px,calc(100vw - 24px));background:var(--bg-canvas);border:1px solid var(--border-std);border-radius:2px;padding:0.5rem;box-shadow:0 12px 28px rgba(17,24,39,0.12);display:flex;flex-direction:column;gap:0.2rem;z-index:60}
+.mobile-nav-panel a{display:flex;align-items:center;justify-content:space-between;padding:0.65rem 0.75rem;min-block-size:44px;border-radius:2px;color:var(--ink-secondary);text-decoration:none;font-size:0.92rem;font-weight:500}
+.mobile-nav-panel a:hover{background:var(--bg-stone);color:var(--brand-primary)}
+.mobile-nav-panel a.mobile-cta{margin-top:0.35rem;background:var(--brand-primary);color:#FFFFFF;font-weight:500;justify-content:center}
+.mobile-nav-panel a.mobile-cta:hover{background:var(--brand-hover);color:#FFFFFF}
 
-/* Dark-Navy Industrial Cinema Split Hero */
-.hero{position:relative;color:#f8fafc;background:
-  linear-gradient(rgba(148,163,184,0.055) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(148,163,184,0.055) 1px,transparent 1px),
-  linear-gradient(135deg,#0b1628 0%,#10243e 60%,#132c4c 100%);
-  background-size:36px 36px,36px 36px,100% 100%;
-  padding:clamp(2.5rem,4.4vw,4.25rem) 0 clamp(2.25rem,3.6vw,3.5rem);
-}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,0.98fr);gap:clamp(1.75rem,3.4vw,3.5rem);align-items:center}
+/* Pure White 52/48 Editorial Split Hero */
+.hero{background:var(--bg-canvas);border-bottom:1px solid var(--border-weak);padding:clamp(2.5rem,4.5vw,4.25rem) 0 clamp(2.25rem,4vw,3.75rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:center}
 .hero-copy{min-width:0}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:0.55rem;font-family:var(--font-mono);font-size:0.785rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-bright);margin:0 0 0.9rem}
-.hero-eyebrow::before{content:"";width:18px;height:2px;background:var(--accent-bright);flex-shrink:0}
-.hero h1{margin:0 0 1rem;font-size:clamp(1.85rem,3.1vw,2.75rem);line-height:1.15;letter-spacing:-0.02em;font-weight:800;color:#ffffff;text-wrap:balance}
-.hero-lead{margin:0 0 1.6rem;max-width:58ch;font-size:clamp(0.98rem,1.15vw,1.08rem);line-height:1.62;color:#cbd5e1}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:0.8rem;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;padding:0.72rem 1.25rem;min-block-size:46px;border-radius:4px;font-size:0.92rem;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
-.btn-primary{background:var(--accent);border:1px solid rgba(56,189,248,0.45);color:#ffffff}
-.btn-primary:hover{background:var(--accent-hover);color:#ffffff}
-.btn-ghost{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.28);color:#f8fafc}
-.btn-ghost:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.45);color:#ffffff}
+.eyebrow{margin:0 0 0.75rem;font-family:var(--font-sans);font-size:0.785rem;font-weight:600;letter-spacing:0.04em;color:var(--brand-primary)}
+.hero h1{margin:0 0 1rem;font-size:clamp(2rem,3.1vw,2.85rem);line-height:1.12;letter-spacing:-0.025em;font-weight:600;color:var(--ink-primary)}
+.hero-lead{margin:0 0 1.75rem;max-width:56ch;font-size:clamp(0.98rem,1.1vw,1.05rem);line-height:1.64;color:var(--ink-secondary)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;padding:0.72rem 1.3rem;min-block-size:44px;border-radius:2px;font-size:0.92rem;font-weight:500;text-decoration:none;cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
+.btn-primary{background:var(--brand-primary);border:1px solid var(--brand-primary);color:#FFFFFF}
+.btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover);color:#FFFFFF}
+.btn-outline{background:var(--bg-canvas);border:1px solid var(--border-strong);color:var(--ink-primary)}
+.btn-outline:hover{background:var(--bg-stone);border-color:var(--brand-primary);color:var(--brand-primary)}
 
-/* Full-Bleed 16:10 Dark-Cinema Proof Card */
-.hero-media-card{position:relative;margin:0;aspect-ratio:16/10;border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,0.15);background:#08101e;box-shadow:0 24px 48px -18px rgba(2,6,23,0.75);min-width:0}
-.hero-media-card img{width:100%;height:100%;object-fit:cover;object-position:center 46%}
-.hero-media-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,40,0.22) 0%,rgba(11,22,40,0.08) 42%,rgba(11,22,40,0.9) 100%);pointer-events:none}
-.hero-media-tag{position:absolute;top:0.85rem;left:0.85rem;z-index:2;font-family:var(--font-mono);font-size:0.74rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#f1f5f9;background:rgba(11,22,40,0.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);padding:0.32rem 0.62rem;border-radius:3px}
-.hero-media-caption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:0.2rem}
-.hero-media-title{font-size:0.96rem;font-weight:700;color:#ffffff;line-height:1.25}
-.hero-media-spec{font-family:var(--font-mono);font-size:0.78rem;color:#cbd5e1;line-height:1.35}
+/* Bright Unobstructed Hero Photography — Caption Below */
+.hero-figure{margin:0;min-width:0}
+.photo-frame{border:1px solid var(--border-weak);border-radius:2px;overflow:hidden;background:var(--bg-stone);aspect-ratio:16/10}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.figure-caption{margin-top:0.65rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.35rem 0.65rem;font-size:0.8125rem;line-height:1.45;color:var(--ink-muted)}
+.fig-code{font-family:var(--font-mono);font-size:0.75rem;font-weight:600;color:var(--ink-primary);white-space:nowrap}
+.fig-title{font-weight:500;color:var(--ink-secondary)}
 
-/* Seamless 4-KPI Bar */
-.kpi-strip{background:var(--navy-900);border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1)}
+/* Architectural Stone 4-KPI Hairline Strip */
+.kpi-strip{background:var(--bg-stone);border-bottom:1px solid var(--border-weak)}
 .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.kpi-tile{padding:1.2rem 1.25rem;display:flex;flex-direction:column;gap:0.2rem;min-width:0;border-right:1px solid rgba(255,255,255,0.09)}
-.kpi-tile:last-child{border-right:none}
-.kpi-value{font-size:clamp(1.55rem,2.2vw,2rem);font-weight:800;font-variant-numeric:tabular-nums;color:#ffffff;line-height:1.1;letter-spacing:-0.02em}
-.kpi-label{font-size:0.84rem;font-weight:500;color:#cbd5e1;line-height:1.3}
+.kpi-tile{padding:1.35rem 1.4rem;display:flex;flex-direction:column;gap:0.25rem;min-width:0;border-right:1px solid var(--border-std)}
+.kpi-tile:first-child{padding-left:0}
+.kpi-tile:last-child{border-right:none;padding-right:0}
+.kpi-value{font-family:var(--font-mono);font-size:clamp(1.6rem,2.3vw,2.15rem);font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-primary);line-height:1.1;letter-spacing:-0.02em}
+.kpi-label{font-size:0.84rem;font-weight:500;color:var(--ink-muted);line-height:1.35}
 
 /* Sections */
-.section{padding:var(--section-py) 0}
-.section-surface{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.section-head{margin-bottom:1.75rem;max-width:72ch}
-.section-eyebrow{margin:0 0 0.35rem;font-family:var(--font-mono);font-size:0.785rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--accent-hover)}
-.section-head h2{margin:0 0 0.45rem;font-size:clamp(1.38rem,2vw,1.75rem);line-height:1.22;letter-spacing:-0.015em;color:var(--ink)}
-.section-head p{margin:0;color:var(--ink-secondary);font-size:0.96rem}
+.section{padding:var(--section-py) 0;background:var(--bg-canvas)}
+.section-stone{background:var(--bg-stone);border-top:1px solid var(--border-weak);border-bottom:1px solid var(--border-weak)}
+.section-head{margin-bottom:2rem;max-width:70ch}
+.section-eyebrow{margin:0 0 0.4rem;font-family:var(--font-sans);font-size:0.785rem;font-weight:600;letter-spacing:0.03em;color:var(--brand-primary)}
+.section-head h2{margin:0 0 0.5rem;font-size:clamp(1.38rem,1.9vw,1.75rem);font-weight:600;line-height:1.22;letter-spacing:-0.015em;color:var(--ink-primary)}
+.section-head p{margin:0;color:var(--ink-secondary);font-size:0.95rem}
 
-/* Balanced 2x2 Whole-Card Clickable Portal Grid */
-.hubs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}
-.hub-card{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--hub-accent,#0284c7);border-radius:5px;padding:1.45rem 1.5rem 1.25rem;box-shadow:0 1px 2px rgba(15,28,46,0.04);transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
-.hub-card:hover{border-color:var(--border-strong);border-top-color:var(--hub-accent,#0284c7);box-shadow:0 14px 28px -16px rgba(15,28,46,0.24);transform:translateY(-2px)}
-.hub-card-top{display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;margin-bottom:0.8rem}
-.hub-badge{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:0.74rem;font-weight:700;letter-spacing:0.04em;padding:0.2rem 0.55rem;border-radius:3px;color:var(--hub-accent,#0284c7);background:var(--surface-subtle);background:color-mix(in srgb,var(--hub-accent,#0284c7) 10%,#ffffff);border:1px solid var(--border);border-color:color-mix(in srgb,var(--hub-accent,#0284c7) 26%,#ffffff)}
-.hub-domain{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted)}
-.hub-title{margin:0 0 0.55rem;font-size:1.18rem;line-height:1.3;font-weight:750;color:var(--ink)}
+/* Bosch / Swiss Connected 1px Hairline 2x2 Portal Grid */
+.connected-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border-std);border:1px solid var(--border-std)}
+.hub-cell{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--bg-canvas);padding:1.75rem;transition:background .14s ease}
+.hub-cell:hover{background:#F9FAFB}
+.hub-photo{margin:0 0 1.15rem;aspect-ratio:16/9;border:1px solid var(--border-weak);border-radius:2px;overflow:hidden;background:var(--bg-stone)}
+.hub-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hub-code{margin:0 0 0.45rem;font-family:var(--font-mono);font-size:0.78rem;font-weight:600;color:var(--ink-muted);letter-spacing:0.02em}
+.hub-title{margin:0 0 0.55rem;font-size:1.18rem;line-height:1.3;font-weight:600;color:var(--ink-primary)}
 .card-stretched-link{color:inherit;text-decoration:none}
 .card-stretched-link::after{content:"";position:absolute;inset:0;z-index:1}
-.hub-card:hover .card-stretched-link{color:var(--hub-accent,#0284c7)}
-.hub-summary{margin:0 0 1rem;color:var(--ink-secondary);font-size:0.93rem;line-height:1.58}
-.chip-row{display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1.15rem}
-.chip{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:0.76rem;font-weight:500;color:var(--ink-secondary);background:var(--surface-subtle);border:1px solid var(--border);padding:0.2rem 0.55rem;border-radius:3px}
-.hub-card-foot{margin-top:auto;padding-top:0.9rem;border-top:1px solid #e6ecf3;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap}
-.hub-cta-label{font-size:0.9rem;font-weight:700;color:var(--hub-accent,#0284c7)}
-.hub-sec-link{position:relative;z-index:2;font-family:var(--font-mono);font-size:0.78rem;font-weight:600;color:var(--ink-secondary);text-decoration:none;padding:0.32rem 0.62rem;border-radius:3px;border:1px solid var(--border);background:var(--bg);transition:background .15s ease,border-color .15s ease,color .15s ease}
-.hub-sec-link:hover{background:var(--surface-subtle);border-color:var(--border-strong);color:var(--ink)}
+.hub-cell:hover .card-stretched-link,.tool-cell:hover .card-stretched-link{color:var(--brand-primary)}
+.hub-summary{margin:0 0 1rem;color:var(--ink-secondary);font-size:0.9375rem;line-height:1.58}
+.hub-spec-line{margin:0 0 1.15rem;font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted);line-height:1.45}
+.hub-foot{margin-top:auto;padding-top:0.9rem;border-top:1px solid var(--border-weak);display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap}
+.hub-cta-label{font-size:0.88rem;font-weight:600;color:var(--brand-primary)}
+.hub-sec-link{position:relative;z-index:2;font-size:0.84rem;font-weight:500;color:var(--ink-muted);text-decoration:none;transition:color .14s ease}
+.hub-sec-link:hover{color:var(--brand-primary);text-decoration:underline}
 
-/* Manufacturing Network & Companion Tools 2-Col Grids */
-.two-col-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}
-.info-card{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:1.45rem 1.5rem;display:flex;flex-direction:column;min-width:0}
-.section-surface .info-card{background:#f8fafc}
-.info-tag{display:inline-flex;align-self:flex-start;font-family:var(--font-mono);font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--accent-hover);background:#e0f2fe;border:1px solid #bae6fd;padding:0.2rem 0.55rem;border-radius:3px;margin-bottom:0.75rem}
-.info-card h3{margin:0 0 0.45rem;font-size:1.12rem;line-height:1.3;color:var(--ink)}
-.info-note{margin:0 0 1rem;font-size:0.86rem;font-weight:600;color:var(--ink-muted)}
-.fact-dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.85rem 1rem}
-.fact-dl>div{min-width:0}
-.fact-dl dt{font-family:var(--font-mono);font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.15rem}
-.fact-dl dd{margin:0;font-size:0.9rem;color:var(--ink);overflow-wrap:anywhere}
-.fact-dl .fact-span-2{grid-column:1/-1}
-.net-list{margin:0.25rem 0 0;padding-left:1.15rem;color:var(--ink-secondary);font-size:0.9rem;display:grid;gap:0.35rem}
-.net-subhead{margin:0.95rem 0 0.35rem;font-family:var(--font-mono);font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--accent-hover)}
-.track-bar{margin-top:auto;padding-top:0.95rem;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:0.79rem;color:var(--ink-secondary);line-height:1.5}
+/* Entity & Manufacturing Footprint Registry */
+.registry-cell{background:var(--bg-canvas);padding:1.75rem;display:flex;flex-direction:column;min-width:0}
+.registry-label{margin:0 0 0.35rem;font-family:var(--font-sans);font-size:0.785rem;font-weight:600;color:var(--ink-muted)}
+.registry-cell h3{margin:0 0 0.4rem;font-size:1.14rem;font-weight:600;line-height:1.3;color:var(--ink-primary)}
+.registry-sub{margin:0 0 1.15rem;font-size:0.88rem;color:var(--ink-muted)}
+.fact-rows{margin:0;border-top:1px solid var(--border-weak)}
+.fact-row{display:grid;grid-template-columns:minmax(130px,0.42fr) minmax(0,1fr);gap:0.75rem;padding:0.72rem 0;border-bottom:1px solid var(--border-weak);align-items:baseline}
+.fact-row dt{font-size:0.8125rem;font-weight:600;color:var(--ink-muted)}
+.fact-row dd{margin:0;font-size:0.9rem;color:var(--ink-primary);overflow-wrap:anywhere}
+.net-group-title{margin:1.1rem 0 0.45rem;font-size:0.8125rem;font-weight:600;color:var(--ink-primary)}
+.net-group-title:first-of-type{margin-top:0.25rem}
+.net-list{margin:0;padding-left:1.1rem;color:var(--ink-secondary);font-size:0.9rem;display:grid;gap:0.35rem}
+.net-list strong{color:var(--ink-primary);font-weight:600}
+.track-footnote{margin-top:auto;padding-top:1rem;border-top:1px solid var(--border-weak);font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted);line-height:1.5}
 
-.tool-card{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:1.35rem 1.45rem;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
-.tool-card:hover{border-color:var(--border-strong);box-shadow:0 10px 24px -16px rgba(15,28,46,0.22);transform:translateY(-2px)}
-.tool-card h3{margin:0 0 0.45rem;font-size:1.08rem;color:var(--ink)}
-.tool-card p{margin:0 0 1rem;font-size:0.92rem;color:var(--ink-secondary)}
-.tool-card-foot{margin-top:auto;font-size:0.86rem;font-weight:700;color:var(--accent-hover)}
+/* Unobstructed 4-Photo Manufacturing Proof Strip */
+.proof-block{margin-top:2.25rem}
+.proof-block-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem 1rem;margin-bottom:1rem}
+.proof-block-head h3{margin:0;font-size:1.08rem;font-weight:600;color:var(--ink-primary)}
+.proof-block-head p{margin:0;font-size:0.86rem;color:var(--ink-muted)}
+.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem}
+.proof-fig{margin:0;min-width:0;display:flex;flex-direction:column}
+.proof-img-wrap{aspect-ratio:16/10;border:1px solid var(--border-std);border-radius:2px;overflow:hidden;background:var(--bg-canvas)}
+.proof-img-wrap img{width:100%;height:100%;object-fit:cover}
+.proof-cap{margin-top:0.6rem;display:flex;flex-direction:column;gap:0.2rem}
+.proof-cap-head{display:flex;align-items:baseline;gap:0.45rem;flex-wrap:wrap}
+.proof-cap-title{font-size:0.88rem;font-weight:600;color:var(--ink-primary)}
+.proof-cap-desc{margin:0;font-size:0.8125rem;line-height:1.48;color:var(--ink-muted)}
 
-/* WCAG AAA Dark-Navy Footer (>= 11:1 Contrast) */
-.site-footer{background:var(--navy-950);color:#e2e8f0;border-top:3px solid var(--accent);padding:clamp(2.5rem,4vw,3.5rem) 0 2rem;font-size:0.88rem}
-.site-footer a{color:#e2e8f0;text-decoration:none;transition:color .15s ease}
-.site-footer a:hover{color:#ffffff;text-decoration:underline}
-.footer-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.12)}
+/* Swiss Horizontal-Hairline 11-Certification Compliance Ledger */
+.spec-table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--bg-canvas);border-top:2px solid var(--brand-primary);border-bottom:1px solid var(--border-std)}
+.spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.88rem;text-align:left;background:var(--bg-canvas)}
+.spec-table thead th{background:var(--bg-stone);color:var(--ink-primary);font-size:0.78rem;font-weight:600;padding:0.8rem 0.9rem;border-bottom:1.5px solid var(--border-strong);border-right:0;white-space:nowrap}
+.spec-table tbody th,.spec-table tbody td{padding:0.85rem 0.9rem;border-bottom:1px solid var(--border-weak);border-right:0;vertical-align:top;color:var(--ink-secondary);line-height:1.5}
+.spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:0}
+.spec-table tbody tr:hover th,.spec-table tbody tr:hover td{background:#F8FAFC}
+.spec-table tbody th{font-family:var(--font-mono);font-size:0.8125rem;font-weight:600;color:var(--ink-primary);white-space:nowrap;background:var(--bg-canvas)}
+.spec-table td.num-col,.spec-table th.num-col{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.spec-table td.std-title{font-weight:500;color:var(--ink-primary);white-space:nowrap}
+.status-dot{display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--font-mono);font-size:0.76rem;font-weight:600;white-space:nowrap}
+.status-dot::before{content:"";width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.status-active{color:var(--status-ok)}
+.status-active::before{background:var(--status-ok)}
+.status-ref{color:var(--brand-primary)}
+.status-ref::before{background:var(--brand-primary)}
+.ledger-note{margin:0.85rem 0 0;font-size:0.83rem;color:var(--ink-muted)}
+.swipe-cue{display:none;margin:0 0 0.45rem;font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted)}
+
+/* Companion Open-Source Repositories */
+.tool-cell{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--bg-canvas);padding:1.6rem 1.75rem;transition:background .14s ease}
+.tool-cell:hover{background:#F9FAFB}
+.tool-role{margin:0 0 0.35rem;font-size:0.785rem;font-weight:600;color:var(--ink-muted)}
+.tool-cell h3{margin:0 0 0.5rem;font-size:1.12rem;font-weight:600;color:var(--ink-primary)}
+.tool-cell p{margin:0 0 1rem;font-size:0.92rem;color:var(--ink-secondary);line-height:1.58}
+.tool-foot{margin-top:auto;font-size:0.86rem;font-weight:600;color:var(--brand-primary)}
+
+/* Light Architectural Footer (#F4F6F8) — Native Transparent Logo */
+.site-footer{background:var(--bg-stone);color:var(--ink-secondary);border-top:1px solid var(--border-std);padding:clamp(2.5rem,4vw,3.5rem) 0 2rem;font-size:0.875rem}
+.site-footer a{color:var(--ink-secondary);text-decoration:none;transition:color .14s ease}
+.site-footer a:hover{color:var(--brand-primary);text-decoration:underline}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border-std)}
 .footer-col{min-width:0}
-.footer-brand-lockup{display:inline-flex;align-items:center;gap:0.65rem;margin-bottom:0.75rem}
-.footer-brand-lockup .footer-heading{margin:0;font-size:0.9rem;color:#ffffff}
-.footer-logo-badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:2px;background:#ffffff;border-radius:6px;border:1px solid rgba(255,255,255,0.24);box-shadow:0 1px 4px rgba(2,6,23,0.35);overflow:hidden;flex-shrink:0}
-.footer-logo-badge img{width:100%;height:100%;object-fit:contain;display:block}
-.footer-heading{margin:0 0 0.75rem;font-family:var(--font-mono);font-size:0.78rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#f8fafc}
-.footer-copy{margin:0 0 0.6rem;color:#cbd5e1;line-height:1.58}
-.footer-list{list-style:none;padding:0;margin:0;display:grid;gap:0.45rem}
-.footer-list a{color:#cbd5e1}
-.footer-list a:hover{color:#ffffff}
-.footer-list .footer-desc{color:#cbd5e1;opacity:0.9}
-.machine-strip{padding-top:1.35rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem 1.25rem}
-.machine-label{font-family:var(--font-mono);font-size:0.76rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#cbd5e1}
-.machine-links{display:flex;flex-wrap:wrap;gap:0.5rem 0.9rem;align-items:center}
-.machine-links a{font-family:var(--font-mono);font-size:0.8rem;color:#e2e8f0;padding:0.24rem 0.55rem;border-radius:3px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14)}
-.machine-links a:hover{background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.45);color:#ffffff;text-decoration:none}
+.footer-brand-lockup{display:inline-flex;align-items:center;gap:0.65rem;margin-bottom:0.85rem}
+.footer-logo{width:34px;height:34px;object-fit:contain;background:transparent;border:0;box-shadow:none;padding:0;flex-shrink:0}
+.footer-brand-name{margin:0;font-size:0.95rem;font-weight:600;color:var(--ink-primary);letter-spacing:0.015em}
+.footer-heading{margin:0 0 0.8rem;font-size:0.8125rem;font-weight:600;color:var(--ink-primary)}
+.footer-copy{margin:0 0 0.55rem;color:var(--ink-secondary);line-height:1.58}
+.footer-list{list-style:none;padding:0;margin:0;display:grid;gap:0.48rem}
+.footer-list a{color:var(--ink-secondary)}
+.footer-list strong{color:var(--ink-primary);font-weight:600}
+.footer-desc{color:var(--ink-muted)}
+.machine-strip{padding-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem 1.25rem}
+.machine-label{font-size:0.8125rem;font-weight:500;color:var(--ink-muted)}
+.machine-links{display:flex;flex-wrap:wrap;gap:0.4rem 1.1rem;align-items:center}
+.machine-links a{font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-secondary)}
+.machine-links a:hover{color:var(--brand-primary)}
 
-/* 404 Layout */
+/* 404 Page */
 .not-found-wrap{padding:clamp(3rem,6vw,5rem) 0}
-.not-found-card{max-width:680px;background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:5px;padding:clamp(1.5rem,3vw,2.5rem)}
-.not-found-card h1{margin:0 0 0.65rem;font-size:clamp(1.5rem,2.4vw,2rem);color:var(--ink)}
+.not-found-card{max-width:720px;background:var(--bg-canvas);border:1px solid var(--border-std);border-top:2px solid var(--brand-primary);border-radius:2px;padding:clamp(1.5rem,3vw,2.5rem)}
+.not-found-card h1{margin:0 0 0.65rem;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:600;color:var(--ink-primary)}
 .not-found-actions{display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.35rem}
-.not-found-actions .btn-outline{background:var(--bg);border:1px solid var(--border-strong);color:var(--ink)}
-.not-found-actions .btn-outline:hover{background:var(--surface-subtle);color:var(--ink)}
 
 /* Responsive Breakpoints */
-@media (max-width:1024px){
+@media (max-width:1040px){
   .hero-grid{grid-template-columns:1fr}
-  .hero-media-card{max-width:720px}
+  .hero-figure{max-width:760px}
+  .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
   .topbar-nav,.topbar-actions{display:none}
   .mobile-nav{display:block}
-  .hubs-grid,.two-col-grid,.footer-grid{grid-template-columns:1fr}
+  .connected-grid-2,.footer-grid{grid-template-columns:1fr}
+  .swipe-cue{display:block}
+  .spec-table tbody th:first-child,.spec-table thead th:first-child{position:sticky;left:0;z-index:2;border-right:1px solid var(--border-weak)}
+  .spec-table thead th:first-child{background:var(--bg-stone)}
+  .spec-table tbody th:first-child{background:var(--bg-canvas)}
 }
 @media (max-width:768px){
   html{font-size:93.75%}
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .kpi-tile{border-bottom:1px solid rgba(255,255,255,0.09)}
-  .kpi-tile:nth-child(2n){border-right:none}
+  .kpi-tile{padding:1.05rem 1rem;border-bottom:1px solid var(--border-std)}
+  .kpi-tile:first-child{padding-left:0}
+  .kpi-tile:nth-child(2n){border-right:none;padding-right:0}
+  .kpi-tile:nth-child(2n+1){padding-left:0}
   .kpi-tile:nth-last-child(-n+2){border-bottom:none}
-  .fact-dl{grid-template-columns:1fr}
-  .hero-ctas .btn{flex:1 1 160px}
+  .fact-row{grid-template-columns:1fr;gap:0.2rem}
+  .hero-ctas .btn{flex:1 1 170px}
 }
-@media (max-width:420px){
-  .brand-sub{font-size:0.68rem}
-  .hub-card{padding:1.2rem 1.1rem}
-  .info-card{padding:1.2rem 1.1rem}
+@media (max-width:640px){
+  .proof-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:0.9rem;padding-bottom:0.5rem}
+  .proof-fig{flex:0 0 82%;scroll-snap-align:start}
+  .hub-cell,.registry-cell,.tool-cell{padding:1.25rem 1.1rem}
+  .brand-sep,.brand-sub{display:none}
+}
+@media print{
+  .topbar,.mobile-nav,.hero-ctas{display:none!important}
+  body{background:#FFFFFF;color:#000000}
 }`;
 
 function buildJsonLd(cfg, is404 = false) {
@@ -408,30 +482,34 @@ function buildJsonLd(cfg, is404 = false) {
   };
 }
 
-function buildTopbarHtml(cfg) {
+function buildTopbarHtml(cfg, { isHome = false } = {}) {
   const flagshipUrl = cfg.company.flagshipUrl || 'https://plastic-xc.com';
   return `<header class="topbar">
     <div class="wrap topbar-row">
       <a class="brand" href="/">
-        ${BRAND_MARK_LOGO}
+        <img class="brand-logo" src="/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="36" height="36" decoding="async" fetchpriority="high">
+        <span class="brand-sep" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">${escapeHtml(cfg.site.shortName || 'XICHENG EP')}</span>
           <span class="brand-sub">${escapeHtml(cfg.site.navTagline || 'Engineering Standards')}</span>
         </span>
       </a>
       <nav class="topbar-nav" aria-label="Primary">
+        <a href="/"${isHome ? ' aria-current="page"' : ''}>Directory</a>
         <a href="/#standards-hubs">Standards Hubs</a>
-        <a href="/#manufacturing-network">Manufacturing Network</a>
-        <a href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">Main Site</a>
+        <a href="/#manufacturing-network">Manufacturing</a>
+        <a href="/#certifications">Certifications</a>
       </nav>
       <div class="topbar-actions">
         <a class="btn-top-cta" href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">plastic-xc.com &rarr;</a>
       </div>
       <details class="mobile-nav">
-        <summary aria-label="Open navigation menu">&#9776; Menu</summary>
+        <summary aria-label="Open navigation menu">Menu</summary>
         <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+          <a href="/">Directory <span>&rarr;</span></a>
           <a href="/#standards-hubs">Standards Hubs <span>&rarr;</span></a>
           <a href="/#manufacturing-network">Manufacturing Network <span>&rarr;</span></a>
+          <a href="/#certifications">Certifications <span>&rarr;</span></a>
           <a href="/#companion-tools">Open-Source Tools <span>&rarr;</span></a>
           <a class="mobile-cta" href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">Visit plastic-xc.com &rarr;</a>
         </nav>
@@ -469,8 +547,9 @@ function buildFooterHtml(cfg) {
       <div class="footer-grid">
         <div class="footer-col">
           <div class="footer-brand-lockup">
-            <span class="footer-logo-badge"><img src="/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="30" height="30" decoding="async"></span>
-            <h2 class="footer-heading">${escapeHtml(cfg.company.legalName)}</h2>
+            <img class="footer-logo" src="/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="34" height="34" decoding="async">
+            <span class="brand-sep" aria-hidden="true"></span>
+            <h2 class="footer-brand-name">${escapeHtml(cfg.company.legalName)}</h2>
           </div>
           <p class="footer-copy">${escapeHtml(cfg.company.fullLegalName)} &middot; Founded ${escapeHtml(cfg.company.founded)} (${escapeHtml(cfg.company.heritageLabel)}).</p>
           <p class="footer-copy">Open engineering documentation published under <a href="${escapeHtml(cfg.site.licenseUrl)}" rel="license noopener">${escapeHtml(cfg.site.license)}</a>. Last verified ${escapeHtml(cfg.lastUpdated)} &middot; <a href="${escapeHtml(cfg.repoUrl)}" rel="noopener noreferrer">GitHub Source</a>.</p>
@@ -494,7 +573,7 @@ function buildFooterHtml(cfg) {
       </div>
 
       <div class="machine-strip" aria-label="Machine-readable index">
-        <span class="machine-label">Machine-Readable Index (5 Sitemaps &middot; 16 AI Crawlers)</span>
+        <span class="machine-label">Machine-Readable Index &middot; 5 Sitemaps &middot; 16 AI Crawlers</span>
         <div class="machine-links">
           <a href="/llms.txt">llms.txt</a>
           <a href="/robots.txt">robots.txt</a>
@@ -505,21 +584,15 @@ function buildFooterHtml(cfg) {
   </footer>`;
 }
 
+const MOBILE_NAV_SCRIPT = `<script>(function(){var d=document.querySelector('.mobile-nav');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open)d.open=false;});d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;});});})();</script>`;
+
 function buildIndexHtml(cfg) {
   const origin = cfg.origin.replace(/\/+$/, '');
   const hq = cfg.company.headquarters;
   const hqAddress = `${hq.streetAddress}, ${hq.addressLocality}, ${hq.addressRegion} ${hq.postalCode}, China`;
   const flagshipUrl = cfg.company.flagshipUrl || 'https://plastic-xc.com';
   const flagshipRfqUrl = cfg.company.flagshipRfqUrl || 'https://plastic-xc.com/contact-us/';
-  const heroMedia = cfg.heroMedia || {
-    path: '/assets/media/manufacturing-base-aerial.webp',
-    width: 1280,
-    height: 720,
-    badge: 'DIRECT OEM · EST. 2009',
-    title: 'XICHENG EP Manufacturing Network',
-    caption: '4 China Production Bases · 30+ Factories · 2 Vietnam Branches',
-    alt: 'Aerial view of the XICHENG EP LTD industrial thermoplastic manufacturing base and export dispatch yard',
-  };
+  const heroMedia = cfg.heroMedia;
   const ogImageUrl = `${origin}${heroMedia.path}`;
   const jsonLd = buildJsonLd(cfg, false);
 
@@ -533,29 +606,30 @@ function buildIndexHtml(cfg) {
     .join('\n        ');
 
   const activeHubCards = cfg.activeHubs
-    .map((h) => {
-      const chips = (h.chips || [])
-        .slice(0, 3)
-        .map((c) => `<span class="chip">${escapeHtml(c)}</span>`)
-        .join('');
-      return `<article class="hub-card" style="--hub-accent:${escapeHtml(h.accent || '#0284c7')}">
-          <div class="hub-card-top">
-            <span class="hub-badge">${escapeHtml(h.badge || 'LIVE HUB')}</span>
-            <span class="hub-domain">${escapeHtml(h.domainLabel || '')}</span>
+    .map(
+      (h, idx) => `<article class="hub-cell">
+          <div class="hub-photo">
+            <img src="${escapeHtml(h.image)}" alt="${escapeHtml(h.imageAlt || h.name)}" width="${escapeHtml(h.imageWidth || 1280)}" height="${escapeHtml(h.imageHeight || 720)}" decoding="async">
           </div>
+          <p class="hub-code">${escapeHtml(h.indexCode || String(idx + 1).padStart(2, '0'))} &middot; ${escapeHtml(h.domainLabel || '')}</p>
           <h3 class="hub-title"><a class="card-stretched-link" href="${escapeHtml(h.url)}">${escapeHtml(h.name)}</a></h3>
           <p class="hub-summary">${escapeHtml(h.shortSummary || h.summary)}</p>
-          <div class="chip-row">${chips}</div>
-          <div class="hub-card-foot">
+          <p class="hub-spec-line">${escapeHtml(h.specLine || '')}</p>
+          <div class="hub-foot">
             <span class="hub-cta-label">Open Engineering Hub &rarr;</span>
-            <a class="hub-sec-link" href="${escapeHtml(h.standardsUrl)}">Standards &amp; Tool &rarr;</a>
+            <a class="hub-sec-link" href="${escapeHtml(h.standardsUrl)}">Standards &amp; Calculator &rarr;</a>
           </div>
-        </article>`;
-    })
+        </article>`
+    )
     .join('\n        ');
 
   const chinaBasesHtml = cfg.company.majorChinaBases
-    .map((b) => `<li><strong>${escapeHtml(b.city)}, ${escapeHtml(b.province)}</strong> (China)</li>`)
+    .map(
+      (b) =>
+        `<li><strong>${escapeHtml(b.city)}, ${escapeHtml(b.province)}</strong> (China)${
+          b.role ? ` &mdash; ${escapeHtml(b.role)}` : ''
+        }</li>`
+    )
     .join('\n            ');
 
   const vnBranchesHtml = cfg.company.overseasBranches
@@ -567,13 +641,41 @@ function buildIndexHtml(cfg) {
     )
     .join('\n            ');
 
+  const galleryHtml = (cfg.manufacturingGallery || [])
+    .map(
+      (g) => `<figure class="proof-fig">
+          <div class="proof-img-wrap">
+            <img src="${escapeHtml(g.path)}" alt="${escapeHtml(g.alt)}" width="${escapeHtml(g.width)}" height="${escapeHtml(g.height)}" decoding="async">
+          </div>
+          <figcaption class="proof-cap">
+            <span class="proof-cap-head"><span class="fig-code">${escapeHtml(g.figCode)}</span><span class="proof-cap-title">${escapeHtml(g.title)}</span></span>
+            <p class="proof-cap-desc">${escapeHtml(g.caption)}</p>
+          </figcaption>
+        </figure>`
+    )
+    .join('\n        ');
+
+  const certRowsHtml = (cfg.certificationsLedger || [])
+    .map((c) => {
+      const isActive = String(c.status || '').toLowerCase() === 'active';
+      const statusCls = isActive ? 'status-dot status-active' : 'status-dot status-ref';
+      return `<tr>
+          <th scope="row">${escapeHtml(c.code)}</th>
+          <td class="std-title">${escapeHtml(c.standard)}</td>
+          <td class="num-col">${escapeHtml(c.count)}</td>
+          <td>${escapeHtml(c.scope)}</td>
+          <td><span class="${statusCls}">${escapeHtml(c.status)}</span></td>
+        </tr>`;
+    })
+    .join('\n        ');
+
   const companionCards = cfg.companionTools
     .map(
-      (t) => `<article class="tool-card">
-          <span class="info-tag">${escapeHtml(t.role)}</span>
+      (t) => `<article class="tool-cell">
+          <p class="tool-role">${escapeHtml(t.role)}</p>
           <h3><a class="card-stretched-link" href="${escapeHtml(t.url)}" rel="noopener noreferrer">${escapeHtml(t.name)}</a></h3>
           <p>${escapeHtml(t.description)}</p>
-          <span class="tool-card-foot">Open Repository on GitHub &rarr;</span>
+          <span class="tool-foot">Open Repository on GitHub &rarr;</span>
         </article>`
     )
     .join('\n        ');
@@ -589,6 +691,7 @@ function buildIndexHtml(cfg) {
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="${escapeHtml(origin)}/">
   <link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="describedby" type="text/markdown" title="Open Engineering Directory (llms.txt)" href="${escapeHtml(origin)}/llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escapeHtml(cfg.site.name)}">
@@ -603,26 +706,27 @@ ${safeJsonForHtmlScript(jsonLd)}
   </script>
 </head>
 <body>
-  ${buildTopbarHtml(cfg)}
+  ${buildTopbarHtml(cfg, { isHome: true })}
 
   <section class="hero" aria-labelledby="hero-heading">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow">${escapeHtml(cfg.site.heroEyebrow || 'XICHENG EP LTD · OPEN ENGINEERING REGISTRY')}</p>
-        <h1 id="hero-heading">${escapeHtml(cfg.site.heroTitle || cfg.site.name)}</h1>
+        <p class="eyebrow">${escapeHtml(cfg.site.heroEyebrow)}</p>
+        <h1 id="hero-heading">${escapeHtml(cfg.site.heroTitle)}</h1>
         <p class="hero-lead">${escapeHtml(cfg.site.tagline)}</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#standards-hubs">Explore 4 Engineering Hubs &darr;</a>
-          <a class="btn btn-ghost" href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">Visit Flagship Main Site &rarr;</a>
+          <a class="btn btn-primary" href="#standards-hubs">Explore 4 Engineering Hubs</a>
+          <a class="btn btn-outline" href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">Visit plastic-xc.com &rarr;</a>
         </div>
       </div>
-      <figure class="hero-media-card">
-        <img src="${escapeHtml(heroMedia.path)}" alt="${escapeHtml(heroMedia.alt)}" width="${escapeHtml(heroMedia.width)}" height="${escapeHtml(heroMedia.height)}" fetchpriority="high" decoding="async">
-        <div class="hero-media-scrim" aria-hidden="true"></div>
-        <span class="hero-media-tag">${escapeHtml(heroMedia.badge)}</span>
-        <figcaption class="hero-media-caption">
-          <span class="hero-media-title">${escapeHtml(heroMedia.title)}</span>
-          <span class="hero-media-spec">${escapeHtml(heroMedia.caption)}</span>
+      <figure class="hero-figure">
+        <div class="photo-frame">
+          <img src="${escapeHtml(heroMedia.path)}" alt="${escapeHtml(heroMedia.alt)}" width="${escapeHtml(heroMedia.width)}" height="${escapeHtml(heroMedia.height)}" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="figure-caption">
+          <span class="fig-code">${escapeHtml(heroMedia.figCode || 'Fig. 01')}</span>
+          <span class="fig-title">${escapeHtml(heroMedia.title)}</span>
+          <span>&mdash; ${escapeHtml(heroMedia.caption)}</span>
         </figcaption>
       </figure>
     </div>
@@ -642,75 +746,121 @@ ${safeJsonForHtmlScript(jsonLd)}
         <div class="section-head">
           <p class="section-eyebrow">Specialized Technical Registries</p>
           <h2 id="hubs-heading">Four Live Engineering &amp; Compliance Hubs</h2>
-          <p>Select a discipline to access verified engineering standards, interactive zero-login calculators, and open JSON/CSV datasets.</p>
+          <p>Select an engineering discipline to open verified standards matrices, zero-login calculation sheets, and machine-readable JSON/CSV datasets.</p>
         </div>
-        <div class="hubs-grid">
+        <div class="connected-grid-2">
           ${activeHubCards}
         </div>
       </div>
     </section>
 
-    <section class="section section-surface" id="manufacturing-network" aria-labelledby="footprint-heading">
+    <section class="section section-stone" id="manufacturing-network" aria-labelledby="footprint-heading">
       <div class="wrap">
         <div class="section-head">
           <p class="section-eyebrow">Verified OEM Entity &amp; Production Footprint</p>
           <h2 id="footprint-heading">XICHENG EP LTD Manufacturing Network &amp; Engineering Desk</h2>
-          <p>Direct manufacturer since ${escapeHtml(cfg.company.founded)} delivering thermoplastic scrubbers, pickling tanks, laboratory exhaust systems, and corrosion-resistant ducting globally.</p>
+          <p>Direct manufacturer since ${escapeHtml(cfg.company.founded)} supplying thermoplastic scrubbers, pickling tanks, laboratory exhaust systems, and corrosion-resistant ducting worldwide.</p>
         </div>
-        <div class="two-col-grid">
-          <article class="info-card">
-            <span class="info-tag">Corporate HQ &middot; Office Only</span>
-            <h3>${escapeHtml(cfg.company.legalName)} (Founded ${escapeHtml(cfg.company.founded)})</h3>
-            <p class="info-note">${escapeHtml(hq.role)}</p>
-            <dl class="fact-dl">
-              <div class="fact-span-2">
-                <dt>Shenzhen Head Office</dt>
+        <div class="connected-grid-2">
+          <article class="registry-cell">
+            <p class="registry-label">Corporate Entity &amp; Engineering Desk (Office Only)</p>
+            <h3>${escapeHtml(cfg.company.legalName)} &mdash; Founded ${escapeHtml(cfg.company.founded)}</h3>
+            <p class="registry-sub">${escapeHtml(hq.role)}</p>
+            <dl class="fact-rows">
+              <div class="fact-row">
+                <dt>Legal Entity</dt>
+                <dd>${escapeHtml(cfg.company.fullLegalName)}</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Shenzhen HQ</dt>
                 <dd>${escapeHtml(hqAddress)}</dd>
               </div>
-              <div>
+              <div class="fact-row">
                 <dt>Flagship Main Site</dt>
-                <dd><a href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">plastic-xc.com</a></dd>
+                <dd><a href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">plastic-xc.com</a> (Full-line 20-category OEM catalog)</dd>
               </div>
-              <div>
+              <div class="fact-row">
                 <dt>Primary RFQ Desk</dt>
                 <dd><a href="${escapeHtml(flagshipRfqUrl)}" rel="nofollow noopener">plastic-xc.com/contact-us/</a></dd>
               </div>
-              <div>
+              <div class="fact-row">
                 <dt>Engineering Email</dt>
                 <dd><a href="mailto:${escapeHtml(cfg.company.email)}">${escapeHtml(cfg.company.email)}</a></dd>
               </div>
-              <div>
+              <div class="fact-row">
                 <dt>Phone / WhatsApp</dt>
                 <dd><a href="tel:${escapeHtml(String(cfg.company.telephone || '').replace(/\s+/g, ''))}">${escapeHtml(cfg.company.telephone)}</a> (${escapeHtml(cfg.company.officeHours)})</dd>
               </div>
             </dl>
           </article>
 
-          <article class="info-card">
-            <span class="info-tag">Global Production Network</span>
+          <article class="registry-cell">
+            <p class="registry-label">Global Manufacturing &amp; Service Network</p>
             <h3>${escapeHtml(cfg.company.manufacturingSummary)}</h3>
-            <p class="net-subhead">China Major Fabrication Bases (+ ${(cfg.company.regionalChinaCenters || []).join(' & ')})</p>
+            <p class="net-group-title">China Major Fabrication Bases (+ ${(cfg.company.regionalChinaCenters || []).join(' & ')} Centers)</p>
             <ul class="net-list">
               ${chinaBasesHtml}
             </ul>
-            <p class="net-subhead">Overseas Branches in Vietnam</p>
+            <p class="net-group-title">Domestic Subsidiary Network</p>
+            <ul class="net-list">
+              <li><strong>30+ Subsidiary Factories</strong> operating across 20+ provinces in China</li>
+            </ul>
+            <p class="net-group-title">Overseas Branches in Vietnam</p>
             <ul class="net-list">
               ${vnBranchesHtml}
             </ul>
-            <p class="track-bar">${escapeHtml(cfg.company.trackRecord)}</p>
+            <p class="track-footnote">${escapeHtml(cfg.company.trackRecord)}</p>
           </article>
+        </div>
+
+        <div class="proof-block">
+          <div class="proof-block-head">
+            <h3>Workshop Fabrication, Heavy Rigging &amp; FAT Verification</h3>
+            <p>Unobstructed local photography from XICHENG EP production bays and hydrostatic test yards.</p>
+          </div>
+          <div class="proof-grid">
+            ${galleryHtml}
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="companion-tools" aria-labelledby="tools-heading">
+    <section class="section" id="certifications" aria-labelledby="cert-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-eyebrow">Quality Assurance &amp; Execution Standards</p>
+          <h2 id="cert-heading">11-Certification Compliance Ledger</h2>
+          <p>Verified live certifications and thermoplastic fabrication execution standards maintained by XICHENG EP LTD across export deliveries.</p>
+        </div>
+        <p class="swipe-cue">&larr; Swipe table horizontally &rarr;</p>
+        <div class="spec-table-wrap" tabindex="0" role="region" aria-label="11-Certification Compliance Ledger">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Code / Program</th>
+                <th scope="col">Credential / Standard</th>
+                <th scope="col" class="num-col">Count</th>
+                <th scope="col">Verified Engineering Scope</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${certRowsHtml}
+            </tbody>
+          </table>
+        </div>
+        <p class="ledger-note">Total active certifications: 11 (CE &times;4, ISO 9001, ISO 14001, Material Test Reports &times;4, RoHS / UL94 V-0). Current certificate copies and batch MTC documentation are provided upon EPC pre-qualification request.</p>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="companion-tools" aria-labelledby="tools-heading">
       <div class="wrap">
         <div class="section-head">
           <p class="section-eyebrow">Open-Source Engineering Ecosystem</p>
           <h2 id="tools-heading">Companion Calculation &amp; Chemical Resistance Repositories</h2>
-          <p>Neutral open-source engineering tools referenced across our standards hubs for packed-bed hydraulics and polymer compatibility checks.</p>
+          <p>Neutral open-source engineering libraries referenced unidirectionally across our standards hubs for packed-bed hydraulics and polymer compatibility.</p>
         </div>
-        <div class="two-col-grid">
+        <div class="connected-grid-2">
           ${companionCards}
         </div>
       </div>
@@ -718,7 +868,7 @@ ${safeJsonForHtmlScript(jsonLd)}
   </main>
 
   ${buildFooterHtml(cfg)}
-  <script>(function(){var d=document.querySelector('.mobile-nav');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open)d.open=false;});d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;});});})();</script>
+  ${MOBILE_NAV_SCRIPT}
 </body>
 </html>
 `;
@@ -742,6 +892,7 @@ function build404Html(cfg) {
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="${escapeHtml(origin)}/404.html">
   <link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="describedby" type="text/markdown" href="${escapeHtml(origin)}/llms.txt">
   <style>${INLINE_CSS}</style>
   <script type="application/ld+json">
@@ -749,7 +900,7 @@ ${safeJsonForHtmlScript(jsonLd)}
   </script>
 </head>
 <body>
-  ${buildTopbarHtml(cfg)}
+  ${buildTopbarHtml(cfg, { isHome: false })}
   <main class="wrap not-found-wrap">
     <section class="not-found-card">
       <p class="section-eyebrow">HTTP 404</p>
@@ -763,7 +914,7 @@ ${safeJsonForHtmlScript(jsonLd)}
     </section>
   </main>
   ${buildFooterHtml(cfg)}
-  <script>(function(){var d=document.querySelector('.mobile-nav');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open)d.open=false;});d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;});});})();</script>
+  ${MOBILE_NAV_SCRIPT}
 </body>
 </html>
 `;
@@ -849,22 +1000,32 @@ async function selfValidateOutputs(files, cfg) {
     /\bbao['’ -]?an\b/i,
     /\+518000\b/,
     /youtube\.com\/@XichengEP/i,
+    /xicheng02310-wq/i,
+    /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com/i,
   ];
   const siblingDomains = ['air-emissions.com', 'pickling-tank.com', 'xicheng-lab.com', 'plastic-xc.com'];
+  const origin = cfg.origin.replace(/\/+$/, '');
 
-  const sitemapCount = (files['robots.txt'].match(/^Sitemap:\s*https:\/\//gm) || []).length;
+  const sitemapMatches = files['robots.txt'].match(/^Sitemap:\s*https:\/\/[^\r\n]+/gm) || [];
   const expectedSitemaps = 1 + cfg.activeHubs.length;
-  if (sitemapCount !== expectedSitemaps) {
-    throw new Error(`Expected ${expectedSitemaps} Sitemaps in robots.txt, found ${sitemapCount}`);
+  if (sitemapMatches.length !== expectedSitemaps) {
+    throw new Error(`Expected ${expectedSitemaps} Sitemaps in robots.txt, found ${sitemapMatches.length}`);
+  }
+  for (const line of sitemapMatches) {
+    if (!line.startsWith(`Sitemap: ${origin}/`)) {
+      throw new Error(`Sitemap host mismatch in robots.txt: ${line}`);
+    }
   }
   if (Buffer.byteLength(files['llms.txt']) >= 10240) {
     throw new Error(`llms.txt exceeds 10 KB (${Buffer.byteLength(files['llms.txt'])} bytes)`);
   }
 
+  const referencedLocalAssets = new Set();
+
   for (const [name, content] of Object.entries(files)) {
     for (const rx of forbidden) {
       if (rx.test(content)) {
-        throw new Error(`Redline leak in root-hub/dist/${name}: matched ${rx}`);
+        throw new Error(`Redline or forbidden leak in root-hub/dist/${name}: matched ${rx}`);
       }
     }
     if (name.endsWith('.html')) {
@@ -875,17 +1036,33 @@ async function selfValidateOutputs(files, cfg) {
       if (org?.url !== 'https://plastic-xc.com') {
         throw new Error(`Organization.url must be https://plastic-xc.com in ${name}`);
       }
-      const expectedLogoUrl = `${cfg.origin.replace(/\/+$/, '')}/assets/media/xicheng-logo.webp`;
+      const expectedLogoUrl = `${origin}/assets/media/xicheng-logo.webp`;
       if (org?.logo?.url !== expectedLogoUrl || org?.logo?.width !== 250 || org?.logo?.height !== 250) {
         throw new Error(`Organization.logo missing or invalid in ${name}`);
       }
       if (!content.includes('<link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">')) {
         throw new Error(`Missing favicon <link rel="icon"> in ${name}`);
       }
+      if (!content.includes('href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2"')) {
+        throw new Error(`Missing IBM Plex Sans preload in ${name}`);
+      }
       for (const s of org?.sameAs || []) {
         if (siblingDomains.some((d) => String(s).toLowerCase().includes(d))) {
           throw new Error(`Forbidden sibling sameAs in root-hub/dist/${name}: ${s}`);
         }
+      }
+      // Verify zero external <img> hotlinks & non-empty alt
+      for (const imgM of content.matchAll(/<img\b([^>]*)>/gi)) {
+        const attrs = imgM[1];
+        const srcM = attrs.match(/\bsrc="([^"]+)"/i);
+        const altM = attrs.match(/\balt="([^"]*)"/i);
+        if (!altM || !altM[1].trim()) {
+          throw new Error(`Empty or missing alt on <img> in ${name}`);
+        }
+        if (!srcM || /^https?:\/\//i.test(srcM[1]) || srcM[1].startsWith('//')) {
+          throw new Error(`Forbidden external <img> hotlink in ${name}: ${srcM ? srcM[1] : '(missing src)'}`);
+        }
+        referencedLocalAssets.add(srcM[1].replace(/^\/+/, ''));
       }
       // Verify anti-PBN nofollow on commercial links inside <footer>
       const footMatch = content.match(/<footer[\s\S]*?<\/footer>/i);
@@ -908,16 +1085,18 @@ async function selfValidateOutputs(files, cfg) {
     }
   }
 
-  if (cfg.heroMedia?.path) {
-    const relImg = cfg.heroMedia.path.replace(/^\/+/, '');
-    const imgInfo = await stat(path.join(DIST_DIR, relImg)).catch(() => null);
-    if (!imgInfo || !imgInfo.isFile() || imgInfo.size === 0) {
-      throw new Error(`Hero local asset missing or empty in dist: ${relImg}`);
+  // Verify all self-hosted WOFF2 fonts & all referenced local images exist in dist/
+  for (const fontRel of REQUIRED_FONTS) {
+    const info = await stat(path.join(DIST_DIR, fontRel)).catch(() => null);
+    if (!info || !info.isFile() || info.size === 0) {
+      throw new Error(`Self-hosted font missing or empty in dist: ${fontRel}`);
     }
   }
-  const logoInfo = await stat(path.join(DIST_DIR, 'assets/media/xicheng-logo.webp')).catch(() => null);
-  if (!logoInfo || !logoInfo.isFile() || logoInfo.size === 0) {
-    throw new Error('Brand logo asset missing or empty in dist: assets/media/xicheng-logo.webp');
+  for (const assetRel of referencedLocalAssets) {
+    const info = await stat(path.join(DIST_DIR, assetRel)).catch(() => null);
+    if (!info || !info.isFile() || info.size === 0) {
+      throw new Error(`Referenced local image missing or empty in dist: ${assetRel}`);
+    }
   }
 }
 
