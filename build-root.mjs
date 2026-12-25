@@ -130,7 +130,7 @@ const INLINE_CSS = `@font-face{
   --status-ok:#15803D;
   --status-warn:#B45309;
   --status-danger:#B91C1C;
-  --container-max:1360px;
+  --container-max:1440px;
   --section-py:clamp(3rem,4.6vw,4.5rem);
   --font-sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -144,7 +144,7 @@ a:hover{color:var(--brand-hover)}
 a:focus-visible,summary:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px}
 p{text-wrap:pretty}
 h1,h2,th{text-wrap:balance}
-.wrap{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 clamp(1rem,2.8vw,2.5rem)}
+.wrap{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 clamp(1.25rem,3vw,2.75rem)}
 
 /* Pure White 68px Architectural Topbar — Native Transparent Logo */
 .topbar{position:sticky;top:0;z-index:40;background:#FFFFFF;border-bottom:1px solid var(--border-weak);min-block-size:68px;display:flex;align-items:center}
@@ -175,21 +175,25 @@ h1,h2,th{text-wrap:balance}
 .mobile-nav-panel a.mobile-cta{margin-top:0.35rem;background:var(--brand-primary);color:#FFFFFF;font-weight:500;justify-content:center}
 .mobile-nav-panel a.mobile-cta:hover{background:var(--brand-hover);color:#FFFFFF}
 
-/* Full-Bleed Edge-to-Edge Panoramic Hero + Translucent White Editorial Panel (Nederman / Swiss Pattern) */
-.hero{position:relative;overflow:hidden;min-block-size:clamp(480px,60vh,620px);display:flex;align-items:center;background:#E8EEF4;border-bottom:1px solid var(--border-std);padding:0}
-.hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:0;display:block}
-.hero-inner{position:relative;z-index:2;width:100%;padding-block:clamp(2.5rem,4.5vw,3.75rem)}
-.hero-panel{max-width:560px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.96);border-left:3px solid var(--brand-primary);border-radius:2px;padding:clamp(1.6rem,2.5vw,2.25rem);box-shadow:0 12px 36px rgba(15,23,42,0.12);min-width:0}
-.eyebrow{margin:0 0 0.7rem;font-family:var(--font-sans);font-size:0.785rem;font-weight:600;letter-spacing:0.04em;color:var(--brand-primary)}
-.hero h1{margin:0 0 0.95rem;font-size:clamp(1.85rem,2.6vw,2.5rem);line-height:1.14;letter-spacing:-0.022em;font-weight:600;color:var(--ink-primary)}
-.hero-lead{margin:0 0 1.5rem;max-width:52ch;font-size:clamp(0.95rem,1.05vw,1.02rem);line-height:1.62;color:var(--ink-secondary)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center}
-.hero-caption-plaque{position:absolute;right:clamp(1rem,2.5vw,2rem);bottom:1rem;z-index:2;margin:0;background:rgba(255,255,255,0.92);color:var(--ink-secondary);font-family:var(--font-mono);font-size:0.72rem;line-height:1.35;padding:0.35rem 0.7rem;border:1px solid rgba(207,215,224,0.92);border-radius:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;padding:0.72rem 1.3rem;min-block-size:44px;border-radius:2px;font-size:0.92rem;font-weight:500;text-decoration:none;cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
+/* Borderless Cinematic Full-Bleed Industrial Hero (Munters / Rochling / Labconco Pattern) */
+.hero{position:relative;overflow:hidden;min-block-size:clamp(500px,62vh,640px);display:flex;align-items:center;background:#0F1C2E;border-bottom:1px solid var(--border-std);padding:0}
+.hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;z-index:0;display:block}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,22,38,0.84) 0%,rgba(11,22,38,0.62) 38%,rgba(11,22,38,0.16) 72%,rgba(11,22,38,0.04) 100%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;width:100%;padding-block:clamp(3rem,5vw,4.5rem)}
+.hero-copy{position:relative;z-index:2;max-width:620px;background:transparent;border:0;box-shadow:none;padding:0;min-width:0}
+.eyebrow{margin:0 0 0.85rem;font-family:var(--font-sans);font-size:0.785rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.82)}
+.hero h1{margin:0 0 1rem;font-size:clamp(2.15rem,3.1vw,3.15rem);line-height:1.12;letter-spacing:-0.025em;font-weight:600;color:#FFFFFF;text-shadow:0 2px 18px rgba(0,0,0,0.22)}
+.hero-lead{margin:0 0 1.75rem;max-width:54ch;font-size:1.02rem;line-height:1.56;color:rgba(255,255,255,0.9)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:0.8rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;padding:0.74rem 1.35rem;min-block-size:44px;border-radius:2px;font-size:0.92rem;font-weight:500;text-decoration:none;cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
 .btn-primary{background:var(--brand-primary);border:1px solid var(--brand-primary);color:#FFFFFF}
 .btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover);color:#FFFFFF}
+.hero .btn-primary{background:#0066BE;border-color:#0066BE;color:#FFFFFF}
+.hero .btn-primary:hover{background:#00529B;border-color:#00529B;color:#FFFFFF}
 .btn-outline{background:var(--bg-canvas);border:1px solid var(--border-strong);color:var(--ink-primary)}
 .btn-outline:hover{background:var(--bg-stone);border-color:var(--brand-primary);color:var(--brand-primary)}
+.btn-hero-outline{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.72);color:#FFFFFF}
+.btn-hero-outline:hover{background:rgba(255,255,255,0.18);border-color:#FFFFFF;color:#FFFFFF}
 .fig-code{font-family:var(--font-mono);font-size:0.75rem;font-weight:600;color:var(--ink-primary);white-space:nowrap}
 
 /* Architectural Stone 4-KPI Hairline Strip */
@@ -311,16 +315,21 @@ h1,h2,th{text-wrap:balance}
 .not-found-actions{display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.35rem}
 
 /* Responsive Breakpoints */
-@media (max-width:1023px){
-  .hero-caption-plaque{display:none}
-}
 @media (max-width:860px){
   .topbar-nav,.topbar-actions{display:none}
   .mobile-nav{display:block}
   .hero{display:flex;flex-direction:column;align-items:stretch;min-block-size:auto;background:var(--bg-canvas)}
-  .hero-bg-img{position:static;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 45%}
+  .hero-scrim{display:none}
+  .hero-bg-img{position:static;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 46%}
   .hero-inner{padding-block:0}
-  .hero-panel{max-width:100%;background:var(--bg-canvas);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-top:3px solid var(--brand-primary);border-radius:0;box-shadow:none;padding:1.25rem 0 1.5rem}
+  .hero-copy{max-width:100%;padding:1.35rem 0 1.65rem;border-top:3px solid var(--brand-primary)}
+  .hero .eyebrow{color:var(--brand-primary)}
+  .hero h1{color:var(--ink-primary);text-shadow:none;font-size:clamp(1.75rem,6.2vw,2.15rem)}
+  .hero-lead{color:var(--ink-secondary)}
+  .hero .btn-primary{background:var(--brand-primary);border-color:var(--brand-primary)}
+  .hero .btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+  .btn-hero-outline{background:var(--bg-canvas);border-color:var(--border-strong);color:var(--ink-primary)}
+  .btn-hero-outline:hover{background:var(--bg-stone);border-color:var(--brand-primary);color:var(--brand-primary)}
   .connected-grid-2,.footer-grid{grid-template-columns:1fr}
   .swipe-cue{display:block}
   .spec-table tbody th:first-child,.spec-table thead th:first-child{position:sticky;left:0;z-index:2;border-right:1px solid var(--border-weak)}
@@ -707,18 +716,18 @@ ${safeJsonForHtmlScript(jsonLd)}
 
   <section class="hero" aria-labelledby="hero-heading">
     <img class="hero-bg-img" src="${escapeHtml(heroMedia.path)}" alt="${escapeHtml(heroMedia.alt)}" width="${escapeHtml(heroMedia.width)}" height="${escapeHtml(heroMedia.height)}" fetchpriority="high" decoding="async">
+    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <div class="hero-panel">
+      <div class="hero-copy">
         <p class="eyebrow">${escapeHtml(cfg.site.heroEyebrow)}</p>
         <h1 id="hero-heading">${escapeHtml(cfg.site.heroTitle)}</h1>
         <p class="hero-lead">${escapeHtml(cfg.site.tagline)}</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#standards-hubs">Explore 4 Engineering Hubs</a>
-          <a class="btn btn-outline" href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">Visit plastic-xc.com &rarr;</a>
+          <a class="btn btn-hero-outline" href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">Visit plastic-xc.com &rarr;</a>
         </div>
       </div>
     </div>
-    <p class="hero-caption-plaque">${escapeHtml(heroMedia.figCode || 'Fig. 01')} &mdash; XICHENG EP Production Base &middot; 4 CN Bases &middot; 2 VN Branches</p>
   </section>
 
   <section class="kpi-strip" aria-label="Registry coverage summary">

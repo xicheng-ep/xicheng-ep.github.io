@@ -9,22 +9,21 @@
     "name": "XICHENG EP LTD — Open Industrial Engineering Standards Directory",
     "shortName": "XICHENG EP",
     "navTagline": "Engineering Standards",
-    "heroEyebrow": "XICHENG EP LTD · Open Engineering Standards Registry",
-    "heroTitle": "Industrial Corrosion-Resistant Engineering & Compliance Standards",
-    "tagline": "Open-access emission limits across 10 jurisdictions, DVS 2205/2207 thermoplastic fabrication rules, ASHRAE 110 laboratory exhaust specs, and zero-login engineering calculators maintained by XICHENG EP LTD (plastic-xc.com).",
+    "heroEyebrow": "XICHENG EP LTD · OPEN ENGINEERING STANDARDS",
+    "heroTitle": "Corrosion-Resistant Engineering Standards",
+    "tagline": "Open 10-region emission limits, DVS 2205/2207 fabrication specs, and ASHRAE 110 lab exhaust calculators by XICHENG EP LTD.",
     "description": "Zero-login open engineering reference directory maintained by XICHENG EP LTD (Flagship Main Site: plastic-xc.com; founded 2009), hosting 4 specialized engineering hubs covering thermoplastic fabrication, 10-region acid-gas & VOC stack limits (incl. Vietnam MONRE QCVN 19:2024), ASHRAE 110/EN 14175 lab exhaust, and DVS 2205 pickling & chemical tanks.",
     "license": "CC-BY-4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "accentColor": "#0056A3"
   },
   "heroMedia": {
-    "path": "/assets/media/manufacturing-base-aerial.webp",
-    "width": 1280,
-    "height": 720,
-    "figCode": "Fig. 01",
-    "title": "XICHENG EP LTD Direct OEM Production Base & Export Yard",
-    "caption": "4 China Production Bases · 30+ Subsidiary Factories · 2 Vietnam Overseas Branches (Est. 2009)",
-    "alt": "Aerial view of the XICHENG EP LTD industrial thermoplastic manufacturing base and export dispatch yard"
+    "path": "/assets/media/scrubber-assembly-bay-lineup.webp",
+    "width": 1600,
+    "height": 1200,
+    "title": "XICHENG EP LTD Vertical PP Packed-Bed Scrubber Assembly Bay",
+    "caption": "Serial assembly lineup of vertical polypropylene packed-bed wet scrubbers with recirculation piping and integrated sumps",
+    "alt": "Five large vertical polypropylene packed-bed wet scrubbers aligned inside the XICHENG EP assembly bay with side recirculation pumps, piping, and integrated sumps"
   },
   "kpis": [
     { "value": "4", "label": "Live Engineering Hubs" },
@@ -134,10 +133,10 @@
       "name": "Laboratory Exhaust & Fume-Hood Compliance Standards",
       "division": "XICHENG LAB — XICHENG EP LTD",
       "domainLabel": "xicheng-lab.com",
-      "image": "/assets/media/scrubber-assembly-bay-lineup.webp",
-      "imageWidth": 1600,
-      "imageHeight": 1200,
-      "imageAlt": "Serial assembly bay lineup of vertical polypropylene acid-exhaust abatement units with recirculation piping and integrated sumps",
+      "image": "/assets/media/scrubber-sight-glass-qa-assembly.webp",
+      "imageWidth": 1920,
+      "imageHeight": 1440,
+      "imageAlt": "Fabrication technician torque-fastening a clear acrylic inspection window hatch onto a polypropylene corrosion-resistant enclosure",
       "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/",
       "standardsUrl": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/standards/",
       "llmsTxtUrl": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/llms.txt",
@@ -178,6 +177,15 @@
   ],
   "manufacturingGallery": [
     {
+      "figCode": "Fig. 01",
+      "path": "/assets/media/manufacturing-base-aerial.webp",
+      "width": 1280,
+      "height": 720,
+      "title": "XICHENG EP Production Base & Export Yard",
+      "caption": "Direct OEM manufacturing facility supporting 4 China bases, 30+ factories, and 2 Vietnam branches.",
+      "alt": "Aerial view of the XICHENG EP LTD industrial thermoplastic manufacturing base and export dispatch yard"
+    },
+    {
       "figCode": "Fig. 02",
       "path": "/assets/media/pph-flange-nozzle-weld-detail.webp",
       "width": 1280,
@@ -194,15 +202,6 @@
       "title": "Gantry Rigging Bay (>2.2 m Class)",
       "caption": "Overhead heavy-lift handling for large-bore PP towers and bolted split shells.",
       "alt": "Heavy gantry crane and forklift rigging a large-diameter polypropylene vessel shell inside the fabrication bay"
-    },
-    {
-      "figCode": "Fig. 04",
-      "path": "/assets/media/scrubber-sight-glass-qa-assembly.webp",
-      "width": 1920,
-      "height": 1440,
-      "title": "Inspection Port & Gasket Torque QA",
-      "caption": "Precision bolting and chemical-resistant EPDM/PTFE gasket sealing on clear process ports.",
-      "alt": "Fabrication technician torque-fastening a clear acrylic inspection window hatch onto a polypropylene vessel shell"
     }
   ],
   "certificationsLedger": [
