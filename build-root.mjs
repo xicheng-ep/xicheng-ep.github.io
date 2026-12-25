@@ -79,11 +79,7 @@ async function copyDirRecursive(srcDir, destDir) {
   return count;
 }
 
-const BRAND_MARK_SVG = `<svg class="brand-mark" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" focusable="false">
-  <rect x="1.5" y="1.5" width="33" height="33" rx="5" fill="#10243e" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
-  <path d="M9 11h4.2l4.8 6.4L22.8 11H27l-6.8 8.8L27 25h-4.2l-4.8-6.4L13.2 25H9l6.8-8.8L9 11z" fill="#f8fafc"/>
-  <rect x="9" y="27.5" width="18" height="2" rx="1" fill="#38bdf8"/>
-</svg>`;
+const BRAND_MARK_LOGO = `<span class="brand-mark-logo"><img src="/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="34" height="34" decoding="async" fetchpriority="high"></span>`;
 
 const INLINE_CSS = `:root{
   --navy-950:#0b1628;
@@ -119,7 +115,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-bright);out
 .topbar{position:sticky;top:0;z-index:40;background:rgba(11,22,40,0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1);min-height:64px;display:flex;align-items:center}
 .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
 .brand{display:inline-flex;align-items:center;gap:0.7rem;text-decoration:none;color:#f8fafc;min-width:0;flex-shrink:0}
-.brand-mark{flex-shrink:0}
+.brand-mark-logo{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:3px;background:#ffffff;border-radius:7px;border:1px solid rgba(255,255,255,0.28);box-shadow:0 2px 8px rgba(2,6,23,0.38);overflow:hidden;flex-shrink:0}
+.brand-mark-logo img{width:100%;height:100%;object-fit:contain;display:block}
 .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-name{font-weight:800;font-size:0.98rem;letter-spacing:0.04em;color:#f8fafc;white-space:nowrap}
 .brand-sub{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;color:#94a3b8;white-space:nowrap}
@@ -232,6 +229,10 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-bright);out
 .site-footer a:hover{color:#ffffff;text-decoration:underline}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.12)}
 .footer-col{min-width:0}
+.footer-brand-lockup{display:inline-flex;align-items:center;gap:0.65rem;margin-bottom:0.75rem}
+.footer-brand-lockup .footer-heading{margin:0;font-size:0.9rem;color:#ffffff}
+.footer-logo-badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:2px;background:#ffffff;border-radius:6px;border:1px solid rgba(255,255,255,0.24);box-shadow:0 1px 4px rgba(2,6,23,0.35);overflow:hidden;flex-shrink:0}
+.footer-logo-badge img{width:100%;height:100%;object-fit:contain;display:block}
 .footer-heading{margin:0 0 0.75rem;font-family:var(--font-mono);font-size:0.78rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#f8fafc}
 .footer-copy{margin:0 0 0.6rem;color:#cbd5e1;line-height:1.58}
 .footer-list{list-style:none;padding:0;margin:0;display:grid;gap:0.45rem}
@@ -301,6 +302,12 @@ function buildJsonLd(cfg, is404 = false) {
     legalName: cfg.company.fullLegalName,
     foundingDate: cfg.company.founded,
     url: cfg.company.flagshipUrl || 'https://plastic-xc.com',
+    logo: {
+      '@type': 'ImageObject',
+      url: `${origin}/assets/media/xicheng-logo.webp`,
+      width: 250,
+      height: 250,
+    },
     email: cfg.company.email,
     telephone: cfg.company.telephone,
     address: postalAddress,
@@ -406,7 +413,7 @@ function buildTopbarHtml(cfg) {
   return `<header class="topbar">
     <div class="wrap topbar-row">
       <a class="brand" href="/">
-        ${BRAND_MARK_SVG}
+        ${BRAND_MARK_LOGO}
         <span class="brand-text">
           <span class="brand-name">${escapeHtml(cfg.site.shortName || 'XICHENG EP')}</span>
           <span class="brand-sub">${escapeHtml(cfg.site.navTagline || 'Engineering Standards')}</span>
@@ -461,7 +468,10 @@ function buildFooterHtml(cfg) {
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-col">
-          <h2 class="footer-heading">${escapeHtml(cfg.company.legalName)}</h2>
+          <div class="footer-brand-lockup">
+            <span class="footer-logo-badge"><img src="/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="30" height="30" decoding="async"></span>
+            <h2 class="footer-heading">${escapeHtml(cfg.company.legalName)}</h2>
+          </div>
           <p class="footer-copy">${escapeHtml(cfg.company.fullLegalName)} &middot; Founded ${escapeHtml(cfg.company.founded)} (${escapeHtml(cfg.company.heritageLabel)}).</p>
           <p class="footer-copy">Open engineering documentation published under <a href="${escapeHtml(cfg.site.licenseUrl)}" rel="license noopener">${escapeHtml(cfg.site.license)}</a>. Last verified ${escapeHtml(cfg.lastUpdated)} &middot; <a href="${escapeHtml(cfg.repoUrl)}" rel="noopener noreferrer">GitHub Source</a>.</p>
           <p class="footer-copy">Flagship Main Site: <a href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">plastic-xc.com</a> &middot; Engineering Desk: <a href="mailto:${escapeHtml(cfg.company.email)}">${escapeHtml(cfg.company.email)}</a></p>
@@ -578,6 +588,7 @@ function buildIndexHtml(cfg) {
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="${escapeHtml(origin)}/">
+  <link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">
   <link rel="describedby" type="text/markdown" title="Open Engineering Directory (llms.txt)" href="${escapeHtml(origin)}/llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escapeHtml(cfg.site.name)}">
@@ -730,6 +741,7 @@ function build404Html(cfg) {
   <meta name="robots" content="noindex, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="${escapeHtml(origin)}/404.html">
+  <link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">
   <link rel="describedby" type="text/markdown" href="${escapeHtml(origin)}/llms.txt">
   <style>${INLINE_CSS}</style>
   <script type="application/ld+json">
@@ -863,6 +875,13 @@ async function selfValidateOutputs(files, cfg) {
       if (org?.url !== 'https://plastic-xc.com') {
         throw new Error(`Organization.url must be https://plastic-xc.com in ${name}`);
       }
+      const expectedLogoUrl = `${cfg.origin.replace(/\/+$/, '')}/assets/media/xicheng-logo.webp`;
+      if (org?.logo?.url !== expectedLogoUrl || org?.logo?.width !== 250 || org?.logo?.height !== 250) {
+        throw new Error(`Organization.logo missing or invalid in ${name}`);
+      }
+      if (!content.includes('<link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">')) {
+        throw new Error(`Missing favicon <link rel="icon"> in ${name}`);
+      }
       for (const s of org?.sameAs || []) {
         if (siblingDomains.some((d) => String(s).toLowerCase().includes(d))) {
           throw new Error(`Forbidden sibling sameAs in root-hub/dist/${name}: ${s}`);
@@ -895,6 +914,10 @@ async function selfValidateOutputs(files, cfg) {
     if (!imgInfo || !imgInfo.isFile() || imgInfo.size === 0) {
       throw new Error(`Hero local asset missing or empty in dist: ${relImg}`);
     }
+  }
+  const logoInfo = await stat(path.join(DIST_DIR, 'assets/media/xicheng-logo.webp')).catch(() => null);
+  if (!logoInfo || !logoInfo.isFile() || logoInfo.size === 0) {
+    throw new Error('Brand logo asset missing or empty in dist: assets/media/xicheng-logo.webp');
   }
 }
 
