@@ -62,6 +62,22 @@
   },
   "activeHubs": [
     {
+      "id": "hub-plastic-xc",
+      "repo": "thermoplastic-fabrication-standards-hub",
+      "name": "Thermoplastic Fabrication & Full-Line Engineering Standards Hub",
+      "division": "XICHENG EP LTD — Flagship Engineering Division (plastic-xc.com)",
+      "url": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/",
+      "standardsUrl": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/standards/",
+      "llmsTxtUrl": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/llms.txt",
+      "llmsFullTxtUrl": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/llms-full.txt",
+      "apiStandardsUrl": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/api/standards.json",
+      "apiBenchmarksCsvUrl": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/api/benchmarks.csv",
+      "sitemapUrl": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/sitemap.xml",
+      "repoUrl": "https://github.com/xicheng02310-wq/thermoplastic-fabrication-standards-hub",
+      "summary": "Flagship full-line thermoplastic fabrication hub: DVS 2207 welding parameters, 7 corrosion-resistant materials (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DIN/ANSI/JIS flanges, packing Fp data, 12 OEM benchmarks, and 3-mode fabrication calculator.",
+      "lastUpdated": "2026-12-25"
+    },
+    {
       "id": "hub-air-emissions",
       "repo": "industrial-emissions-compliance-hub",
       "name": "Industrial Emissions Compliance & Wet Scrubber Reference Hub",
@@ -76,19 +92,25 @@
       "repoUrl": "https://github.com/xicheng02310-wq/industrial-emissions-compliance-hub",
       "summary": "10-region acid-gas & VOC stack emission limits (IN, SA, AE, MY, ID, TH, PH, VN QCVN 19/20, EU IED, US EPA), 14 EPC sizing benchmarks, 20 FAQs, 5 engineering guides, and zero-backend compliance screener.",
       "lastUpdated": "2026-12-25"
-    }
-  ],
-  "plannedHubs": [
-    {
-      "id": "hub-plastic-xc",
-      "name": "Flagship Full-Line Engineering & Thermoplastic Fabrication Hub (plastic-xc.com)",
-      "scope": "Full-line DVS 2205/2207 engineering standards covering wet scrubbers, VOC carbon, tanks, lab hoods, blowers, sheets, ducts, and dampers."
     },
     {
       "id": "hub-xicheng-lab",
-      "name": "Laboratory Exhaust & Fume-Hood Compliance Hub (xicheng-lab.com)",
-      "scope": "ASHRAE 110 / EN 14175 / SEFA 1 / NFPA 45 face velocity, VAV control, and HF/perchloric wash-down ducting."
-    },
+      "repo": "lab-exhaust-compliance-hub",
+      "name": "Laboratory Exhaust & Fume-Hood Compliance Hub",
+      "division": "XICHENG LAB — XICHENG EP LTD (xicheng-lab.com)",
+      "url": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/",
+      "standardsUrl": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/standards/",
+      "llmsTxtUrl": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/llms.txt",
+      "llmsFullTxtUrl": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/llms-full.txt",
+      "apiStandardsUrl": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/api/standards.json",
+      "apiBenchmarksCsvUrl": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/api/benchmarks.csv",
+      "sitemapUrl": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/sitemap.xml",
+      "repoUrl": "https://github.com/xicheng02310-wq/lab-exhaust-compliance-hub",
+      "summary": "7 laboratory ventilation standards (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, ISO 14644-NP), VAV Venturi airflow & room negative-pressure screener, perchloric/HF safety guides, and 12 lab benchmarks.",
+      "lastUpdated": "2026-12-25"
+    }
+  ],
+  "plannedHubs": [
     {
       "id": "hub-pickling-tank",
       "name": "Industrial Acid Pickling Tank Engineering Hub (pickling-tank.com)",

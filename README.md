@@ -13,7 +13,9 @@ Host-root GitHub Pages site (`https://xicheng02310-wq.github.io/`) maintained by
 
 ## Active Subpath Hubs
 
+- **[Thermoplastic Fabrication & Full-Line Engineering Standards Hub](https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/)** — Flagship full-line hub covering DVS 2207 welding, 7 corrosion-resistant materials (`PP-H`, `PPs`, `PPs-el`, `PVC-U`, `CPVC`, `PVDF`, `FRP-VE`), DIN/ANSI/JIS flanges, packing `Fp` data, and 3-mode fabrication calculator.
 - **[Industrial Emissions Compliance & Wet Scrubber Reference Hub](https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/)** — 10-region acid-gas & VOC stack emission limits (`IN`, `SA`, `AE`, `MY`, `ID`, `TH`, `PH`, `VN` QCVN 19/20, `EU`, `US`), 14 EPC benchmarks, 20 FAQs, 5 engineering guides, and zero-backend compliance screener.
+- **[Laboratory Exhaust & Fume-Hood Compliance Hub](https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/)** — 7 laboratory ventilation standards (`ASHRAE 110`, `ANSI Z9.5`, `EN 14175`, `SEFA 1`, `NFPA 45`, `OSHA 1910.1450`, `ISO 14644-NP`), VAV Venturi & room negative-pressure screener, and perchloric/HF safety guides.
 
 ## Companion Open-Source Repositories
 

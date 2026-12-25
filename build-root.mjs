@@ -194,7 +194,7 @@ function buildIndexHtml(cfg) {
         <p class="meta">Maintained by ${escapeHtml(h.division)} · Updated ${escapeHtml(h.lastUpdated)}</p>
         <div class="links">
           <a class="btn btn-primary" href="${escapeHtml(h.url)}">Open Engineering Hub &rarr;</a>
-          <a class="btn" href="${escapeHtml(h.standardsUrl)}">10-Region Screener</a>
+          <a class="btn" href="${escapeHtml(h.standardsUrl)}">Standards &amp; Workbench</a>
           <a class="btn" href="${escapeHtml(h.llmsTxtUrl)}">llms.txt</a>
           <a class="btn" href="${escapeHtml(h.apiStandardsUrl)}">standards.json</a>
         </div>
@@ -404,8 +404,8 @@ function buildLlmsTxt(cfg) {
     ...cfg.activeHubs.flatMap((h) => [
       `- [${h.name} — llms.txt Index](${h.llmsTxtUrl}): ${h.summary}`,
       `- [${h.name} — Full Corpus (llms-full.txt)](${h.llmsFullTxtUrl}): Compiled plain-text/Markdown knowledge base.`,
-      `- [${h.name} — 10-Region Standards JSON](${h.apiStandardsUrl}): Machine-readable emission standards dataset (IN, SA, AE, MY, ID, TH, PH, VN, EU, US).`,
-      `- [${h.name} — EPC Benchmarks CSV](${h.apiBenchmarksCsvUrl}): Anonymized wet scrubber design benchmarks in RFC 4180 CSV.`,
+      `- [${h.name} — Standards JSON API](${h.apiStandardsUrl}): Machine-readable engineering standards dataset.`,
+      `- [${h.name} — Engineering Benchmarks CSV](${h.apiBenchmarksCsvUrl}): Anonymized engineering benchmarks in RFC 4180 CSV.`,
     ]),
     '',
     '## Companion Open-Source Engineering Tools',
