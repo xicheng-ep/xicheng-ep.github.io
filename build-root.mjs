@@ -148,7 +148,7 @@ h1,h2,th{text-wrap:balance}
 
 /* Pure White 68px Architectural Topbar — Native Transparent Logo */
 .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.98);border-bottom:1px solid var(--border-weak);min-block-size:68px;display:flex;align-items:center}
-.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-block-size:68px}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-block-size:67px}
 .brand{display:inline-flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--ink-primary);min-width:0;flex-shrink:0}
 .brand:hover{color:var(--ink-primary)}
 .brand-logo{width:36px;height:36px;object-fit:contain;background:transparent;border:0;box-shadow:none;padding:0;flex-shrink:0}
@@ -175,27 +175,22 @@ h1,h2,th{text-wrap:balance}
 .mobile-nav-panel a.mobile-cta{margin-top:0.35rem;background:var(--brand-primary);color:#FFFFFF;font-weight:500;justify-content:center}
 .mobile-nav-panel a.mobile-cta:hover{background:var(--brand-hover);color:#FFFFFF}
 
-/* Pure White 52/48 Editorial Split Hero */
-.hero{background:var(--bg-canvas);border-bottom:1px solid var(--border-weak);padding:clamp(2.5rem,4.5vw,4.25rem) 0 clamp(2.25rem,4vw,3.75rem)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:center}
-.hero-copy{min-width:0}
-.eyebrow{margin:0 0 0.75rem;font-family:var(--font-sans);font-size:0.785rem;font-weight:600;letter-spacing:0.04em;color:var(--brand-primary)}
-.hero h1{margin:0 0 1rem;font-size:clamp(2rem,3.1vw,2.85rem);line-height:1.12;letter-spacing:-0.025em;font-weight:600;color:var(--ink-primary)}
-.hero-lead{margin:0 0 1.75rem;max-width:56ch;font-size:clamp(0.98rem,1.1vw,1.05rem);line-height:1.64;color:var(--ink-secondary)}
+/* Full-Bleed Edge-to-Edge Panoramic Hero + Translucent White Editorial Panel (Nederman / Swiss Pattern) */
+.hero{position:relative;overflow:hidden;min-block-size:clamp(480px,60vh,620px);display:flex;align-items:center;background:#E8EEF4;border-bottom:1px solid var(--border-std);padding:0}
+.hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:0;display:block}
+.hero-inner{position:relative;z-index:2;width:100%;padding-block:clamp(2.5rem,4.5vw,3.75rem)}
+.hero-panel{max-width:560px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.96);border-left:3px solid var(--brand-primary);border-radius:2px;padding:clamp(1.6rem,2.5vw,2.25rem);box-shadow:0 12px 36px rgba(15,23,42,0.12);min-width:0}
+.eyebrow{margin:0 0 0.7rem;font-family:var(--font-sans);font-size:0.785rem;font-weight:600;letter-spacing:0.04em;color:var(--brand-primary)}
+.hero h1{margin:0 0 0.95rem;font-size:clamp(1.85rem,2.6vw,2.5rem);line-height:1.14;letter-spacing:-0.022em;font-weight:600;color:var(--ink-primary)}
+.hero-lead{margin:0 0 1.5rem;max-width:52ch;font-size:clamp(0.95rem,1.05vw,1.02rem);line-height:1.62;color:var(--ink-secondary)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center}
+.hero-caption-plaque{position:absolute;right:clamp(1rem,2.5vw,2rem);bottom:1rem;z-index:2;margin:0;background:rgba(255,255,255,0.92);color:var(--ink-secondary);font-family:var(--font-mono);font-size:0.72rem;line-height:1.35;padding:0.35rem 0.7rem;border:1px solid rgba(207,215,224,0.92);border-radius:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;padding:0.72rem 1.3rem;min-block-size:44px;border-radius:2px;font-size:0.92rem;font-weight:500;text-decoration:none;cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
 .btn-primary{background:var(--brand-primary);border:1px solid var(--brand-primary);color:#FFFFFF}
 .btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover);color:#FFFFFF}
 .btn-outline{background:var(--bg-canvas);border:1px solid var(--border-strong);color:var(--ink-primary)}
 .btn-outline:hover{background:var(--bg-stone);border-color:var(--brand-primary);color:var(--brand-primary)}
-
-/* Bright Unobstructed Hero Photography — Caption Below */
-.hero-figure{margin:0;min-width:0}
-.photo-frame{border:1px solid var(--border-weak);border-radius:2px;overflow:hidden;background:var(--bg-stone);aspect-ratio:16/10}
-.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 48%}
-.figure-caption{margin-top:0.65rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.35rem 0.65rem;font-size:0.8125rem;line-height:1.45;color:var(--ink-muted)}
 .fig-code{font-family:var(--font-mono);font-size:0.75rem;font-weight:600;color:var(--ink-primary);white-space:nowrap}
-.fig-title{font-weight:500;color:var(--ink-secondary)}
 
 /* Architectural Stone 4-KPI Hairline Strip */
 .kpi-strip{background:var(--bg-stone);border-bottom:1px solid var(--border-weak)}
@@ -317,13 +312,18 @@ h1,h2,th{text-wrap:balance}
 
 /* Responsive Breakpoints */
 @media (max-width:1040px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-figure{max-width:760px}
   .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1023px){
+  .hero-caption-plaque{display:none}
 }
 @media (max-width:860px){
   .topbar-nav,.topbar-actions{display:none}
   .mobile-nav{display:block}
+  .hero{display:flex;flex-direction:column;align-items:stretch;min-block-size:auto;background:var(--bg-canvas)}
+  .hero-bg-img{position:static;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 45%}
+  .hero-inner{padding-block:0}
+  .hero-panel{max-width:100%;background:var(--bg-canvas);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-top:3px solid var(--brand-primary);border-radius:0;box-shadow:none;padding:1.25rem 0 1.5rem}
   .connected-grid-2,.footer-grid{grid-template-columns:1fr}
   .swipe-cue{display:block}
   .spec-table tbody th:first-child,.spec-table thead th:first-child{position:sticky;left:0;z-index:2;border-right:1px solid var(--border-weak)}
@@ -709,8 +709,9 @@ ${safeJsonForHtmlScript(jsonLd)}
   ${buildTopbarHtml(cfg, { isHome: true })}
 
   <section class="hero" aria-labelledby="hero-heading">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
+    <img class="hero-bg-img" src="${escapeHtml(heroMedia.path)}" alt="${escapeHtml(heroMedia.alt)}" width="${escapeHtml(heroMedia.width)}" height="${escapeHtml(heroMedia.height)}" fetchpriority="high" decoding="async">
+    <div class="wrap hero-inner">
+      <div class="hero-panel">
         <p class="eyebrow">${escapeHtml(cfg.site.heroEyebrow)}</p>
         <h1 id="hero-heading">${escapeHtml(cfg.site.heroTitle)}</h1>
         <p class="hero-lead">${escapeHtml(cfg.site.tagline)}</p>
@@ -719,17 +720,8 @@ ${safeJsonForHtmlScript(jsonLd)}
           <a class="btn btn-outline" href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">Visit plastic-xc.com &rarr;</a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <div class="photo-frame">
-          <img src="${escapeHtml(heroMedia.path)}" alt="${escapeHtml(heroMedia.alt)}" width="${escapeHtml(heroMedia.width)}" height="${escapeHtml(heroMedia.height)}" fetchpriority="high" decoding="async">
-        </div>
-        <figcaption class="figure-caption">
-          <span class="fig-code">${escapeHtml(heroMedia.figCode || 'Fig. 01')}</span>
-          <span class="fig-title">${escapeHtml(heroMedia.title)}</span>
-          <span>&mdash; ${escapeHtml(heroMedia.caption)}</span>
-        </figcaption>
-      </figure>
     </div>
+    <p class="hero-caption-plaque">${escapeHtml(heroMedia.figCode || 'Fig. 01')} &mdash; XICHENG EP Production Base &middot; 4 CN Bases &middot; 2 VN Branches</p>
   </section>
 
   <section class="kpi-strip" aria-label="Registry coverage summary">
