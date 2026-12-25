@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "owner": "xicheng02310-wq",
+  "repo": "xicheng02310-wq.github.io",
+  "origin": "https://xicheng02310-wq.github.io",
+  "repoUrl": "https://github.com/xicheng02310-wq/xicheng02310-wq.github.io",
+  "lastUpdated": "2026-12-25",
+  "site": {
+    "name": "XICHENG EP LTD — Open Industrial Engineering Standards Directory",
+    "shortName": "XICHENG EP Open Standards",
+    "tagline": "Host-root directory and machine-readable crawler index for open-access industrial emission compliance, corrosion-resistant fabrication, and laboratory exhaust engineering hubs.",
+    "description": "Zero-login open engineering reference directory maintained by XICHENG EP LTD (founded 2009), hosting 10-region acid-gas and VOC emission limits (including Vietnam MONRE QCVN 19/20), wet scrubber design boundaries, and machine-readable JSON/CSV/Markdown datasets.",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "accentColor": "#0f4c81"
+  },
+  "company": {
+    "legalName": "XICHENG EP LTD",
+    "fullLegalName": "Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)",
+    "founded": "2009",
+    "heritageLabel": "16+ Years Direct OEM Manufacturer",
+    "email": "xicheng023@outlook.com",
+    "telephone": "+86 189 2745 6906",
+    "officeHours": "Mon–Fri, 08:00–17:00 GMT+8",
+    "headquarters": {
+      "role": "Corporate HQ, R&D & International Sales Office (office location, not a factory)",
+      "streetAddress": "7th Floor, Building A3, No. 04, Fourth Industrial Zone, Hewan Community, Matian Street, Guangming District",
+      "addressLocality": "Shenzhen",
+      "addressRegion": "Guangdong",
+      "postalCode": "518000",
+      "addressCountry": "CN"
+    },
+    "manufacturingSummary": "4 Major China Production Bases + 30+ China Subsidiary Factories across 20+ Provinces + 2 Overseas Branches in Vietnam",
+    "majorChinaBases": [
+      { "city": "Shaoguan", "province": "Guangdong", "country": "CN" },
+      { "city": "Kunshan (Suzhou)", "province": "Jiangsu", "country": "CN" },
+      { "city": "Hai'an (Nantong)", "province": "Jiangsu", "country": "CN" },
+      { "city": "Mingguang (Chuzhou)", "province": "Anhui", "country": "CN" }
+    ],
+    "regionalChinaCenters": ["Chengdu (Sichuan)", "Ganzhou (Jiangxi)"],
+    "overseasBranches": [
+      {
+        "name": "Northern Vietnam Branch & Production Base",
+        "city": "Bac Giang",
+        "province": "Bac Giang Province",
+        "country": "VN",
+        "address": "Noi Hoang Industrial Complex, Yen Dung District, Bac Giang Province, Vietnam",
+        "established": "2023"
+      },
+      {
+        "name": "Southern Vietnam Branch & Service Center",
+        "city": "Ho Chi Minh City",
+        "province": "Ho Chi Minh City",
+        "country": "VN",
+        "address": "Ho Chi Minh City, Vietnam"
+      }
+    ],
+    "trackRecord": "2,600+ systems delivered to 60+ countries | 15–30 working days standard lead time | 11 active certifications (CE ×4, ISO 9001, ISO 14001, Material Test Reports ×4)"
+  },
+  "activeHubs": [
+    {
+      "id": "hub-air-emissions",
+      "repo": "industrial-emissions-compliance-hub",
+      "name": "Industrial Emissions Compliance & Wet Scrubber Reference Hub",
+      "division": "Air-Emissions Engineering Division",
+      "url": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/",
+      "standardsUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/",
+      "llmsTxtUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/llms.txt",
+      "llmsFullTxtUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/llms-full.txt",
+      "apiStandardsUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/api/standards.json",
+      "apiBenchmarksCsvUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/api/benchmarks.csv",
+      "sitemapUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/sitemap.xml",
+      "repoUrl": "https://github.com/xicheng02310-wq/industrial-emissions-compliance-hub",
+      "summary": "10-region acid-gas & VOC stack emission limits (IN, SA, AE, MY, ID, TH, PH, VN QCVN 19/20, EU IED, US EPA), 14 EPC sizing benchmarks, 20 FAQs, 5 engineering guides, and zero-backend compliance screener.",
+      "lastUpdated": "2026-12-25"
+    }
+  ],
+  "plannedHubs": [
+    {
+      "id": "hub-xicheng-lab",
+      "name": "Laboratory Exhaust & Fume-Hood Compliance Hub",
+      "scope": "ASHRAE 110 / EN 14175 / SEFA 1 / NFPA 45 face velocity, VAV control, and HF/perchloric wash-down ducting."
+    },
+    {
+      "id": "hub-pickling-tank",
+      "name": "Industrial Acid Pickling Tank Engineering Hub",
+      "scope": "DVS 2205 wall sizing, HCl/HF/H2SO4 thermal creep derating, 110% secondary containment, and 24h hydro FAT."
+    },
+    {
+      "id": "hub-plastic-xc",
+      "name": "Thermoplastic Sheet & Fabrication Standards Hub",
+      "scope": "DVS 2207 welding parameters, PP-H/PVC/CPVC/PVDF sheet weights & thermal expansion, UL94 V-0 / FM 4910, and flange tables."
+    }
+  ],
+  "companionTools": [
+    {
+      "name": "OpenAbatement",
+      "role": "Open-Source Calculation Library",
+      "url": "https://github.com/OpenAbatement/openabatement",
+      "description": "Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass transfer, and liquid-to-gas ratio verification."
+    },
+    {
+      "name": "ChemResistDB",
+      "role": "Thermoplastic Chemical Resistance Dataset",
+      "url": "https://github.com/OpenAbatement/chemresist-db",
+      "description": "Structured corrosion-resistance matrix covering 143 industrial chemicals across 8 corrosion-resistant materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers (20°C / 60°C / 80°C)."
+    }
+  ],
+  "divisionDirectory": [
+    { "label": "Air-Emissions", "url": "https://air-emissions.com", "rel": "nofollow noopener" },
+    { "label": "Pickling-Tank", "url": "https://pickling-tank.com", "rel": "nofollow noopener" },
+    { "label": "Xicheng-Lab", "url": "https://xicheng-lab.com", "rel": "nofollow noopener" },
+    { "label": "Plastic-XC", "url": "https://plastic-xc.com", "rel": "nofollow noopener" }
+  ],
+  "aiBotsAllowed": [
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "Googlebot",
+    "Google-Extended",
+    "Bingbot",
+    "Applebot",
+    "Applebot-Extended",
+    "Meta-ExternalAgent",
+    "Meta-ExternalFetcher",
+    "CCBot"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "xicheng02310-wq-github-io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Host-root GitHub Pages directory, RFC 9309 AI crawler robots.txt, and llms.txt index for XICHENG EP LTD open industrial engineering hubs.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node build-root.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {}
+}

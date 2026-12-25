@@ -1,0 +1,9 @@
+dist/
+node_modules/
+.env
+.env.*
+desktop.ini
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
