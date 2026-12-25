@@ -176,8 +176,8 @@ h1,h2,th{text-wrap:balance}
 .mobile-nav-panel a.mobile-cta:hover{background:var(--brand-hover);color:#FFFFFF}
 
 /* Borderless Cinematic Full-Bleed Industrial Hero (Munters / Rochling / Labconco Pattern) */
-.hero{position:relative;overflow:hidden;min-block-size:clamp(500px,62vh,640px);display:flex;align-items:center;background:#0F1C2E;border-bottom:1px solid var(--border-std);padding:0}
-.hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;z-index:0;display:block}
+.hero{position:relative;overflow:hidden;min-block-size:clamp(580px,calc(100vh - 176px),880px);min-block-size:clamp(580px,calc(100svh - 176px),880px);display:flex;align-items:center;background:#0F1C2E;border-bottom:1px solid var(--border-std);padding:0}
+.hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;z-index:0;display:block}
 .hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,22,38,0.84) 0%,rgba(11,22,38,0.62) 38%,rgba(11,22,38,0.16) 72%,rgba(11,22,38,0.04) 100%);pointer-events:none}
 .hero-inner{position:relative;z-index:2;width:100%;padding-block:clamp(3rem,5vw,4.5rem)}
 .hero-copy{position:relative;z-index:2;max-width:620px;background:transparent;border:0;box-shadow:none;padding:0;min-width:0}
@@ -320,7 +320,7 @@ h1,h2,th{text-wrap:balance}
   .mobile-nav{display:block}
   .hero{display:flex;flex-direction:column;align-items:stretch;min-block-size:auto;background:var(--bg-canvas)}
   .hero-scrim{display:none}
-  .hero-bg-img{position:static;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 46%}
+  .hero-bg-img{position:static;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 54%}
   .hero-inner{padding-block:0}
   .hero-copy{max-width:100%;padding:1.35rem 0 1.65rem;border-top:3px solid var(--brand-primary)}
   .hero .eyebrow{color:var(--brand-primary)}
