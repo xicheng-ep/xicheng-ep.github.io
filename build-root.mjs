@@ -147,7 +147,7 @@ h1,h2,th{text-wrap:balance}
 .wrap{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 clamp(1rem,2.8vw,2.5rem)}
 
 /* Pure White 68px Architectural Topbar — Native Transparent Logo */
-.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.98);border-bottom:1px solid var(--border-weak);min-block-size:68px;display:flex;align-items:center}
+.topbar{position:sticky;top:0;z-index:40;background:#FFFFFF;border-bottom:1px solid var(--border-weak);min-block-size:68px;display:flex;align-items:center}
 .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-block-size:67px}
 .brand{display:inline-flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--ink-primary);min-width:0;flex-shrink:0}
 .brand:hover{color:var(--ink-primary)}
@@ -247,7 +247,7 @@ h1,h2,th{text-wrap:balance}
 .proof-block-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem 1rem;margin-bottom:1rem}
 .proof-block-head h3{margin:0;font-size:1.08rem;font-weight:600;color:var(--ink-primary)}
 .proof-block-head p{margin:0;font-size:0.86rem;color:var(--ink-muted)}
-.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem}
+.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 .proof-fig{margin:0;min-width:0;display:flex;flex-direction:column}
 .proof-img-wrap{aspect-ratio:16/10;border:1px solid var(--border-std);border-radius:2px;overflow:hidden;background:var(--bg-canvas)}
 .proof-img-wrap img{width:100%;height:100%;object-fit:cover}
@@ -311,9 +311,6 @@ h1,h2,th{text-wrap:balance}
 .not-found-actions{display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.35rem}
 
 /* Responsive Breakpoints */
-@media (max-width:1040px){
-  .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 @media (max-width:1023px){
   .hero-caption-plaque{display:none}
 }
@@ -572,8 +569,8 @@ function buildFooterHtml(cfg) {
         </div>
       </div>
 
-      <div class="machine-strip" aria-label="Machine-readable index">
-        <span class="machine-label">Machine-Readable Index &middot; 5 Sitemaps &middot; 16 AI Crawlers</span>
+      <div class="machine-strip" aria-label="Open engineering index">
+        <span class="machine-label">Open Engineering Index &middot; 5 Sitemaps</span>
         <div class="machine-links">
           <a href="/llms.txt">llms.txt</a>
           <a href="/robots.txt">robots.txt</a>

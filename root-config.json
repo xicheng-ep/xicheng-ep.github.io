@@ -197,21 +197,12 @@
     },
     {
       "figCode": "Fig. 04",
-      "path": "/assets/media/thermoplastic-extrusion-welding-workshop.webp",
-      "width": 1200,
-      "height": 900,
-      "title": "DVS 2205 / 2207 Extrusion Workshop",
-      "caption": "CNC plate cutting and heavy rib stiffening on virgin PP-H and PPs chemical vessels.",
-      "alt": "Workshop fabrication of a ribbed PP-H chemical process vessel with continuous thermoplastic welding rod spool"
-    },
-    {
-      "figCode": "Fig. 05",
-      "path": "/assets/media/fat-hydrostatic-leak-test-yard.webp",
-      "width": 1280,
-      "height": 960,
-      "title": "24-Hour Hydrostatic FAT Yard",
-      "caption": "Full-depth water-fill leak verification and L/300 wall deflection check prior to dispatch.",
-      "alt": "Engineers performing 24-hour hydrostatic water-fill leak inspection on multi-cell polypropylene chemical vessels"
+      "path": "/assets/media/scrubber-sight-glass-qa-assembly.webp",
+      "width": 1920,
+      "height": 1440,
+      "title": "Inspection Port & Gasket Torque QA",
+      "caption": "Precision bolting and chemical-resistant EPDM/PTFE gasket sealing on clear process ports.",
+      "alt": "Fabrication technician torque-fastening a clear acrylic inspection window hatch onto a polypropylene vessel shell"
     }
   ],
   "certificationsLedger": [
