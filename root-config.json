@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "owner": "xicheng02310-wq",
   "repo": "xicheng02310-wq.github.io",
   "origin": "https://xicheng02310-wq.github.io",
@@ -7,13 +7,31 @@
   "lastUpdated": "2026-12-25",
   "site": {
     "name": "XICHENG EP LTD — Open Industrial Engineering Standards Directory",
-    "shortName": "XICHENG EP Open Standards",
-    "tagline": "Host-root directory and machine-readable crawler index for XICHENG EP LTD (plastic-xc.com) open-access thermoplastic fabrication, industrial emission compliance, laboratory exhaust, and DVS 2205 pickling tank engineering hubs.",
-    "description": "Zero-login open engineering reference directory maintained by XICHENG EP LTD (Flagship Main Site: plastic-xc.com; founded 2009), hosting 4 specialized engineering hubs covering thermoplastic fabrication, 10-region acid-gas & VOC stack limits (incl. Vietnam QCVN 19/20), ASHRAE 110/EN 14175 lab exhaust, and DVS 2205 pickling & chemical tanks.",
+    "shortName": "XICHENG EP",
+    "navTagline": "Engineering Standards",
+    "heroEyebrow": "XICHENG EP LTD · OPEN ENGINEERING REGISTRY",
+    "heroTitle": "Industrial Corrosion-Resistant Engineering & Compliance Standards",
+    "tagline": "Open-access design specifications, 10-region acid-gas stack limits, DVS 2205/2207 fabrication rules, and zero-login engineering calculators maintained by XICHENG EP LTD (plastic-xc.com).",
+    "description": "Zero-login open engineering reference directory maintained by XICHENG EP LTD (Flagship Main Site: plastic-xc.com; founded 2009), hosting 4 specialized engineering hubs covering thermoplastic fabrication, 10-region acid-gas & VOC stack limits (incl. Vietnam MONRE QCVN 19:2024), ASHRAE 110/EN 14175 lab exhaust, and DVS 2205 pickling & chemical tanks.",
     "license": "CC-BY-4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "accentColor": "#0f4c81"
+    "accentColor": "#0284c7"
   },
+  "heroMedia": {
+    "path": "/assets/media/manufacturing-base-aerial.webp",
+    "width": 1280,
+    "height": 720,
+    "badge": "DIRECT OEM · EST. 2009",
+    "title": "XICHENG EP Manufacturing Network",
+    "caption": "4 China Production Bases · 30+ Factories · 2 Vietnam Branches",
+    "alt": "Aerial view of the XICHENG EP LTD industrial thermoplastic manufacturing base and export dispatch yard"
+  },
+  "kpis": [
+    { "value": "4", "label": "Live Engineering Hubs" },
+    { "value": "20", "label": "Technical Guides" },
+    { "value": "10", "label": "Compliance Jurisdictions" },
+    { "value": "6", "label": "CN & VN Manufacturing Bases" }
+  ],
   "company": {
     "legalName": "XICHENG EP LTD",
     "fullLegalName": "Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)",
@@ -58,14 +76,17 @@
         "address": "Ho Chi Minh City, Vietnam"
       }
     ],
-    "trackRecord": "2,600+ systems delivered to 60+ countries | 15–30 working days standard lead time | 11 active certifications (CE ×4, ISO 9001, ISO 14001, Material Test Reports ×4)"
+    "trackRecord": "2,600+ systems delivered to 60+ countries · 15–30 working days standard lead time · 11 active certifications (CE ×4, ISO 9001, ISO 14001, Material Test Reports ×4)"
   },
   "activeHubs": [
     {
       "id": "hub-plastic-xc",
       "repo": "thermoplastic-fabrication-standards-hub",
-      "name": "Thermoplastic Fabrication & Full-Line Engineering Standards Hub",
-      "division": "XICHENG EP LTD — Flagship Engineering Division (plastic-xc.com)",
+      "name": "Thermoplastic Fabrication & Full-Line Engineering Standards",
+      "division": "XICHENG EP LTD — Flagship Division",
+      "domainLabel": "plastic-xc.com",
+      "badge": "FLAGSHIP FULL-LINE HUB",
+      "accent": "#0f5f73",
       "url": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/",
       "standardsUrl": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/standards/",
       "llmsTxtUrl": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/llms.txt",
@@ -74,14 +95,19 @@
       "apiBenchmarksCsvUrl": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/api/benchmarks.csv",
       "sitemapUrl": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/sitemap.xml",
       "repoUrl": "https://github.com/xicheng02310-wq/thermoplastic-fabrication-standards-hub",
+      "shortSummary": "DVS 2207 extrusion welding rules, 7 corrosion-resistant polymer matrices (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DIN/ANSI/JIS flanges, and a 3-mode fabrication calculator.",
       "summary": "Flagship full-line thermoplastic fabrication hub: DVS 2207 welding parameters, 7 corrosion-resistant materials (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DIN/ANSI/JIS flanges, packing Fp data, 12 OEM benchmarks, and 3-mode fabrication calculator.",
+      "chips": ["7 Polymers & DVS 2207", "DIN / ANSI / JIS Flanges", "3-Mode Calculator"],
       "lastUpdated": "2026-12-25"
     },
     {
       "id": "hub-air-emissions",
       "repo": "industrial-emissions-compliance-hub",
-      "name": "Industrial Emissions Compliance & Wet Scrubber Reference Hub",
-      "division": "XICHENG EP LTD (Flagship: plastic-xc.com)",
+      "name": "Industrial Emissions Compliance & Wet Scrubber Reference",
+      "division": "XICHENG EP LTD — Air Emissions",
+      "domainLabel": "air-emissions.com",
+      "badge": "10-REGION STACK LIMITS",
+      "accent": "#0d6e5b",
       "url": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/",
       "standardsUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/",
       "llmsTxtUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/llms.txt",
@@ -90,14 +116,19 @@
       "apiBenchmarksCsvUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/api/benchmarks.csv",
       "sitemapUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/sitemap.xml",
       "repoUrl": "https://github.com/xicheng02310-wq/industrial-emissions-compliance-hub",
+      "shortSummary": "10-region acid-gas and VOC emission limits (incl. Vietnam QCVN 19:2024, India CPCB, GCC, EU IED, US EPA), packed-bed scrubber boundaries, 40HQ splits, and live compliance screener.",
       "summary": "10-region acid-gas & VOC stack emission limits (IN, SA, AE, MY, ID, TH, PH, VN QCVN 19/20, EU IED, US EPA), 14 EPC sizing benchmarks, 20 FAQs, 5 engineering guides, and zero-backend compliance screener.",
+      "chips": ["10 Regions + QCVN 2024", "14 EPC Benchmarks", "Scrubber Screener"],
       "lastUpdated": "2026-12-25"
     },
     {
       "id": "hub-xicheng-lab",
       "repo": "lab-exhaust-compliance-hub",
-      "name": "Laboratory Exhaust & Fume-Hood Compliance Hub",
-      "division": "XICHENG LAB — XICHENG EP LTD (xicheng-lab.com)",
+      "name": "Laboratory Exhaust & Fume-Hood Compliance Standards",
+      "division": "XICHENG LAB — XICHENG EP LTD",
+      "domainLabel": "xicheng-lab.com",
+      "badge": "ASHRAE 110 · EN 14175",
+      "accent": "#0b5d8a",
       "url": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/",
       "standardsUrl": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/standards/",
       "llmsTxtUrl": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/llms.txt",
@@ -106,14 +137,19 @@
       "apiBenchmarksCsvUrl": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/api/benchmarks.csv",
       "sitemapUrl": "https://xicheng02310-wq.github.io/lab-exhaust-compliance-hub/sitemap.xml",
       "repoUrl": "https://github.com/xicheng02310-wq/lab-exhaust-compliance-hub",
+      "shortSummary": "7 laboratory ventilation codes (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA, ISO 14644), VAV Venturi turndown economics, room pressure cascades, and perchloric/HF safety.",
       "summary": "7 laboratory ventilation standards (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, ISO 14644-NP), VAV Venturi airflow & room negative-pressure screener, perchloric/HF safety guides, and 12 lab benchmarks.",
+      "chips": ["7 Lab HVAC Standards", "VAV Venturi Screener", "Perchloric & HF Safety"],
       "lastUpdated": "2026-12-25"
     },
     {
       "id": "hub-pickling-tank",
       "repo": "pickling-tank-engineering-hub",
-      "name": "DVS 2205 Pickling, Galvanizing & Chemical Storage Tank Engineering Hub",
-      "division": "XICHENG EP Tank Engineering (pickling-tank.com)",
+      "name": "DVS 2205 Pickling, Galvanizing & Chemical Tank Engineering",
+      "division": "XICHENG EP Tank Engineering",
+      "domainLabel": "pickling-tank.com",
+      "badge": "DVS 2205 · 110% BUNDING",
+      "accent": "#9a4e12",
       "url": "https://xicheng02310-wq.github.io/pickling-tank-engineering-hub/",
       "standardsUrl": "https://xicheng02310-wq.github.io/pickling-tank-engineering-hub/standards/",
       "llmsTxtUrl": "https://xicheng02310-wq.github.io/pickling-tank-engineering-hub/llms.txt",
@@ -122,7 +158,9 @@
       "apiBenchmarksCsvUrl": "https://xicheng02310-wq.github.io/pickling-tank-engineering-hub/api/benchmarks.csv",
       "sitemapUrl": "https://xicheng02310-wq.github.io/pickling-tank-engineering-hub/sitemap.xml",
       "repoUrl": "https://github.com/xicheng02310-wq/pickling-tank-engineering-hub",
+      "shortSummary": "DVS 2205-1/-2/-4/-5 and EN 12573 wall & steel-rib sizing, EPA 40 CFR 264.175 110% secondary bunds, ACGIH VS-70 rim-exhaust capture, and 25 kV spark + 24h hydrostatic FAT protocols.",
       "summary": "7 governing tank & containment standards (DVS 2205-1/-2/-4/-5, EN 12573, EPA 40 CFR 264.175 110% bunding, ACGIH VS-70 rim-exhaust capture), 2-mode rectangular/cylindrical tank workbench, 12 industrial tank benchmarks, and 25 kV spark + 24h hydrostatic FAT guides.",
+      "chips": ["7 Tank & Bund Codes", "Rect & Cyl Workbench", "25 kV / 24h Hydro FAT"],
       "lastUpdated": "2026-12-25"
     }
   ],
@@ -132,13 +170,13 @@
       "name": "OpenAbatement",
       "role": "Open-Source Calculation Library",
       "url": "https://github.com/OpenAbatement/openabatement",
-      "description": "Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass transfer, and liquid-to-gas ratio verification."
+      "description": "Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass transfer, and liquid-to-gas ratio verification on industrial wet scrubbers."
     },
     {
       "name": "ChemResistDB",
       "role": "Thermoplastic Chemical Resistance Dataset",
       "url": "https://github.com/OpenAbatement/chemresist-db",
-      "description": "Structured corrosion-resistance matrix covering 143 industrial chemicals across 8 corrosion-resistant materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers (20°C / 60°C / 80°C)."
+      "description": "Structured corrosion-resistance matrix covering 143 industrial chemicals across 8 corrosion-resistant materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers."
     }
   ],
   "divisionDirectory": [
@@ -148,17 +186,17 @@
       "rel": "nofollow noopener"
     },
     {
-      "label": "Air-Emissions (Vertical)",
+      "label": "Air-Emissions (Wet Scrubbers & Stack Abatement)",
       "url": "https://air-emissions.com",
       "rel": "nofollow noopener"
     },
     {
-      "label": "Pickling-Tank (Vertical)",
+      "label": "Pickling-Tank (Pickling & Chemical Storage Tanks)",
       "url": "https://pickling-tank.com",
       "rel": "nofollow noopener"
     },
     {
-      "label": "Xicheng-Lab (Vertical)",
+      "label": "Xicheng-Lab (PP Fume Hoods & Lab Exhaust)",
       "url": "https://xicheng-lab.com",
       "rel": "nofollow noopener"
     }
