@@ -202,15 +202,23 @@ function buildIndexHtml(cfg) {
     )
     .join('\n');
 
-  const plannedCards = cfg.plannedHubs
-    .map(
-      (p) => `<article class="card">
+  const plannedSectionHtml =
+    Array.isArray(cfg.plannedHubs) && cfg.plannedHubs.length > 0
+      ? `\n    <section class="section" aria-labelledby="roadmap">
+      <h2 id="roadmap">Planned Division Reference Hubs</h2>
+      <div class="grid">
+        ${cfg.plannedHubs
+          .map(
+            (p) => `<article class="card">
         <span class="badge">PLANNED DIVISION HUB</span>
         <h3>${escapeHtml(p.name)}</h3>
         <p>${escapeHtml(p.scope)}</p>
       </article>`
-    )
-    .join('\n');
+          )
+          .join('\n')}
+      </div>
+    </section>`
+      : '';
 
   const companionCards = cfg.companionTools
     .map(
@@ -317,14 +325,7 @@ ${safeJsonForHtmlScript(jsonLd)}
       <div class="grid">
         ${companionCards}
       </div>
-    </section>
-
-    <section class="section" aria-labelledby="roadmap">
-      <h2 id="roadmap">Planned Division Reference Hubs</h2>
-      <div class="grid">
-        ${plannedCards}
-      </div>
-    </section>
+    </section>${plannedSectionHtml}
   </main>
 
   <footer>
