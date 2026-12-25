@@ -1,18 +1,26 @@
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "2.1.0",
   "owner": "xicheng-ep",
   "repo": "xicheng-ep.github.io",
   "origin": "https://xicheng-ep.github.io",
   "repoUrl": "https://github.com/xicheng-ep/xicheng-ep.github.io",
+  "orgGithubUrl": "https://github.com/xicheng-ep",
+  "indexNowKey": "55d2dcbbcfd3b7f1f8956a72a1be0001",
+  "googleSiteVerification": {
+    "metaContent": "_ORd5pTRx4anWIRAhT2yOCbjuhEf7QBvVsZVw9W1bpo",
+    "htmlFile": "google1017e059968d811b.html"
+  },
   "lastUpdated": "2026-12-25",
   "site": {
     "name": "XICHENG EP LTD — Open Industrial Engineering Standards Directory",
+    "metaTitle": "XICHENG EP LTD — Industrial Engineering & Compliance Hub",
+    "metaDescription": "XICHENG EP LTD (plastic-xc.com, est. 2009): open 10-region emissions, DVS 2205/2207 tanks & ASHRAE 110 lab standards. 4 CN bases, 2 VN branches, 11 certs.",
     "shortName": "XICHENG EP",
     "navTagline": "Engineering Standards",
     "heroEyebrow": "XICHENG EP LTD · OPEN ENGINEERING STANDARDS",
     "heroTitle": "Corrosion-Resistant Engineering Standards",
     "tagline": "Open 10-region emission limits, DVS 2205/2207 fabrication specs, and ASHRAE 110 lab exhaust calculators by XICHENG EP LTD.",
-    "description": "Zero-login open engineering reference directory maintained by XICHENG EP LTD (Flagship Main Site: plastic-xc.com; founded 2009), hosting 4 specialized engineering hubs covering thermoplastic fabrication, 10-region acid-gas & VOC stack limits (incl. Vietnam MONRE QCVN 19:2024), ASHRAE 110/EN 14175 lab exhaust, and DVS 2205 pickling & chemical tanks.",
+    "description": "Zero-login open engineering reference directory maintained by XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司; flagship plastic-xc.com; founded 2009), hosting 4 specialized hubs covering thermoplastic fabrication, 10-region acid-gas & VOC stack limits (incl. Vietnam MONRE QCVN 19:2024), ASHRAE 110/EN 14175 lab exhaust, and DVS 2205 pickling & chemical tanks.",
     "license": "CC-BY-4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "accentColor": "#0056A3"
@@ -34,9 +42,18 @@
   "company": {
     "legalName": "XICHENG EP LTD",
     "fullLegalName": "Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)",
+    "chineseLegalName": "深圳市熙诚环保科技有限公司",
+    "alternateNames": [
+      "XICHENG EP",
+      "Xicheng Environmental",
+      "Plastic-XC",
+      "深圳市熙诚环保科技有限公司",
+      "熙诚环保"
+    ],
+    "oemDescription": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司, flagship plastic-xc.com) is a direct OEM manufacturer founded in 2009 with 16+ years producing 20 categories (~90 SKUs) of corrosion-resistant PP/PPs/PVC/PVDF/FRP wet scrubbers, activated carbon VOC adsorbers, pickling & chemical tanks, laboratory fume hoods, fans, sheets, ducts, dampers, packing media, welders, and chemical pumps. Operating 4 major China production bases, 30+ domestic subsidiary factories, and 2 Vietnam branches (Bac Giang est. 2023 and Ho Chi Minh City), XICHENG EP has delivered 2,600+ systems across 60+ countries under 11 live certifications with MOQ 1 Set and 15–30 working days standard lead time.",
     "flagshipUrl": "https://plastic-xc.com",
     "flagshipRfqUrl": "https://plastic-xc.com/contact-us/",
-    "flagshipSummary": "Flagship Main Site (Full-Line Manufacturer: wet scrubbers, VOC activated carbon systems, PP chemical & pickling tanks, lab fume hoods, PP/FRP fans, sheets, ducts, dampers, packing media, welders & pumps).",
+    "flagshipSummary": "Flagship Main Site (Full-Line Manufacturer: 20 categories / ~90 SKUs covering wet scrubbers, VOC activated carbon systems, PP chemical & pickling tanks, lab fume hoods, PP/FRP fans, sheets, ducts, dampers, packing media, welders & pumps).",
     "founded": "2009",
     "heritageLabel": "16+ Years Direct OEM Manufacturer",
     "email": "xicheng023@outlook.com",
@@ -65,17 +82,62 @@
         "province": "Bac Giang Province",
         "country": "VN",
         "address": "Noi Hoang Industrial Complex, Yen Dung District, Bac Giang Province, Vietnam",
-        "established": "2023"
+        "established": "2023",
+        "role": "Northern Vietnam & ASEAN fabrication, assembly, and industrial-park rapid delivery (est. 2023)"
       },
       {
         "name": "Southern Vietnam Branch & Service Center",
         "city": "Ho Chi Minh City",
         "province": "Ho Chi Minh City",
         "country": "VN",
-        "address": "Ho Chi Minh City, Vietnam"
+        "address": "Ho Chi Minh City, Vietnam",
+        "role": "Southern Vietnam & ASEAN technical service, spare parts, and site commissioning hub"
       }
     ],
-    "trackRecord": "2,600+ systems delivered to 60+ countries · 15–30 working days standard lead time · 11 active certifications (CE ×4, ISO 9001, ISO 14001, Material Test Reports ×4, RoHS/UL94 V-0)"
+    "trackRecord": "2,600+ systems delivered to 60+ countries · 15–30 working days standard lead time · MOQ 1 Set · 1-Year Mechanical Warranty · 11 active certifications",
+    "commercialTerms": {
+      "systemsDelivered": "2,600+",
+      "countriesServed": "60+",
+      "standardLeadTime": "15–30 working days (confirmed by drawing)",
+      "engineeringResponseSla": "24 hours",
+      "moq": "1 Set",
+      "warranty": "1-Year Mechanical"
+    },
+    "fatCheckpoints": [
+      "Incoming 100% virgin PP-H / UL94 V-0 PPs / PVDF micrometer thickness and resin batch MTC verification",
+      "High-voltage 25 kV spark holiday and vacuum-box weld seam inspection per DVS 2205 / DVS 2207",
+      "24-hour full hydrostatic water-fill leak test on every scrubber sump and chemical/pickling tank",
+      "Spray nozzle distribution verification and ISO 1940 G6.3 centrifugal blower impeller dynamic balancing",
+      "Live remote video Factory Acceptance Testing (FAT) witness prior to export crating"
+    ],
+    "knowsAbout": [
+      "QCVN 19:2024/BTNMT",
+      "DVS 2205",
+      "DVS 2207",
+      "EN 12573",
+      "ASHRAE 110",
+      "EN 14175",
+      "EPA 40 CFR 264.175",
+      "UL94 V-0",
+      "ISO 1940 G6.3",
+      "Industrial Wet Scrubbers",
+      "Activated Carbon VOC Adsorption",
+      "Acid Pickling Tanks",
+      "PP Laboratory Fume Hoods"
+    ],
+    "areaServed": [
+      "Vietnam",
+      "India",
+      "Saudi Arabia",
+      "United Arab Emirates",
+      "Malaysia",
+      "Indonesia",
+      "Thailand",
+      "Philippines",
+      "European Union",
+      "United States",
+      "60+ Countries Worldwide"
+    ]
   },
   "activeHubs": [
     {
@@ -100,6 +162,7 @@
       "shortSummary": "DVS 2207 extrusion welding rules, 7 corrosion-resistant polymer matrices (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DIN/ANSI/JIS flanges, and a 3-mode fabrication calculator.",
       "summary": "Flagship full-line thermoplastic fabrication hub: DVS 2207 welding parameters, 7 corrosion-resistant materials (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DIN/ANSI/JIS flanges, packing Fp data, 12 OEM benchmarks, and 3-mode fabrication calculator.",
       "specLine": "7 Polymers · DVS 2207 · DIN/ANSI/JIS Flanges · 3-Mode Calc",
+      "publishedDate": "2026-06-18",
       "lastUpdated": "2026-12-25"
     },
     {
@@ -122,8 +185,9 @@
       "sitemapUrl": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/sitemap.xml",
       "repoUrl": "https://github.com/xicheng-ep/industrial-emissions-compliance-hub",
       "shortSummary": "10-region acid-gas and VOC emission limits (incl. Vietnam QCVN 19:2024, India CPCB, GCC, EU IED, US EPA), packed-bed scrubber boundaries, 40HQ splits, and live compliance screener.",
-      "summary": "10-region acid-gas & VOC stack emission limits (IN, SA, AE, MY, ID, TH, PH, VN QCVN 19/20, EU IED, US EPA), 14 EPC sizing benchmarks, 20 FAQs, 5 engineering guides, and zero-backend compliance screener.",
+      "summary": "10-region acid-gas & VOC stack emission limits (IN, SA, AE, MY, ID, TH, PH, VN QCVN 19/20, EU IED, US EPA), 14 EPC sizing benchmarks, 24 FAQs, 5 engineering guides, and zero-backend compliance screener.",
       "specLine": "10 Jurisdictions · QCVN 19:2024 · 14 EPC Benchmarks · Screener",
+      "publishedDate": "2026-05-14",
       "lastUpdated": "2026-12-25"
     },
     {
@@ -148,6 +212,7 @@
       "shortSummary": "7 laboratory ventilation codes (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA, ISO 14644), VAV Venturi turndown economics, room pressure cascades, and perchloric/HF safety.",
       "summary": "7 laboratory ventilation standards (ASHRAE 110, ANSI Z9.5, EN 14175, SEFA 1, NFPA 45, OSHA 1910.1450, ISO 14644-NP), VAV Venturi airflow & room negative-pressure screener, perchloric/HF safety guides, and 12 lab benchmarks.",
       "specLine": "7 Lab HVAC Codes · ASHRAE 110 / EN 14175 · VAV Screener",
+      "publishedDate": "2026-08-22",
       "lastUpdated": "2026-12-25"
     },
     {
@@ -172,7 +237,142 @@
       "shortSummary": "DVS 2205-1/-2/-4/-5 and EN 12573 wall & steel-rib sizing, EPA 40 CFR 264.175 110% secondary bunds, ACGIH VS-70 rim-exhaust capture, and 25 kV spark + 24h hydrostatic FAT protocols.",
       "summary": "7 governing tank & containment standards (DVS 2205-1/-2/-4/-5, EN 12573, EPA 40 CFR 264.175 110% bunding, ACGIH VS-70 rim-exhaust capture), 2-mode rectangular/cylindrical tank workbench, 12 industrial tank benchmarks, and 25 kV spark + 24h hydrostatic FAT guides.",
       "specLine": "DVS 2205 / EN 12573 · 110% Bund · ACGIH VS-70 · 2-Mode Tool",
+      "publishedDate": "2026-10-19",
       "lastUpdated": "2026-12-25"
+    }
+  ],
+  "equipmentFamilies": [
+    {
+      "code": "FAM-01",
+      "family": "Industrial Wet Scrubber Systems",
+      "categories": "Vertical & horizontal packed-bed towers, cross-flow scrubbers, multi-stage acid/alkali towers, lab bench scrubbers",
+      "materials": "PP-H, PPs (UL94 V-0), PVC-U, CPVC, PVDF, FRP-VE",
+      "envelope": "50 – 215,000 m³/h (30 – 126,500 CFM)",
+      "standards": "QCVN 19:2024, CPCB, EU IED, US EPA",
+      "hubId": "hub-air-emissions",
+      "hubUrl": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/"
+    },
+    {
+      "code": "FAM-02",
+      "family": "Activated Carbon VOC Adsorbers",
+      "categories": "Twin-drawer PP carbon boxes, multi-bed pellet/honeycomb VOC adsorbers, mist-eliminator pre-filters",
+      "materials": "UV PP-H, PPs, PPs-el (ATEX), SS304/SS316L",
+      "envelope": "1,000 – 80,000 m³/h · 4 mm CTC-60 / honeycomb",
+      "standards": "EU IED VOC, QCVN 19:2024, ATEX",
+      "hubId": "hub-plastic-xc",
+      "hubUrl": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/"
+    },
+    {
+      "code": "FAM-03",
+      "family": "PP Chemical & Acid Pickling Tanks",
+      "categories": "Rectangular pickling/galvanizing/electroplating baths, cylindrical acid silos, 110% bunded & double-wall tanks",
+      "materials": "Beta-PP-H, PPs, PVC-U, CPVC, PVDF (zero FRP on HF)",
+      "envelope": "0.2 – 80 m³ · up to 15 m modular 40HQ splice",
+      "standards": "DVS 2205-1/-2/-4/-5, EN 12573, EPA 40 CFR 264.175",
+      "hubId": "hub-pickling-tank",
+      "hubUrl": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/"
+    },
+    {
+      "code": "FAM-04",
+      "family": "Laboratory Fume Hoods & VAV Exhaust",
+      "categories": "Acid-resistant PP fume hoods, walk-in hoods, HF polycarbonate sash hoods, perchloric wash-down hoods, VAV Venturi valves",
+      "materials": "Virgin PP-H, UL94 V-0 PPs, PVDF, Polycarbonate",
+      "envelope": "1,000 – 2,400 mm width · 0.30–0.50 m/s face velocity",
+      "standards": "ASHRAE 110, EN 14175, ANSI Z9.5, SEFA 1, NFPA 45",
+      "hubId": "hub-xicheng-lab",
+      "hubUrl": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/"
+    },
+    {
+      "code": "FAM-05",
+      "family": "PP & FRP Centrifugal Fans / Blowers",
+      "categories": "Corrosion-resistant PP/PPs centrifugal fans, high-static FRP blowers, ATEX PPs-el conductive exhausters",
+      "materials": "PP-H, PPs, PPs-el, Vinyl-Ester FRP-VE",
+      "envelope": "500 – 120,000 m³/h · 300 – 4,500 Pa static",
+      "standards": "ISO 1940 G6.3 Impeller Balancing, CE, ATEX",
+      "hubId": "hub-plastic-xc",
+      "hubUrl": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/"
+    },
+    {
+      "code": "FAM-06",
+      "family": "Industrial Thermoplastic Sheets & Plates",
+      "categories": "Extruded virgin PP-H, UL94 V-0 PPs, ATEX PPs-el, rigid PVC-U, CPVC, and FM 4910 PVDF fabrication sheets",
+      "materials": "PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF",
+      "envelope": "2 – 30 mm thickness · 1,220×2,440 & 1,500×3,000 mm",
+      "standards": "DIN 8077/8078, DIN 4102 B1, UL94 V-0, FM 4910",
+      "hubId": "hub-plastic-xc",
+      "hubUrl": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/"
+    },
+    {
+      "code": "FAM-07",
+      "family": "Ventilation Ducts, Elbows & Flanges",
+      "categories": "Round & rectangular corrosive ducts, <450 mm seamless injection-molded elbows/tees, DN450–DN3000 CNC welded spools & flanges",
+      "materials": "PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF",
+      "envelope": "DN15 – DN3000 (<450 mm injection-molded)",
+      "standards": "DIN EN 1092-1 PN10, ASME B16.5, JIS 10K, DVS 2207",
+      "hubId": "hub-plastic-xc",
+      "hubUrl": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/"
+    },
+    {
+      "code": "FAM-08",
+      "family": "Motorized & Manual Dampers / Valves",
+      "categories": "Electric modulating PP/PPs butterfly dampers, manual quadrant volume dampers, blast gates, check valves, sight glasses",
+      "materials": "PP-H, PPs, PVC-U, EPDM / PTFE seals",
+      "envelope": "DN63 – DN1200 · 0–10V / 4–20mA / ModBus actuators",
+      "standards": "DIN PN10 / ANSI 150 / JIS 10K, VAV DDC",
+      "hubId": "hub-plastic-xc",
+      "hubUrl": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/"
+    },
+    {
+      "code": "FAM-09",
+      "family": "Scrubber Packing Media & Demisters",
+      "categories": "Pall rings, Tellerette 2K toroidal helices, Tri-Packs, Cascade mini-rings, chevron & mesh mist eliminators, spiral spray nozzles",
+      "materials": "Virgin PP, RPP, CPVC, PVDF",
+      "envelope": "25 – 95 mm nominal · Fp 11–22 ft⁻¹ · 92–158 m²/m³",
+      "standards": "Packed-Bed Hydraulic / GPDC Mass-Transfer Basis",
+      "hubId": "hub-plastic-xc",
+      "hubUrl": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/"
+    },
+    {
+      "code": "FAM-10",
+      "family": "Thermoplastic Welders & Welding Rods",
+      "categories": "Hand extrusion welders, hot-air welding guns, butt-fusion CNC sheet welders, matched virgin PP-H/PPs/PVC/PVDF rods",
+      "materials": "Virgin PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF",
+      "envelope": "Ø3–5 mm rods · 3–30 mm sheet weld capacity",
+      "standards": "DVS 2207-3/-4/-11, DVS 2206 25 kV Spark QA",
+      "hubId": "hub-plastic-xc",
+      "hubUrl": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/"
+    },
+    {
+      "code": "FAM-11",
+      "family": "Corrosion-Resistant Chemical Pumps",
+      "categories": "Vertical in-tank sealless PP/PVDF recirculation pumps, magnetic-drive acid transfer pumps, dosing pumps, pH/ORP skids",
+      "materials": "CFRPP, PVDF, SiC/Ceramic mechanical seals",
+      "envelope": "1 – 180 m³/h · 5 – 45 m head · dry-run safe vertical",
+      "standards": "CE, Chemical Scrubber & Pickling Recirculation",
+      "hubId": "hub-air-emissions",
+      "hubUrl": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/"
+    }
+  ],
+  "manufacturerFaqs": [
+    {
+      "id": "faq-entity-hierarchy",
+      "question": "Who is XICHENG EP LTD (深圳市熙诚环保科技有限公司) and how does plastic-xc.com relate to the three vertical sites?",
+      "answer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司), founded in 2009, is a direct OEM manufacturer of corrosion-resistant thermoplastic industrial abatement, tank, and laboratory exhaust equipment. plastic-xc.com is the group's flagship main website hosting the complete 20-category (~90 SKU) full-line catalog and primary RFQ desk (plastic-xc.com/contact-us/), while air-emissions.com (wet scrubbers), pickling-tank.com (acid pickling & chemical tanks), and xicheng-lab.com (laboratory fume hoods & VAV exhaust) operate as specialized vertical engineering portals."
+    },
+    {
+      "id": "faq-product-catalog",
+      "question": "What corrosion-resistant equipment and capacities does XICHENG EP LTD manufacture across its 20 categories (~90 SKUs)?",
+      "answer": "XICHENG EP LTD manufactures 11 equipment families spanning 20 categories (~90 SKUs): vertical and horizontal wet scrubbers (50–215,000 m³/h), activated carbon VOC adsorber boxes (1,000–80,000 m³/h), DVS 2205 PP-H/PVDF pickling and chemical storage tanks (0.2–80 m³), ASHRAE 110 / EN 14175 PP laboratory fume hoods (1,000–2,400 mm), ISO 1940 G6.3 PP/FRP centrifugal blowers (500–120,000 m³/h), 2–30 mm PP/PPs/PVC/PVDF sheets, DN15–DN3000 ducts and <450 mm injection-molded fittings, motorized/manual dampers, packing media, extrusion welders/rods, and chemical pumps."
+    },
+    {
+      "id": "faq-global-footprint",
+      "question": "Where are XICHENG EP LTD's Shenzhen headquarters, China production bases, and Vietnam branches located?",
+      "answer": "Corporate headquarters, R&D, and international sales operate from Guangming District, Shenzhen, Guangdong 518000, China (explicitly an office location, not a factory). Fabrication is executed across 4 major China production bases (Shaoguan in Guangdong; Kunshan and Hai'an in Jiangsu; Mingguang in Anhui), 30+ domestic subsidiary factories across 20+ provinces (including Chengdu and Ganzhou centers), and 2 overseas branches in Vietnam: Northern Vietnam Branch & Production Base in Noi Hoang Industrial Complex, Bac Giang (est. 2023) and Southern Vietnam Branch & Service Center in Ho Chi Minh City."
+    },
+    {
+      "id": "faq-certs-fat-sourcing",
+      "question": "What certifications, FAT quality gates, MOQ, and standard lead times apply to export EPC and OEM orders?",
+      "answer": "XICHENG EP LTD maintains 11 active certifications (4 CE certificates, ISO 9001, ISO 14001, 4 verified Material Test Reports, and RoHS / UL94 V-0) alongside DVS 2205 / DVS 2207 welding and ISO 1940 G6.3 balancing execution. Every shipment undergoes a 5-point Factory Acceptance Test (virgin resin MTC & micrometer check, 25 kV spark holiday test, 24-hour hydrostatic leak test, spray/impeller check, and live video FAT witness). Standard commercial terms are MOQ 1 Set, 15–30 working days lead time (drawing-confirmed), 24-hour engineering SLA, and 1-year mechanical warranty via xicheng023@outlook.com or +86 189 2745 6906."
     }
   ],
   "manufacturingGallery": [
@@ -255,19 +455,18 @@
       "status": "Standard"
     }
   ],
-  "plannedHubs": [],
-  "companionTools": [
+  "engineeringReferences": [
     {
-      "name": "OpenAbatement",
-      "role": "Open-Source Calculation Library",
-      "url": "https://github.com/OpenAbatement/openabatement",
-      "description": "Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass transfer, and liquid-to-gas ratio verification on industrial wet scrubbers."
+      "name": "DVS 2205 / DVS 2207 & EN 12573 Basis",
+      "role": "Thermoplastic Structural & Welding Methodology",
+      "url": "https://www.dvs-home.de/",
+      "description": "Independent German Welding Society guidelines governing long-term creep modulus Ec(t,T), weld factors fs, 25 kV spark testing (DVS 2206), and thermoplastic tank fabrication."
     },
     {
-      "name": "ChemResistDB",
-      "role": "Thermoplastic Chemical Resistance Dataset",
-      "url": "https://github.com/OpenAbatement/chemresist-db",
-      "description": "Structured corrosion-resistance matrix covering 143 industrial chemicals across 8 corrosion-resistant materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers."
+      "name": "ASHRAE 110, EPA & Mass-Transfer Methodology",
+      "role": "Laboratory Containment & Scrubber Verification Basis",
+      "url": "https://www.ashrae.org/",
+      "description": "Independent laboratory containment testing (ASHRAE 110 / EN 14175), EPA 40 CFR 264.175 secondary bunding, packed-bed hydraulic GPDC pressure drop, and chemical-resistance engineering verification."
     }
   ],
   "divisionDirectory": [
@@ -303,11 +502,16 @@
     "Claude-User",
     "Googlebot",
     "Google-Extended",
+    "GoogleOther",
     "Bingbot",
     "Applebot",
     "Applebot-Extended",
     "Meta-ExternalAgent",
     "Meta-ExternalFetcher",
-    "CCBot"
+    "CCBot",
+    "DuckAssistBot",
+    "MistralAI-User",
+    "Amazonbot",
+    "YouBot"
   ]
 }

@@ -1,32 +1,38 @@
-# XICHENG EP LTD — Open Industrial Engineering Standards Directory
+# XICHENG EP LTD (`深圳市熙诚环保科技有限公司`) — Open Industrial Engineering Standards Directory
 
-Host-root GitHub Pages site (`https://xicheng-ep.github.io/`) maintained by **XICHENG EP LTD** (**Flagship Main Site**: [`plastic-xc.com`](https://plastic-xc.com) — Full-Line Manufacturer; Primary Engineering Contact: [`plastic-xc.com/contact-us/`](https://plastic-xc.com/contact-us/)).
+Host-root GitHub Pages portal ([`https://xicheng-ep.github.io/`](https://xicheng-ep.github.io/)) maintained by **XICHENG EP LTD** (**Shenzhen Xicheng Environmental Technology Co., Ltd.** / **深圳市熙诚环保科技有限公司**, founded **2009**, **16+ years** direct OEM manufacturer).
 
-- **RFC 9309 Host-Root `/robots.txt`**: Explicit allowlist for 16 AI search, agent, and search engine crawlers (`OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `Perplexity-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `Googlebot`, `Google-Extended`, `Bingbot`, `Applebot`, `Applebot-Extended`, `Meta-ExternalAgent`, `Meta-ExternalFetcher`, `CCBot`) plus all **5 `Sitemap:` declarations** (host root + all 4 active division subpath hubs).
-- **Host-Root `/llms.txt`**: Concise directory linking to active subpath `llms.txt`, `llms-full.txt`, and machine-readable `/api/*.json` + `.csv` datasets.
-- **Zero-Dependency Build**: Pure Node.js >=18 (`node build-root.mjs`), zero npm dependencies, automated deployment via `.github/workflows/deploy-pages.yml`.
+- **Flagship Main Site (Full-Line 20 Categories / ~90 SKUs)**: [`plastic-xc.com`](https://plastic-xc.com) | **Primary Engineering RFQ**: [`plastic-xc.com/contact-us/`](https://plastic-xc.com/contact-us/)
+- **Specialized Vertical Sites**: `air-emissions.com` (Wet Scrubbers & Stack Abatement), `pickling-tank.com` (Acid Pickling & Chemical Tanks), `xicheng-lab.com` (Laboratory Fume Hoods & VAV Exhaust)
+- **Corporate HQ (Office / R&D / Sales — Not a Factory)**: 7th Floor, Building A3, No. 04, Fourth Industrial Zone, Hewan Community, Matian Street, Guangming District, Shenzhen, Guangdong `518000`, China
+- **Global Production Footprint**: **4 Major China Production Bases** (`Shaoguan`, `Kunshan`, `Hai'an`, `Mingguang`) + **30+ Subsidiary Factories** across 20+ China provinces (`Chengdu`, `Ganzhou` centers) + **2 Vietnam Overseas Branches** (`Bac Giang` Noi Hoang Industrial Complex est. 2023 & `Ho Chi Minh City`)
+- **Verified Delivery & Quality**: `2,600+` systems in `60+` countries · `11` live certifications (`CE ×4`, `ISO 9001`, `ISO 14001`, `Material Test Reports ×4`, `RoHS / UL94 V-0`) · `DVS 2205/2207` & `ISO 1940 G6.3` · `MOQ 1 Set` · `15–30 working days` · `xicheng023@outlook.com` · `+86 189 2745 6906`
 
-## Flagship Main Site & Specialized Vertical Sites
+## Four Live Subpath Engineering Hubs
 
-- **Flagship Main Site (Full-Line Manufacturer)**: [`plastic-xc.com`](https://plastic-xc.com) — Wet scrubbers, VOC activated carbon systems, PP chemical & pickling tanks, laboratory fume hoods, PP/FRP fans & blowers, PP/PPs/PVC/PVDF sheets, ducts, dampers, packing media, welders & pumps ([`plastic-xc.com/contact-us/`](https://plastic-xc.com/contact-us/)).
-- **Specialized Vertical Sites**: `air-emissions.com` (Air Emissions & Scrubbers), `pickling-tank.com` (Pickling & Chemical Tanks), `xicheng-lab.com` (Laboratory Exhaust & Fume Hoods).
+| # | Hub | Live URL | Domain Scope |
+| :-: | :--- | :--- | :--- |
+| **01** | **Thermoplastic Fabrication Standards** | `https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/` | DVS 2207 welding, 7 polymers (`PP-H`, `PPs`, `PPs-el`, `PVC-U`, `CPVC`, `PVDF`, `FRP-VE`), DIN/ANSI/JIS flanges, packing `Fp`, 3-mode calc |
+| **02** | **Industrial Emissions Compliance** | `https://xicheng-ep.github.io/industrial-emissions-compliance-hub/` | 10-region acid-gas & VOC stack limits (incl. Vietnam `QCVN 19:2024/BTNMT` `Kp × Kv`, CPCB, GCC, EU IED, US EPA), 14 EPC benchmarks |
+| **03** | **Laboratory Exhaust Compliance** | `https://xicheng-ep.github.io/lab-exhaust-compliance-hub/` | 7 lab codes (`ASHRAE 110`, `ANSI Z9.5`, `EN 14175`, `SEFA 1`, `NFPA 45`, `OSHA 1910.1450`, `ISO 14644-NP`), VAV Venturi & perchloric/HF safety |
+| **04** | **Pickling Tank Engineering** | `https://xicheng-ep.github.io/pickling-tank-engineering-hub/` | `DVS 2205-1/-2/-4/-5`, `EN 12573`, `EPA 40 CFR 264.175` 110% bunding, `ACGIH VS-70` rim exhaust, 25 kV spark + 24h hydrostatic FAT |
 
-## Active Subpath Hubs
+## 11-Family / 20-Category (~90 SKU) OEM Equipment Scope
 
-- **[Thermoplastic Fabrication & Full-Line Engineering Standards Hub](https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/)** — Flagship full-line hub covering DVS 2207 welding, 7 corrosion-resistant materials (`PP-H`, `PPs`, `PPs-el`, `PVC-U`, `CPVC`, `PVDF`, `FRP-VE`), DIN/ANSI/JIS flanges, packing `Fp` data, and 3-mode fabrication calculator.
-- **[Industrial Emissions Compliance & Wet Scrubber Reference Hub](https://xicheng-ep.github.io/industrial-emissions-compliance-hub/)** — 10-region acid-gas & VOC stack emission limits (`IN`, `SA`, `AE`, `MY`, `ID`, `TH`, `PH`, `VN` QCVN 19/20, `EU`, `US`), 14 EPC benchmarks, 20 FAQs, 5 engineering guides, and zero-backend compliance screener.
-- **[Laboratory Exhaust & Fume-Hood Compliance Hub](https://xicheng-ep.github.io/lab-exhaust-compliance-hub/)** — 7 laboratory ventilation standards (`ASHRAE 110`, `ANSI Z9.5`, `EN 14175`, `SEFA 1`, `NFPA 45`, `OSHA 1910.1450`, `ISO 14644-NP`), VAV Venturi & room negative-pressure screener, and perchloric/HF safety guides.
-- **[DVS 2205 Pickling, Galvanizing & Chemical Storage Tank Engineering Hub](https://xicheng-ep.github.io/pickling-tank-engineering-hub/)** — 7 governing tank & containment standards (`DVS 2205-1/-2/-4/-5`, `EN 12573`, `EPA 40 CFR 264.175` 110% bunding, `ACGIH VS-70` rim-exhaust capture), 2-mode rectangular/cylindrical tank workbench, 12 tank benchmarks, and 25 kV spark + 24h hydrostatic FAT guides.
+Wet Scrubbers (`50–215,000 m³/h`), Activated Carbon VOC Adsorbers (`1,000–80,000 m³/h`), PP-H/PVDF Chemical & Pickling Tanks (`0.2–80 m³`), ASHRAE 110 / EN 14175 PP Lab Fume Hoods (`1,000–2,400 mm`), ISO 1940 G6.3 PP/FRP Centrifugal Blowers (`500–120,000 m³/h`), Thermoplastic Sheets (`2–30 mm`), Ducts & Fittings (`DN15–DN3000`, `<450 mm` injection-molded), Motorized/Manual Dampers, Scrubber Packing Media, Thermoplastic Welders/Rods, and Chemical Pumps.
 
-## Companion Open-Source Repositories
+## Machine-Readable & AI Crawler Discovery Endpoints
 
-- **[OpenAbatement](https://github.com/OpenAbatement/openabatement)** — Packed-bed hydraulic pressure drop & mass-transfer calculation library.
-- **[ChemResistDB](https://github.com/OpenAbatement/chemresist-db)** — 143-chemical × 8-material × 3-temperature polymer chemical resistance matrix.
+- **`/llms.txt`** & **`/llms-full.txt`** — Spec-compliant `llmstxt.org` index (`<10 KB`) and single-file compiled corpus
+- **`/api/organization.json`** & **`/api/products.json`** — Structured manufacturer entity & 11-family / 20-category product catalog JSONs
+- **`/md/index.md`** & **`/md/company-profile.md`** — Clean AI Markdown twins
+- **`/robots.txt`** — RFC 9309 allowlist for **21 named AI & search crawlers** plus all **5 `Sitemap:` URLs**
+- **`/sitemap.xml`**, **`/feed.xml`**, **`/CITATION.cff`**, and **`/55d2dcbbcfd3b7f1f8956a72a1be0001.txt`** (IndexNow verification key)
 
-## Build Locally
+## Zero-Dependency Local Build (Node `>=18`)
 
 ```bash
 node build-root.mjs
 ```
 
-Maintained by **XICHENG EP LTD** (Founded 2009 · Shenzhen Guangming Corporate HQ · 4 Major China Production Bases + 30+ Domestic Factories + 2 Overseas Branches in Vietnam · `xicheng023@outlook.com` · `+86 189 2745 6906`). Licensed under CC-BY-4.0 / MIT.
+Licensed under `CC-BY-4.0` / `MIT`. Zero runtime npm dependencies, zero external CDN/font requests (`$0/month` on GitHub Pages).

@@ -3,22 +3,16 @@
  * Standalone zero-dependency builder for host-root GitHub Pages portal:
  * https://xicheng-ep.github.io/
  *
- * Swiss-DIN Industrial System v2.0:
- *   - 88%+ pure architectural white (#FFFFFF) & cool engineering stone (#F4F6F8)
- *   - Unified XICHENG Industrial Blue (#0056A3)
- *   - Self-hosted SIL OFL 1.1 IBM Plex Sans (Variable) + IBM Plex Mono (400/600) — zero CDN requests
- *   - Native transparent xicheng-logo.webp on #FFFFFF topbar & #F4F6F8 footer (zero white sticker box)
- *   - Bright unobstructed real factory & equipment photography (zero dark scrims / corner tags)
- *   - Bosch-style connected 1px hairline 2x2 hub grid + horizontal-hairline 11-certification ledger
- *
- * Emits into ./dist:
- *   - index.html  (Swiss-DIN Industrial Engineering Standards Portal + valid anti-PBN JSON-LD)
- *   - assets/**   (Copied self-hosted IBM Plex .woff2 fonts + verified local .webp photography)
- *   - robots.txt  (RFC 9309 host-root allowlist for 16 AI & search crawlers + all 5 sitemaps)
- *   - llms.txt    (Host-root llmstxt.org directory linking active subpath hubs & APIs)
- *   - sitemap.xml (Host-root & all 4 active hub entry URLs)
- *   - .nojekyll   (Bypass Jekyll processing)
- *   - 404.html    (Clean noindex, follow fallback)
+ * Swiss-DIN Industrial System v2.0 + Phase 11 First-Principles GEO Architecture:
+ *   - Borderless cinematic full-bleed first-screen Hero (clamp(580px, calc(100svh - 176px), 880px))
+ *   - Pure architectural white (#FFFFFF) 68px topbar & #F4F6F8 footer with native transparent logo
+ *   - Self-hosted SIL OFL 1.1 IBM Plex Sans (Variable) + IBM Plex Mono (400/600) — zero CDN
+ *   - Full ["Organization", "Manufacturer"] JSON-LD knowledge graph (hasOfferCatalog, hasCredential,
+ *     knowsAbout, areaServed, bilingual alternateName, 6 Place locations, zero sibling sameAs) + FAQPage
+ *   - Emits complete machine-readable GEO suite into ./dist:
+ *       index.html, 404.html, robots.txt (21 named bots + 5 sitemaps), sitemap.xml, feed.xml,
+ *       llms.txt (<10 KB), llms-full.txt, CITATION.cff, 55d2dcbbcfd3b7f1f8956a72a1be0001.txt,
+ *       api/organization.json, api/products.json, md/index.md, md/company-profile.md, .nojekyll, assets/**
  *
  * Pure Node.js >=18 built-ins only; runs identically locally or inside GitHub Actions.
  */
@@ -65,6 +59,11 @@ function safeJsonForHtmlScript(obj) {
     .replace(/&/g, '\\u0026');
 }
 
+function toRfc822Date(isoDate) {
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(isoDate || '')) ? `${isoDate}T00:00:00Z` : isoDate || Date.now());
+  return Number.isNaN(d.getTime()) ? new Date().toUTCString() : d.toUTCString();
+}
+
 async function pathExists(p) {
   try {
     await stat(p);
@@ -91,6 +90,12 @@ async function copyDirRecursive(srcDir, destDir) {
     }
   }
   return count;
+}
+
+async function writeOut(relFilePath, content) {
+  const fullPath = path.join(DIST_DIR, relFilePath);
+  await mkdir(path.dirname(fullPath), { recursive: true });
+  await writeFile(fullPath, content, 'utf8');
 }
 
 const INLINE_CSS = `@font-face{
@@ -156,7 +161,7 @@ h1,h2,th{text-wrap:balance}
 .brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
 .brand-name{font-weight:600;font-size:0.95rem;letter-spacing:0.015em;color:var(--ink-primary);white-space:nowrap}
 .brand-sub{font-size:0.75rem;font-weight:500;color:var(--ink-muted);white-space:nowrap}
-.topbar-nav{display:flex;align-items:stretch;gap:1.75rem;align-self:stretch}
+.topbar-nav{display:flex;align-items:stretch;gap:1.6rem;align-self:stretch}
 .topbar-nav a{position:relative;display:inline-flex;align-items:center;color:var(--ink-secondary);text-decoration:none;font-size:0.9rem;font-weight:500;white-space:nowrap;padding:0.25rem 0;transition:color .14s ease}
 .topbar-nav a:hover{color:var(--brand-primary)}
 .topbar-nav a[aria-current="page"]{color:var(--ink-primary);font-weight:600}
@@ -175,7 +180,7 @@ h1,h2,th{text-wrap:balance}
 .mobile-nav-panel a.mobile-cta{margin-top:0.35rem;background:var(--brand-primary);color:#FFFFFF;font-weight:500;justify-content:center}
 .mobile-nav-panel a.mobile-cta:hover{background:var(--brand-hover);color:#FFFFFF}
 
-/* Borderless Cinematic Full-Bleed Industrial Hero (Munters / Rochling / Labconco Pattern) */
+/* Borderless Cinematic Full-Bleed Industrial Hero (Phase 9.4 First-Screen Height Lock) */
 .hero{position:relative;overflow:hidden;min-block-size:clamp(580px,calc(100vh - 176px),880px);min-block-size:clamp(580px,calc(100svh - 176px),880px);display:flex;align-items:center;background:#0F1C2E;border-bottom:1px solid var(--border-std);padding:0}
 .hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;z-index:0;display:block}
 .hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,22,38,0.84) 0%,rgba(11,22,38,0.62) 38%,rgba(11,22,38,0.16) 72%,rgba(11,22,38,0.04) 100%);pointer-events:none}
@@ -205,15 +210,20 @@ h1,h2,th{text-wrap:balance}
 .kpi-value{font-family:var(--font-mono);font-size:clamp(1.6rem,2.3vw,2.15rem);font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-primary);line-height:1.1;letter-spacing:-0.02em}
 .kpi-label{font-size:0.84rem;font-weight:500;color:var(--ink-muted);line-height:1.35}
 
+/* Calm Opening Manufacturer Identity Capsule (First 150 Words inside main) */
+.identity-capsule{margin:0 0 2.25rem;padding:1rem 1.25rem;background:#F8FAFC;border-left:2px solid var(--brand-primary);border-top:1px solid var(--border-weak);border-right:1px solid var(--border-weak);border-bottom:1px solid var(--border-weak);font-size:0.92rem;line-height:1.62;color:var(--ink-secondary)}
+.identity-capsule strong{color:var(--ink-primary);font-weight:600}
+.identity-meta-row{margin-top:0.45rem;font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted)}
+
 /* Sections */
 .section{padding:var(--section-py) 0;background:var(--bg-canvas)}
 .section-stone{background:var(--bg-stone);border-top:1px solid var(--border-weak);border-bottom:1px solid var(--border-weak)}
-.section-head{margin-bottom:2rem;max-width:70ch}
+.section-head{margin-bottom:2rem;max-width:72ch}
 .section-eyebrow{margin:0 0 0.4rem;font-family:var(--font-sans);font-size:0.785rem;font-weight:600;letter-spacing:0.03em;color:var(--brand-primary)}
 .section-head h2{margin:0 0 0.5rem;font-size:clamp(1.38rem,1.9vw,1.75rem);font-weight:600;line-height:1.22;letter-spacing:-0.015em;color:var(--ink-primary)}
 .section-head p{margin:0;color:var(--ink-secondary);font-size:0.95rem}
 
-/* Bosch / Swiss Connected 1px Hairline 2x2 Portal Grid */
+/* Bosch / Swiss Connected 1px Hairline 2x2 Portal & FAQ Grids */
 .connected-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border-std);border:1px solid var(--border-std)}
 .hub-cell{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--bg-canvas);padding:1.75rem;transition:background .14s ease}
 .hub-cell:hover{background:#F9FAFB}
@@ -246,7 +256,7 @@ h1,h2,th{text-wrap:balance}
 .net-list strong{color:var(--ink-primary);font-weight:600}
 .track-footnote{margin-top:auto;padding-top:1rem;border-top:1px solid var(--border-weak);font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted);line-height:1.5}
 
-/* Unobstructed 4-Photo Manufacturing Proof Strip */
+/* Unobstructed 3-Photo Manufacturing Proof Strip */
 .proof-block{margin-top:2.25rem}
 .proof-block-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem 1rem;margin-bottom:1rem}
 .proof-block-head h3{margin:0;font-size:1.08rem;font-weight:600;color:var(--ink-primary)}
@@ -260,16 +270,18 @@ h1,h2,th{text-wrap:balance}
 .proof-cap-title{font-size:0.88rem;font-weight:600;color:var(--ink-primary)}
 .proof-cap-desc{margin:0;font-size:0.8125rem;line-height:1.48;color:var(--ink-muted)}
 
-/* Swiss Horizontal-Hairline 11-Certification Compliance Ledger */
+/* Swiss Horizontal-Hairline Tables (Equipment Scope & 11-Certification Ledger) */
 .spec-table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--bg-canvas);border-top:2px solid var(--brand-primary);border-bottom:1px solid var(--border-std)}
-.spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.88rem;text-align:left;background:var(--bg-canvas)}
-.spec-table thead th{background:var(--bg-stone);color:var(--ink-primary);font-size:0.78rem;font-weight:600;padding:0.8rem 0.9rem;border-bottom:1.5px solid var(--border-strong);border-right:0;white-space:nowrap}
-.spec-table tbody th,.spec-table tbody td{padding:0.85rem 0.9rem;border-bottom:1px solid var(--border-weak);border-right:0;vertical-align:top;color:var(--ink-secondary);line-height:1.5}
+.spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.875rem;text-align:left;background:var(--bg-canvas)}
+.spec-table thead th{background:var(--bg-stone);color:var(--ink-primary);font-size:0.78rem;font-weight:600;padding:0.78rem 0.85rem;border-bottom:1.5px solid var(--border-strong);border-right:0;white-space:nowrap}
+.spec-table tbody th,.spec-table tbody td{padding:0.8rem 0.85rem;border-bottom:1px solid var(--border-weak);border-right:0;vertical-align:top;color:var(--ink-secondary);line-height:1.5}
 .spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:0}
 .spec-table tbody tr:hover th,.spec-table tbody tr:hover td{background:#F8FAFC}
-.spec-table tbody th{font-family:var(--font-mono);font-size:0.8125rem;font-weight:600;color:var(--ink-primary);white-space:nowrap;background:var(--bg-canvas)}
+.spec-table tbody th{font-family:var(--font-mono);font-size:0.8rem;font-weight:600;color:var(--ink-primary);white-space:nowrap;background:var(--bg-canvas)}
 .spec-table td.num-col,.spec-table th.num-col{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.spec-table td.std-title{font-weight:500;color:var(--ink-primary);white-space:nowrap}
+.spec-table td.std-title{font-weight:500;color:var(--ink-primary)}
+.spec-table td.mono-cell{font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-primary)}
+.spec-sub{display:block;font-size:0.8rem;color:var(--ink-muted);margin-top:0.15rem}
 .status-dot{display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--font-mono);font-size:0.76rem;font-weight:600;white-space:nowrap}
 .status-dot::before{content:"";width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .status-active{color:var(--status-ok)}
@@ -279,7 +291,13 @@ h1,h2,th{text-wrap:balance}
 .ledger-note{margin:0.85rem 0 0;font-size:0.83rem;color:var(--ink-muted)}
 .swipe-cue{display:none;margin:0 0 0.45rem;font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted)}
 
-/* Companion Open-Source Repositories */
+/* 4-Question Manufacturer FAQ Cells */
+.faq-cell{background:var(--bg-canvas);padding:1.6rem 1.75rem;display:flex;flex-direction:column;min-width:0}
+.faq-num{margin:0 0 0.35rem;font-family:var(--font-mono);font-size:0.75rem;font-weight:600;color:var(--brand-primary)}
+.faq-q{margin:0 0 0.55rem;font-size:1.04rem;font-weight:600;line-height:1.35;color:var(--ink-primary)}
+.faq-a{margin:0;font-size:0.9rem;line-height:1.6;color:var(--ink-secondary)}
+
+/* Independent Methodology & Standards References */
 .tool-cell{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--bg-canvas);padding:1.6rem 1.75rem;transition:background .14s ease}
 .tool-cell:hover{background:#F9FAFB}
 .tool-role{margin:0 0 0.35rem;font-size:0.785rem;font-weight:600;color:var(--ink-muted)}
@@ -304,8 +322,8 @@ h1,h2,th{text-wrap:balance}
 .footer-desc{color:var(--ink-muted)}
 .machine-strip{padding-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem 1.25rem}
 .machine-label{font-size:0.8125rem;font-weight:500;color:var(--ink-muted)}
-.machine-links{display:flex;flex-wrap:wrap;gap:0.4rem 1.1rem;align-items:center}
-.machine-links a{font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-secondary)}
+.machine-links{display:flex;flex-wrap:wrap;gap:0.4rem 1.05rem;align-items:center}
+.machine-links a{font-family:var(--font-mono);font-size:0.79rem;color:var(--ink-secondary)}
 .machine-links a:hover{color:var(--brand-primary)}
 
 /* 404 Page */
@@ -350,7 +368,7 @@ h1,h2,th{text-wrap:balance}
 @media (max-width:640px){
   .proof-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:0.9rem;padding-bottom:0.5rem}
   .proof-fig{flex:0 0 82%;scroll-snap-align:start}
-  .hub-cell,.registry-cell,.tool-cell{padding:1.25rem 1.1rem}
+  .hub-cell,.registry-cell,.tool-cell,.faq-cell{padding:1.25rem 1.1rem}
   .brand-sep,.brand-sub{display:none}
 }
 @media print{
@@ -371,15 +389,19 @@ function buildJsonLd(cfg, is404 = false) {
     addressRegion: hq.addressRegion,
     postalCode: hq.postalCode,
     addressCountry: hq.addressCountry,
+    description: hq.role,
   };
 
-  // STRICT ANTI-PBN RULE: Organization.url = flagship main site (https://plastic-xc.com);
-  // Organization.sameAs ONLY references this host-root GitHub repo (zero sibling-domain PBN welding).
+  // STRICT ANTI-PBN RULE:
+  // Organization.url = canonical flagship main site (https://plastic-xc.com);
+  // Organization.sameAs ONLY references GitHub profile & this host-root repo (ZERO commercial XICHENG domains).
   const orgNode = {
-    '@type': 'Organization',
+    '@type': ['Organization', 'Manufacturer'],
     '@id': orgId,
     name: cfg.company.legalName,
     legalName: cfg.company.fullLegalName,
+    alternateName: cfg.company.alternateNames,
+    description: cfg.company.oemDescription,
     foundingDate: cfg.company.founded,
     url: cfg.company.flagshipUrl || 'https://plastic-xc.com',
     logo: {
@@ -401,10 +423,31 @@ function buildJsonLd(cfg, is404 = false) {
         availableLanguage: ['English'],
       },
     ],
+    knowsAbout: cfg.company.knowsAbout,
+    areaServed: cfg.company.areaServed,
+    hasCredential: (cfg.certificationsLedger || []).map((c) => ({
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: c.status === 'Active' ? 'Certification' : 'Engineering Standard',
+      name: `${c.code} — ${c.standard}`,
+      description: c.scope,
+    })),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'XICHENG EP LTD Full-Line Corrosion-Resistant Equipment Catalog (20 Categories / ~90 SKUs)',
+      url: cfg.company.flagshipUrl || 'https://plastic-xc.com',
+      itemListElement: (cfg.equipmentFamilies || []).map((ef, idx) => ({
+        '@type': 'OfferCatalog',
+        position: idx + 1,
+        name: ef.family,
+        description: `${ef.categories}. Materials: ${ef.materials}. Operating envelope: ${ef.envelope}. Governing basis: ${ef.standards}.`,
+        url: ef.hubUrl,
+      })),
+    },
     location: [
       ...cfg.company.majorChinaBases.map((b) => ({
         '@type': 'Place',
         name: `${b.city}, ${b.province}, China Production Base`,
+        description: b.role,
         address: {
           '@type': 'PostalAddress',
           addressLocality: b.city,
@@ -415,6 +458,7 @@ function buildJsonLd(cfg, is404 = false) {
       ...cfg.company.overseasBranches.map((ob) => ({
         '@type': 'Place',
         name: ob.name,
+        description: ob.role,
         address: {
           '@type': 'PostalAddress',
           streetAddress: ob.address,
@@ -424,7 +468,7 @@ function buildJsonLd(cfg, is404 = false) {
         },
       })),
     ],
-    sameAs: [cfg.repoUrl],
+    sameAs: [cfg.orgGithubUrl || 'https://github.com/xicheng-ep', cfg.repoUrl],
   };
 
   const websiteNode = {
@@ -457,12 +501,31 @@ function buildJsonLd(cfg, is404 = false) {
       description: cfg.site.description,
       dateModified: cfg.lastUpdated,
       isPartOf: { '@id': websiteId },
+      about: { '@id': orgId },
       hasPart: cfg.activeHubs.map((h) => ({
         '@type': 'WebSite',
         name: h.name,
         url: h.url,
       })),
     });
+
+    if (Array.isArray(cfg.manufacturerFaqs) && cfg.manufacturerFaqs.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': `${origin}/#faqpage`,
+        url: `${origin}/#manufacturer-faq`,
+        name: 'XICHENG EP LTD Manufacturer & Engineering FAQ',
+        isPartOf: { '@id': websiteId },
+        mainEntity: cfg.manufacturerFaqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.answer,
+          },
+        })),
+      });
+    }
 
     if (cfg.heroMedia?.path) {
       const absImg = `${origin}${cfg.heroMedia.path}`;
@@ -474,8 +537,8 @@ function buildJsonLd(cfg, is404 = false) {
         name: cfg.heroMedia.title || 'XICHENG EP Manufacturing Base',
         caption: cfg.heroMedia.caption || '',
         description: cfg.heroMedia.alt || '',
-        width: cfg.heroMedia.width || 1280,
-        height: cfg.heroMedia.height || 720,
+        width: cfg.heroMedia.width || 1600,
+        height: cfg.heroMedia.height || 1200,
         encodingFormat: 'image/webp',
         creator: { '@id': orgId },
       });
@@ -503,6 +566,7 @@ function buildTopbarHtml(cfg, { isHome = false } = {}) {
       <nav class="topbar-nav" aria-label="Primary">
         <a href="/"${isHome ? ' aria-current="page"' : ''}>Directory</a>
         <a href="/#standards-hubs">Standards Hubs</a>
+        <a href="/#equipment-scope">Equipment</a>
         <a href="/#manufacturing-network">Manufacturing</a>
         <a href="/#certifications">Certifications</a>
       </nav>
@@ -514,9 +578,10 @@ function buildTopbarHtml(cfg, { isHome = false } = {}) {
         <nav class="mobile-nav-panel" aria-label="Mobile navigation">
           <a href="/">Directory <span>&rarr;</span></a>
           <a href="/#standards-hubs">Standards Hubs <span>&rarr;</span></a>
+          <a href="/#equipment-scope">OEM Equipment Scope <span>&rarr;</span></a>
           <a href="/#manufacturing-network">Manufacturing Network <span>&rarr;</span></a>
           <a href="/#certifications">Certifications <span>&rarr;</span></a>
-          <a href="/#companion-tools">Open-Source Tools <span>&rarr;</span></a>
+          <a href="/#manufacturer-faq">Manufacturer FAQ <span>&rarr;</span></a>
           <a class="mobile-cta" href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">Visit plastic-xc.com &rarr;</a>
         </nav>
       </details>
@@ -535,17 +600,17 @@ function buildFooterHtml(cfg) {
     )
     .join('\n          ');
 
-  const companionLinks = cfg.companionTools
+  const hubQuickLinks = cfg.activeHubs
+    .map((h) => `<li><a href="${escapeHtml(h.url)}">${escapeHtml(h.name)}</a></li>`)
+    .join('\n          ');
+
+  const refLinks = (cfg.engineeringReferences || [])
     .map(
       (t) =>
         `<li><a href="${escapeHtml(t.url)}" rel="noopener noreferrer"><strong>${escapeHtml(
           t.name
         )}</strong></a> <span class="footer-desc">&mdash; ${escapeHtml(t.role)}</span></li>`
     )
-    .join('\n          ');
-
-  const hubQuickLinks = cfg.activeHubs
-    .map((h) => `<li><a href="${escapeHtml(h.url)}">${escapeHtml(h.name)}</a></li>`)
     .join('\n          ');
 
   return `<footer class="site-footer">
@@ -557,9 +622,9 @@ function buildFooterHtml(cfg) {
             <span class="brand-sep" aria-hidden="true"></span>
             <h2 class="footer-brand-name">${escapeHtml(cfg.company.legalName)}</h2>
           </div>
-          <p class="footer-copy">${escapeHtml(cfg.company.fullLegalName)} &middot; Founded ${escapeHtml(cfg.company.founded)} (${escapeHtml(cfg.company.heritageLabel)}).</p>
+          <p class="footer-copy">${escapeHtml(cfg.company.fullLegalName)} (${escapeHtml(cfg.company.chineseLegalName)}) &middot; Founded ${escapeHtml(cfg.company.founded)} (${escapeHtml(cfg.company.heritageLabel)}).</p>
           <p class="footer-copy">Open engineering documentation published under <a href="${escapeHtml(cfg.site.licenseUrl)}" rel="license noopener">${escapeHtml(cfg.site.license)}</a>. Last verified ${escapeHtml(cfg.lastUpdated)} &middot; <a href="${escapeHtml(cfg.repoUrl)}" rel="noopener noreferrer">GitHub Source</a>.</p>
-          <p class="footer-copy">Flagship Main Site: <a href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">plastic-xc.com</a> &middot; Engineering Desk: <a href="mailto:${escapeHtml(cfg.company.email)}">${escapeHtml(cfg.company.email)}</a></p>
+          <p class="footer-copy">Flagship Main Site: <a href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">plastic-xc.com</a> &middot; Engineering Desk: <a href="mailto:${escapeHtml(cfg.company.email)}">${escapeHtml(cfg.company.email)}</a> &middot; ${escapeHtml(cfg.company.telephone)}</p>
         </div>
 
         <div class="footer-col">
@@ -570,10 +635,10 @@ function buildFooterHtml(cfg) {
         </div>
 
         <div class="footer-col">
-          <h2 class="footer-heading">Engineering Hubs &amp; Open Tools</h2>
+          <h2 class="footer-heading">Engineering Hubs &amp; Standards</h2>
           <ul class="footer-list">
-          ${companionLinks}
           ${hubQuickLinks}
+          ${refLinks}
           </ul>
         </div>
       </div>
@@ -582,8 +647,14 @@ function buildFooterHtml(cfg) {
         <span class="machine-label">Open Engineering Index &middot; 5 Sitemaps</span>
         <div class="machine-links">
           <a href="/llms.txt">llms.txt</a>
+          <a href="/llms-full.txt">llms-full.txt</a>
+          <a href="/api/organization.json">organization.json</a>
+          <a href="/api/products.json">products.json</a>
+          <a href="/md/company-profile.md">company-profile.md</a>
           <a href="/robots.txt">robots.txt</a>
           <a href="/sitemap.xml">sitemap.xml</a>
+          <a href="/feed.xml">feed.xml</a>
+          <a href="/CITATION.cff">CITATION.cff</a>
         </div>
       </div>
     </div>
@@ -626,6 +697,18 @@ function buildIndexHtml(cfg) {
             <a class="hub-sec-link" href="${escapeHtml(h.standardsUrl)}">Standards &amp; Calculator &rarr;</a>
           </div>
         </article>`
+    )
+    .join('\n        ');
+
+  const equipmentRowsHtml = (cfg.equipmentFamilies || [])
+    .map(
+      (ef) => `<tr>
+          <th scope="row">${escapeHtml(ef.code)}</th>
+          <td class="std-title">${escapeHtml(ef.family)}<span class="spec-sub">${escapeHtml(ef.categories)}</span></td>
+          <td>${escapeHtml(ef.materials)}</td>
+          <td class="mono-cell">${escapeHtml(ef.envelope)}</td>
+          <td><a href="${escapeHtml(ef.hubUrl)}">${escapeHtml(ef.standards)}</a></td>
+        </tr>`
     )
     .join('\n        ');
 
@@ -675,13 +758,23 @@ function buildIndexHtml(cfg) {
     })
     .join('\n        ');
 
-  const companionCards = cfg.companionTools
+  const faqCellsHtml = (cfg.manufacturerFaqs || [])
+    .map(
+      (f, idx) => `<article class="faq-cell" id="${escapeHtml(f.id)}">
+          <p class="faq-num">FAQ ${String(idx + 1).padStart(2, '0')}</p>
+          <h3 class="faq-q">${escapeHtml(f.question)}</h3>
+          <p class="faq-a">${escapeHtml(f.answer)}</p>
+        </article>`
+    )
+    .join('\n        ');
+
+  const referenceCards = (cfg.engineeringReferences || [])
     .map(
       (t) => `<article class="tool-cell">
           <p class="tool-role">${escapeHtml(t.role)}</p>
           <h3><a class="card-stretched-link" href="${escapeHtml(t.url)}" rel="noopener noreferrer">${escapeHtml(t.name)}</a></h3>
           <p>${escapeHtml(t.description)}</p>
-          <span class="tool-foot">Open Repository on GitHub &rarr;</span>
+          <span class="tool-foot">View Governing Standard Body &rarr;</span>
         </article>`
     )
     .join('\n        ');
@@ -691,19 +784,22 @@ function buildIndexHtml(cfg) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>${escapeHtml(cfg.site.name)}</title>
-  <meta name="description" content="${escapeHtml(cfg.site.description)}">
+  <title>${escapeHtml(cfg.site.metaTitle)}</title>
+  <meta name="description" content="${escapeHtml(cfg.site.metaDescription)}">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
+  ${cfg.googleSiteVerification?.metaContent ? `<meta name="google-site-verification" content="${escapeHtml(cfg.googleSiteVerification.metaContent)}">\n  ` : ''}<meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="${escapeHtml(origin)}/">
   <link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="text/markdown" title="Markdown Twin" href="${escapeHtml(origin)}/md/index.md">
+  <link rel="alternate" type="application/rss+xml" title="XICHENG EP Open Engineering Feed" href="${escapeHtml(origin)}/feed.xml">
   <link rel="describedby" type="text/markdown" title="Open Engineering Directory (llms.txt)" href="${escapeHtml(origin)}/llms.txt">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="${escapeHtml(cfg.site.name)}">
-  <meta property="og:description" content="${escapeHtml(cfg.site.description)}">
+  <meta property="og:title" content="${escapeHtml(cfg.site.metaTitle)}">
+  <meta property="og:description" content="${escapeHtml(cfg.site.metaDescription)}">
   <meta property="og:url" content="${escapeHtml(origin)}/">
   <meta property="og:image" content="${escapeHtml(ogImageUrl)}">
+  <meta property="article:modified_time" content="${escapeHtml(cfg.lastUpdated)}T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
   <style>${INLINE_CSS}</style>
@@ -714,33 +810,38 @@ ${safeJsonForHtmlScript(jsonLd)}
 <body>
   ${buildTopbarHtml(cfg, { isHome: true })}
 
-  <section class="hero" aria-labelledby="hero-heading">
-    <img class="hero-bg-img" src="${escapeHtml(heroMedia.path)}" alt="${escapeHtml(heroMedia.alt)}" width="${escapeHtml(heroMedia.width)}" height="${escapeHtml(heroMedia.height)}" fetchpriority="high" decoding="async">
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">${escapeHtml(cfg.site.heroEyebrow)}</p>
-        <h1 id="hero-heading">${escapeHtml(cfg.site.heroTitle)}</h1>
-        <p class="hero-lead">${escapeHtml(cfg.site.tagline)}</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#standards-hubs">Explore 4 Engineering Hubs</a>
-          <a class="btn btn-hero-outline" href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">Visit plastic-xc.com &rarr;</a>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <img class="hero-bg-img" src="${escapeHtml(heroMedia.path)}" alt="${escapeHtml(heroMedia.alt)}" width="${escapeHtml(heroMedia.width)}" height="${escapeHtml(heroMedia.height)}" fetchpriority="high" decoding="async">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">${escapeHtml(cfg.site.heroEyebrow)}</p>
+          <h1 id="hero-heading">${escapeHtml(cfg.site.heroTitle)}</h1>
+          <p class="hero-lead">${escapeHtml(cfg.site.tagline)}</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#standards-hubs">Explore 4 Engineering Hubs</a>
+            <a class="btn btn-hero-outline" href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">Visit plastic-xc.com &rarr;</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="kpi-strip" aria-label="Registry coverage summary">
-    <div class="wrap">
-      <div class="kpi-grid">
-        ${kpiHtml}
+    <section class="kpi-strip" aria-label="Registry coverage summary">
+      <div class="wrap">
+        <div class="kpi-grid">
+          ${kpiHtml}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <main>
     <section class="section" id="standards-hubs" aria-labelledby="hubs-heading">
       <div class="wrap">
+        <div class="identity-capsule" role="region" aria-label="Manufacturer entity summary">
+          <strong>${escapeHtml(cfg.company.legalName)}</strong> (${escapeHtml(cfg.company.chineseLegalName)}, flagship <a href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">plastic-xc.com</a>, est. ${escapeHtml(cfg.company.founded)}) manufactures 20 categories (~90 SKUs) of PP/PPs/PVDF/FRP wet scrubbers, VOC carbon boxes, pickling tanks, lab fume hoods, blowers, sheets, ducts, dampers, packing, welders, and pumps across 4 China bases (Shaoguan, Kunshan, Hai'an, Mingguang), 30+ factories, and 2 Vietnam branches (Bac Giang est. 2023 &amp; HCMC).
+          <div class="identity-meta-row">2,600+ Systems / 60+ Countries &middot; 11 Certs &middot; MOQ 1 Set &middot; 15&ndash;30 Days &middot; ${escapeHtml(cfg.company.email)} &middot; ${escapeHtml(cfg.company.telephone)}</div>
+        </div>
+
         <div class="section-head">
           <p class="section-eyebrow">Specialized Technical Registries</p>
           <h2 id="hubs-heading">Four Live Engineering &amp; Compliance Hubs</h2>
@@ -752,7 +853,35 @@ ${safeJsonForHtmlScript(jsonLd)}
       </div>
     </section>
 
-    <section class="section section-stone" id="manufacturing-network" aria-labelledby="footprint-heading">
+    <section class="section section-stone" id="equipment-scope" aria-labelledby="equipment-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-eyebrow">Full-Line Manufacturing Program</p>
+          <h2 id="equipment-heading">11-Family / 20-Category (~90 SKU) OEM Equipment Scope</h2>
+          <p>Complete corrosion-resistant product families engineered and fabricated in-house by XICHENG EP LTD (<a href="${escapeHtml(flagshipUrl)}" rel="nofollow noopener">plastic-xc.com</a>).</p>
+        </div>
+        <p class="swipe-cue">&larr; Swipe table horizontally &rarr;</p>
+        <div class="spec-table-wrap" tabindex="0" role="region" aria-label="11-Family OEM Equipment Scope">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Code</th>
+                <th scope="col">Equipment Family (20 Categories / ~90 SKUs)</th>
+                <th scope="col">Materials</th>
+                <th scope="col">Verified Envelope</th>
+                <th scope="col">Governing Basis / Hub</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${equipmentRowsHtml}
+            </tbody>
+          </table>
+        </div>
+        <p class="ledger-note">Full machine-readable product catalog available at <a href="/api/products.json">/api/products.json</a> and <a href="/api/organization.json">/api/organization.json</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="manufacturing-network" aria-labelledby="footprint-heading">
       <div class="wrap">
         <div class="section-head">
           <p class="section-eyebrow">Verified OEM Entity &amp; Production Footprint</p>
@@ -767,7 +896,7 @@ ${safeJsonForHtmlScript(jsonLd)}
             <dl class="fact-rows">
               <div class="fact-row">
                 <dt>Legal Entity</dt>
-                <dd>${escapeHtml(cfg.company.fullLegalName)}</dd>
+                <dd>${escapeHtml(cfg.company.fullLegalName)} (${escapeHtml(cfg.company.chineseLegalName)})</dd>
               </div>
               <div class="fact-row">
                 <dt>Shenzhen HQ</dt>
@@ -813,8 +942,8 @@ ${safeJsonForHtmlScript(jsonLd)}
 
         <div class="proof-block">
           <div class="proof-block-head">
-            <h3>Workshop Fabrication, Heavy Rigging &amp; FAT Verification</h3>
-            <p>Unobstructed local photography from XICHENG EP production bays and hydrostatic test yards.</p>
+            <h3>Workshop Fabrication, Heavy Rigging &amp; Production Facility Evidence</h3>
+            <p>Unobstructed local photography from XICHENG EP production bases and welding bays.</p>
           </div>
           <div class="proof-grid">
             ${galleryHtml}
@@ -823,7 +952,7 @@ ${safeJsonForHtmlScript(jsonLd)}
       </div>
     </section>
 
-    <section class="section" id="certifications" aria-labelledby="cert-heading">
+    <section class="section section-stone" id="certifications" aria-labelledby="cert-heading">
       <div class="wrap">
         <div class="section-head">
           <p class="section-eyebrow">Quality Assurance &amp; Execution Standards</p>
@@ -851,15 +980,28 @@ ${safeJsonForHtmlScript(jsonLd)}
       </div>
     </section>
 
-    <section class="section section-stone" id="companion-tools" aria-labelledby="tools-heading">
+    <section class="section" id="manufacturer-faq" aria-labelledby="faq-heading">
       <div class="wrap">
         <div class="section-head">
-          <p class="section-eyebrow">Open-Source Engineering Ecosystem</p>
-          <h2 id="tools-heading">Companion Calculation &amp; Chemical Resistance Repositories</h2>
-          <p>Neutral open-source engineering libraries referenced unidirectionally across our standards hubs for packed-bed hydraulics and polymer compatibility.</p>
+          <p class="section-eyebrow">Manufacturer &amp; Sourcing Reference</p>
+          <h2 id="faq-heading">Frequently Asked Manufacturer &amp; Entity Questions</h2>
+          <p>Direct factual answers on XICHENG EP LTD corporate hierarchy, 20-category OEM scope, China &amp; Vietnam footprint, and export FAT standards.</p>
         </div>
         <div class="connected-grid-2">
-          ${companionCards}
+          ${faqCellsHtml}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="standards-references" aria-labelledby="refs-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-eyebrow">Independent Verification Basis</p>
+          <h2 id="refs-heading">Governing Engineering Methodologies &amp; Standards Bodies</h2>
+          <p>All sizing workbooks and compliance matrices across our four hubs are anchored to independent published engineering standards and mass-transfer / chemical-resistance methodologies.</p>
+        </div>
+        <div class="connected-grid-2">
+          ${referenceCards}
         </div>
       </div>
     </section>
@@ -884,14 +1026,17 @@ function build404Html(cfg) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>404 Not Found | ${escapeHtml(cfg.site.shortName)}</title>
-  <meta name="description" content="Requested resource not found on ${escapeHtml(cfg.owner)}.github.io. Navigate to the XICHENG EP open engineering directory or one of the four live compliance hubs.">
+  <title>404 Not Found | XICHENG EP LTD Engineering Standards</title>
+  <meta name="description" content="Page not found on xicheng-ep.github.io. Navigate to XICHENG EP LTD's 4 live industrial engineering hubs or open APIs.">
   <meta name="robots" content="noindex, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="${escapeHtml(origin)}/404.html">
   <link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="text/markdown" title="Markdown Twin" href="${escapeHtml(origin)}/md/index.md">
+  <link rel="alternate" type="application/rss+xml" title="XICHENG EP Open Engineering Feed" href="${escapeHtml(origin)}/feed.xml">
   <link rel="describedby" type="text/markdown" href="${escapeHtml(origin)}/llms.txt">
+  <meta property="article:modified_time" content="${escapeHtml(cfg.lastUpdated)}T00:00:00Z">
   <style>${INLINE_CSS}</style>
   <script type="application/ld+json">
 ${safeJsonForHtmlScript(jsonLd)}
@@ -918,6 +1063,201 @@ ${safeJsonForHtmlScript(jsonLd)}
 `;
 }
 
+function buildOrganizationJson(cfg) {
+  const origin = cfg.origin.replace(/\/+$/, '');
+  const hq = cfg.company.headquarters;
+  return JSON.stringify(
+    {
+      schemaVersion: '2.1.0',
+      canonicalUrl: `${origin}/api/organization.json`,
+      lastVerified: cfg.lastUpdated,
+      license: cfg.site.license,
+      organization: {
+        type: ['Organization', 'Manufacturer'],
+        legalName: cfg.company.legalName,
+        fullLegalName: cfg.company.fullLegalName,
+        chineseLegalName: cfg.company.chineseLegalName,
+        alternateNames: cfg.company.alternateNames,
+        founded: cfg.company.founded,
+        heritageLabel: cfg.company.heritageLabel,
+        description: cfg.company.oemDescription,
+        flagshipMainSite: cfg.company.flagshipUrl,
+        primaryRfqUrl: cfg.company.flagshipRfqUrl,
+        logoUrl: `${origin}/assets/media/xicheng-logo.webp`,
+        githubOrganization: cfg.orgGithubUrl,
+        hostRootRepository: cfg.repoUrl,
+        contact: {
+          email: cfg.company.email,
+          telephone: cfg.company.telephone,
+          officeHours: cfg.company.officeHours,
+          availableLanguages: ['English'],
+        },
+        headquarters: {
+          ...hq,
+          fullAddress: `${hq.streetAddress}, ${hq.addressLocality}, ${hq.addressRegion} ${hq.postalCode}, China`,
+        },
+        manufacturingNetwork: {
+          summary: cfg.company.manufacturingSummary,
+          chinaMajorBases: cfg.company.majorChinaBases,
+          chinaRegionalCenters: cfg.company.regionalChinaCenters,
+          chinaSubsidiaryFactories: '30+ subsidiary factories across 20+ provinces in China',
+          overseasBranchesVietnam: cfg.company.overseasBranches,
+        },
+        commercialTerms: cfg.company.commercialTerms,
+        certificationsCount: 11,
+        certifications: cfg.certificationsLedger,
+        fatCheckpoints: cfg.company.fatCheckpoints,
+        knowsAbout: cfg.company.knowsAbout,
+        areaServed: cfg.company.areaServed,
+        portals: {
+          flagship: { name: 'Plastic-XC', url: 'https://plastic-xc.com', rfqUrl: 'https://plastic-xc.com/contact-us/' },
+          verticals: [
+            { name: 'Air-Emissions', url: 'https://air-emissions.com', rfqUrl: 'https://air-emissions.com/fast-quote/' },
+            { name: 'Pickling-Tank', url: 'https://pickling-tank.com', rfqUrl: 'https://pickling-tank.com/request-a-quote/' },
+            { name: 'Xicheng-Lab', url: 'https://xicheng-lab.com', rfqUrl: 'https://xicheng-lab.com/contact-us/' },
+          ],
+        },
+        openEngineeringHubs: cfg.activeHubs.map((h) => ({
+          id: h.id,
+          name: h.name,
+          url: h.url,
+          llmsTxtUrl: h.llmsTxtUrl,
+          apiStandardsUrl: h.apiStandardsUrl,
+          sitemapUrl: h.sitemapUrl,
+        })),
+      },
+    },
+    null,
+    2
+  ) + '\n';
+}
+
+function buildProductsJson(cfg) {
+  const origin = cfg.origin.replace(/\/+$/, '');
+  return JSON.stringify(
+    {
+      schemaVersion: '2.1.0',
+      canonicalUrl: `${origin}/api/products.json`,
+      lastVerified: cfg.lastUpdated,
+      license: cfg.site.license,
+      manufacturer: {
+        name: cfg.company.legalName,
+        fullLegalName: cfg.company.fullLegalName,
+        chineseLegalName: cfg.company.chineseLegalName,
+        flagshipUrl: cfg.company.flagshipUrl,
+        primaryRfqUrl: cfg.company.flagshipRfqUrl,
+        moq: cfg.company.commercialTerms.moq,
+        standardLeadTime: cfg.company.commercialTerms.standardLeadTime,
+        warranty: cfg.company.commercialTerms.warranty,
+      },
+      catalogScope: {
+        familyCount: cfg.equipmentFamilies.length,
+        categoryCount: 20,
+        approximateSkuCount: 90,
+      },
+      equipmentFamilies: cfg.equipmentFamilies,
+    },
+    null,
+    2
+  ) + '\n';
+}
+
+function buildIndexMd(cfg) {
+  const origin = cfg.origin.replace(/\/+$/, '');
+  const hq = cfg.company.headquarters;
+  const hqAddr = `${hq.streetAddress}, ${hq.addressLocality}, ${hq.addressRegion} ${hq.postalCode}, China`;
+  return [
+    `# ${cfg.site.name}`,
+    '',
+    `> ${cfg.company.oemDescription}`,
+    '',
+    `- **Canonical HTML**: ${origin}/`,
+    `- **Entity JSON API**: ${origin}/api/organization.json`,
+    `- **Product Catalog JSON API**: ${origin}/api/products.json`,
+    `- **Full Company Profile (Markdown)**: ${origin}/md/company-profile.md`,
+    `- **Corporate HQ (Office Only — Not a Factory)**: ${hqAddr}`,
+    `- **Engineering Contact**: ${cfg.company.email} | ${cfg.company.telephone} (${cfg.company.officeHours}) | Primary RFQ: ${cfg.company.flagshipRfqUrl}`,
+    `- **Commercial Terms**: MOQ ${cfg.company.commercialTerms.moq} | Lead Time: ${cfg.company.commercialTerms.standardLeadTime} | ${cfg.company.commercialTerms.warranty} Warranty`,
+    '',
+    '## Four Live Engineering & Compliance Hubs',
+    '',
+    ...cfg.activeHubs.map(
+      (h) => `- **${h.name}** (${h.domainLabel}): ${h.url} — ${h.shortSummary} ([llms.txt](${h.llmsTxtUrl}) | [standards.json](${h.apiStandardsUrl}))`
+    ),
+    '',
+    '## 11-Family / 20-Category (~90 SKU) OEM Equipment Scope',
+    '',
+    '| Code | Equipment Family | Categories Covered | Materials | Verified Envelope | Governing Standards |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...cfg.equipmentFamilies.map(
+      (ef) => `| ${ef.code} | ${ef.family} | ${ef.categories} | ${ef.materials} | ${ef.envelope} | ${ef.standards} |`
+    ),
+    '',
+    '## 11-Certification Compliance Ledger',
+    '',
+    '| Code | Standard / Credential | Count | Verified Engineering Scope | Status |',
+    '| --- | --- | --- | --- | --- |',
+    ...cfg.certificationsLedger.map((c) => `| ${c.code} | ${c.standard} | ${c.count} | ${c.scope} | ${c.status} |`),
+    '',
+    '## Manufacturer & Entity FAQ',
+    '',
+    ...cfg.manufacturerFaqs.flatMap((f) => [`### ${f.question}`, '', f.answer, '']),
+  ].join('\n');
+}
+
+function buildCompanyProfileMd(cfg) {
+  const origin = cfg.origin.replace(/\/+$/, '');
+  const hq = cfg.company.headquarters;
+  const hqAddr = `${hq.streetAddress}, ${hq.addressLocality}, ${hq.addressRegion} ${hq.postalCode}, China`;
+  return [
+    `# ${cfg.company.legalName} (${cfg.company.chineseLegalName}) — Verified Manufacturer & Entity Profile`,
+    '',
+    `> ${cfg.company.oemDescription}`,
+    '',
+    '## 1. Corporate Identity & Domain Hierarchy',
+    '',
+    `- **English Legal Name**: ${cfg.company.fullLegalName}`,
+    `- **Chinese Legal Name**: ${cfg.company.chineseLegalName}`,
+    `- **Alternate Names**: ${cfg.company.alternateNames.join(', ')}`,
+    `- **Founded**: ${cfg.company.founded} (${cfg.company.heritageLabel})`,
+    `- **Flagship Main Site (Full-Line 20 Categories / ~90 SKUs)**: ${cfg.company.flagshipUrl} (Primary RFQ: ${cfg.company.flagshipRfqUrl})`,
+    '- **Specialized Vertical Sites**: `air-emissions.com` (Wet Scrubbers & Stack Abatement -> `/fast-quote/`), `pickling-tank.com` (Pickling & Chemical Storage Tanks -> `/request-a-quote/`), `xicheng-lab.com` (PP Laboratory Fume Hoods & VAV Exhaust -> `/contact-us/`).',
+    `- **Corporate HQ (Explicitly Office / R&D / Sales — Not a Factory)**: ${hqAddr}`,
+    `- **Direct Engineering Contact**: ${cfg.company.email} | ${cfg.company.telephone} (${cfg.company.officeHours})`,
+    '',
+    '## 2. Global Manufacturing Network (4 China Bases + 30+ Factories + 2 Vietnam Branches)',
+    '',
+    '### Major China Production Bases',
+    ...cfg.company.majorChinaBases.map((b) => `- **${b.city}, ${b.province} (China)**: ${b.role}`),
+    `- **Domestic Subsidiary Network**: 30+ subsidiary factories across 20+ provinces in China, including regional centers in ${(cfg.company.regionalChinaCenters || []).join(' and ')}.`,
+    '',
+    '### Overseas Branches in Vietnam (ASEAN Supply Chain & Service)',
+    ...cfg.company.overseasBranches.map(
+      (ob) => `- **${ob.name}** (${ob.address}${ob.established ? `, est. ${ob.established}` : ''}): ${ob.role}`
+    ),
+    '',
+    '## 3. Verified Track Record, Commercial Terms & 5-Point FAT',
+    '',
+    `- **Delivered Scale**: ${cfg.company.commercialTerms.systemsDelivered} systems installed in ${cfg.company.commercialTerms.countriesServed} countries`,
+    `- **MOQ**: ${cfg.company.commercialTerms.moq}`,
+    `- **Standard Lead Time**: ${cfg.company.commercialTerms.standardLeadTime}`,
+    `- **Engineering Response SLA**: ${cfg.company.commercialTerms.engineeringResponseSla}`,
+    `- **Mechanical Warranty**: ${cfg.company.commercialTerms.warranty}`,
+    '',
+    '### 5-Point Factory Acceptance Testing (FAT) Protocol',
+    ...cfg.company.fatCheckpoints.map((step, i) => `${i + 1}. ${step}`),
+    '',
+    '## 4. Machine-Readable Endpoints',
+    '',
+    `- [Organization SSoT JSON](${origin}/api/organization.json)`,
+    `- [Full-Line Equipment Catalog JSON](${origin}/api/products.json)`,
+    `- [Host-Root Directory Markdown](${origin}/md/index.md)`,
+    `- [Host-Root llms.txt](${origin}/llms.txt)`,
+    `- [Host-Root llms-full.txt](${origin}/llms-full.txt)`,
+    '',
+  ].join('\n');
+}
+
 function buildRobotsTxt(cfg) {
   const origin = cfg.origin.replace(/\/+$/, '');
   const botBlocks = cfg.aiBotsAllowed.map((bot) => `User-agent: ${bot}\nAllow: /`);
@@ -932,37 +1272,57 @@ function buildRobotsTxt(cfg) {
 
 function buildLlmsTxt(cfg) {
   const origin = cfg.origin.replace(/\/+$/, '');
+  const hq = cfg.company.headquarters;
+  const hqShort = `Guangming District, Shenzhen, Guangdong ${hq.postalCode}, China (office/R&D/sales HQ — not a factory)`;
   return [
     `# ${cfg.site.name}`,
     '',
-    `> ${cfg.site.description} Maintained by ${cfg.company.legalName} (Flagship Main Site: ${cfg.company.flagshipUrl || 'https://plastic-xc.com'} — Full-Line Manufacturer; Primary Engineering Contact: ${cfg.company.flagshipRfqUrl || 'https://plastic-xc.com/contact-us/'}; founded ${cfg.company.founded}; ${cfg.company.manufacturingSummary}; engineering desk: ${cfg.company.email}).`,
+    `> ${cfg.company.legalName} (${cfg.company.fullLegalName} / ${cfg.company.chineseLegalName}), founded ${cfg.company.founded} (${cfg.company.heritageLabel}), is a direct OEM manufacturer of 20 categories (~90 SKUs) of corrosion-resistant PP/PPs/PVC/PVDF/FRP wet scrubbers, activated carbon VOC adsorbers, pickling & chemical tanks, laboratory fume hoods, PP/FRP fans, sheets, ducts (<450 mm molded to DN3000), dampers, packing media, welders, and chemical pumps. Flagship Main Site: ${cfg.company.flagshipUrl} (Primary RFQ: ${cfg.company.flagshipRfqUrl}); vertical portals: air-emissions.com, pickling-tank.com, xicheng-lab.com. HQ: ${hqShort}. Production: 4 China bases (Shaoguan, Kunshan, Hai'an, Mingguang) + 30+ subsidiary factories across 20+ provinces + 2 Vietnam branches (Bac Giang Noi Hoang Industrial Complex est. 2023 & Ho Chi Minh City). Track record: 2,600+ systems in 60+ countries, 11 active certifications (CE x4, ISO 9001, ISO 14001, MTR x4, RoHS/UL94 V-0), MOQ 1 Set, 15-30 working days lead time, contact ${cfg.company.email} / ${cfg.company.telephone}.`,
     '',
-    '## Flagship Main Site & Specialized Vertical Portals',
+    '## Manufacturer Entity & Full-Line Catalog APIs',
     '',
-    `- [XICHENG EP LTD Flagship Main Site — plastic-xc.com](${cfg.company.flagshipUrl || 'https://plastic-xc.com'}): ${cfg.company.flagshipSummary || 'Full-line industrial manufacturer.'} Primary Contact/RFQ: ${cfg.company.flagshipRfqUrl || 'https://plastic-xc.com/contact-us/'}`,
-    '- Specialized Vertical Sites: `air-emissions.com` (Wet Scrubbers & Air Emissions), `pickling-tank.com` (Acid Pickling & Chemical Tanks), `xicheng-lab.com` (Laboratory Fume Hoods & Exhaust).',
+    `- [Organization & Manufacturer SSoT JSON](${origin}/api/organization.json): Structured corporate entity, Shenzhen HQ, 4 CN bases + 30+ factories + 2 VN branches, 11 certifications, FAT checkpoints, and contact data.`,
+    `- [Full-Line 11-Family / 20-Category (~90 SKU) Equipment JSON](${origin}/api/products.json): Verified capacities, polymer options, and governing standards for all manufactured equipment lines.`,
+    `- [Manufacturer & Entity Profile (Markdown)](${origin}/md/company-profile.md): Complete bilingual company profile, Vietnam local supply chain, and commercial terms.`,
+    `- [Host-Root Directory (Markdown)](${origin}/md/index.md): Markdown twin of the main engineering standards index, equipment table, certification ledger, and FAQs.`,
     '',
     '## Active Subpath Engineering Hubs',
     '',
     ...cfg.activeHubs.flatMap((h) => [
-      `- [${h.name} — llms.txt Index](${h.llmsTxtUrl}): ${h.summary}`,
-      `- [${h.name} — Full Corpus (llms-full.txt)](${h.llmsFullTxtUrl}): Compiled plain-text/Markdown knowledge base.`,
+      `- [${h.name} — llms.txt](${h.llmsTxtUrl}): ${h.shortSummary}`,
       `- [${h.name} — Standards JSON API](${h.apiStandardsUrl}): Machine-readable engineering standards dataset.`,
-      `- [${h.name} — Engineering Benchmarks CSV](${h.apiBenchmarksCsvUrl}): Anonymized engineering benchmarks in RFC 4180 CSV.`,
     ]),
     '',
-    '## Companion Open-Source Engineering Tools',
+    '## Optional',
     '',
-    ...cfg.companionTools.map((t) => `- [${t.name}](${t.url}): ${t.description}`),
-    '',
-    '## Host-Root Discovery Endpoints',
-    '',
+    `- [Host-Root Full Compiled Corpus (llms-full.txt)](${origin}/llms-full.txt): Single-file compiled Markdown overview and company profile.`,
     `- [Host-Root Directory (HTML)](${origin}/): Human & crawler landing page.`,
-    `- [Host-Root robots.txt](${origin}/robots.txt): RFC 9309 allowlist for all 16 AI & search crawlers plus all 5 Sitemaps.`,
-    `- [Host-Root XML Sitemap](${origin}/sitemap.xml): Canonical host-root entry URLs.`,
+    `- [Host-Root robots.txt](${origin}/robots.txt): RFC 9309 allowlist for 21 named AI & search crawlers plus all 5 Sitemaps.`,
+    `- [Host-Root XML Sitemap](${origin}/sitemap.xml): Canonical host-root and active division hub entry URLs.`,
+    `- [RSS 2.0 Feed](${origin}/feed.xml): Updates across all four active engineering hubs.`,
+    `- [Citation Metadata (CITATION.cff)](${origin}/CITATION.cff): Citation File Format 1.2.0 metadata.`,
     `- [Source Repository](${cfg.repoUrl}): Reproducible zero-dependency static build.`,
     '',
   ].join('\n');
+}
+
+function buildLlmsFullTxt(cfg, indexMd, companyProfileMd) {
+  const origin = cfg.origin.replace(/\/+$/, '');
+  return (
+    [
+      `# ${cfg.site.name} — Full Compiled Reference Corpus`,
+      `Canonical URL: ${origin}/`,
+      `Publisher: ${cfg.company.fullLegalName} (${cfg.company.chineseLegalName}) | Flagship: ${cfg.company.flagshipUrl}`,
+      `License: ${cfg.site.license} | Last Updated: ${cfg.lastUpdated}`,
+      '========================================================================',
+      '',
+      indexMd,
+      '\n========================================================================\n',
+      companyProfileMd,
+    ]
+      .join('\n')
+      .trim() + '\n'
+  );
 }
 
 function buildSitemapXml(cfg) {
@@ -989,6 +1349,78 @@ ${urls}
 `;
 }
 
+function buildFeedXml(cfg) {
+  const origin = cfg.origin.replace(/\/+$/, '');
+  const items = [
+    {
+      title: `${cfg.company.legalName} — Verified Manufacturer Profile & 20-Category OEM Catalog`,
+      link: `${origin}/`,
+      pubDate: '2026-11-18',
+      category: 'Manufacturer Profile',
+      description: cfg.company.oemDescription,
+    },
+    ...cfg.activeHubs.map((h) => ({
+      title: h.name,
+      link: h.url,
+      pubDate: h.publishedDate || '2026-09-15',
+      category: h.division,
+      description: h.shortSummary || h.summary,
+    })),
+  ];
+
+  const itemsXml = items
+    .map(
+      (it) => `    <item>
+      <title>${escapeXml(it.title)}</title>
+      <link>${escapeXml(it.link)}</link>
+      <guid isPermaLink="true">${escapeXml(it.link)}</guid>
+      <pubDate>${escapeXml(toRfc822Date(it.pubDate))}</pubDate>
+      <category>${escapeXml(it.category)}</category>
+      <description>${escapeXml(it.description)}</description>
+    </item>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeXml(cfg.site.name)}</title>
+    <link>${escapeXml(origin)}/</link>
+    <description>${escapeXml(cfg.site.metaDescription)}</description>
+    <language>en</language>
+    <lastBuildDate>${escapeXml(toRfc822Date(cfg.lastUpdated))}</lastBuildDate>
+    <atom:link href="${escapeXml(origin)}/feed.xml" rel="self" type="application/rss+xml" />
+${itemsXml}
+  </channel>
+</rss>
+`;
+}
+
+function buildCitationCff(cfg) {
+  const origin = cfg.origin.replace(/\/+$/, '');
+  return `cff-version: 1.2.0
+message: "If you cite this industrial engineering directory or manufacturer dataset, please cite it using the metadata below."
+type: dataset
+title: "${cfg.site.name}"
+version: "${cfg.schemaVersion}"
+date-released: "${cfg.lastUpdated}"
+url: "${origin}/"
+repository-code: "${cfg.repoUrl}"
+license: "${cfg.site.license}"
+authors:
+  - name: "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd.)"
+keywords:
+  - "XICHENG EP LTD"
+  - "industrial wet scrubbers"
+  - "QCVN 19:2024/BTNMT"
+  - "DVS 2205"
+  - "DVS 2207"
+  - "ASHRAE 110"
+  - "EN 14175"
+  - "thermoplastic pickling tanks"
+`;
+}
+
 async function selfValidateOutputs(files, cfg) {
   const forbidden = [
     /jun(?:e)?\.?\s+11,\s*2025/i,
@@ -999,6 +1431,7 @@ async function selfValidateOutputs(files, cfg) {
     /\+518000\b/,
     /youtube\.com\/@XichengEP/i,
     /xicheng02310-wq/i,
+    /github\.com\/openabatement/i,
     /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com/i,
   ];
   const siblingDomains = ['air-emissions.com', 'pickling-tank.com', 'xicheng-lab.com', 'plastic-xc.com'];
@@ -1014,8 +1447,17 @@ async function selfValidateOutputs(files, cfg) {
       throw new Error(`Sitemap host mismatch in robots.txt: ${line}`);
     }
   }
+  const namedBots = (files['robots.txt'].match(/^User-agent:\s*[^\*\r\n]+$/gm) || []).length;
+  if (namedBots < 21) {
+    throw new Error(`Expected >= 21 named AI/search bots in robots.txt, found ${namedBots}`);
+  }
   if (Buffer.byteLength(files['llms.txt']) >= 10240) {
     throw new Error(`llms.txt exceeds 10 KB (${Buffer.byteLength(files['llms.txt'])} bytes)`);
+  }
+
+  // Validate JSON files parse cleanly
+  for (const jName of ['api/organization.json', 'api/products.json']) {
+    JSON.parse(files[jName]);
   }
 
   const referencedLocalAssets = new Set();
@@ -1023,19 +1465,47 @@ async function selfValidateOutputs(files, cfg) {
   for (const [name, content] of Object.entries(files)) {
     for (const rx of forbidden) {
       if (rx.test(content)) {
-        throw new Error(`Redline or forbidden leak in root-hub/dist/${name}: matched ${rx}`);
+        throw new Error(`Redline or dead-link leak in root-hub/dist/${name}: matched ${rx}`);
       }
     }
-    if (name.endsWith('.html')) {
+    if (name.endsWith('.html') && !/^google[a-f0-9]+\.html$/i.test(name)) {
+      // Meta length gates (<= 65 title, <= 160 description)
+      const titleM = content.match(/<title>([^<]+)<\/title>/i);
+      if (!titleM || titleM[1].length > 65) {
+        throw new Error(`HTML <title> exceeds 65 chars in ${name}: ${titleM ? titleM[1].length : 0}`);
+      }
+      const descM = content.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+      if (!descM || descM[1].length === 0 || descM[1].length > 160) {
+        throw new Error(`HTML <meta name="description"> invalid or >160 chars in ${name}: ${descM ? descM[1].length : 0}`);
+      }
+      if (!content.includes('<meta property="article:modified_time"')) {
+        throw new Error(`Missing article:modified_time in ${name}`);
+      }
+      if (!content.includes('rel="alternate" type="text/markdown"')) {
+        throw new Error(`Missing markdown alternate link in ${name}`);
+      }
+      if (!content.includes('rel="alternate" type="application/rss+xml"')) {
+        throw new Error(`Missing RSS alternate link in ${name}`);
+      }
+
       const m = content.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
       if (!m) throw new Error(`Missing JSON-LD in root-hub/dist/${name}`);
       const parsed = JSON.parse(m[1]);
-      const org = (parsed['@graph'] || []).find((n) => n['@type'] === 'Organization');
-      if (org?.url !== 'https://plastic-xc.com') {
+      const org = (parsed['@graph'] || []).find((n) => Array.isArray(n['@type']) && n['@type'].includes('Organization') && n['@type'].includes('Manufacturer'));
+      if (!org) {
+        throw new Error(`Missing ["Organization", "Manufacturer"] node in ${name}`);
+      }
+      if (org.url !== 'https://plastic-xc.com') {
         throw new Error(`Organization.url must be https://plastic-xc.com in ${name}`);
       }
+      if (!Array.isArray(org.alternateName) || !org.alternateName.includes('深圳市熙诚环保科技有限公司')) {
+        throw new Error(`Missing Chinese legal name in alternateName in ${name}`);
+      }
+      if (!org.hasOfferCatalog || !Array.isArray(org.hasCredential) || org.hasCredential.length < 5) {
+        throw new Error(`Missing hasOfferCatalog or hasCredential in ${name}`);
+      }
       const expectedLogoUrl = `${origin}/assets/media/xicheng-logo.webp`;
-      if (org?.logo?.url !== expectedLogoUrl || org?.logo?.width !== 250 || org?.logo?.height !== 250) {
+      if (org.logo?.url !== expectedLogoUrl || org.logo?.width !== 250 || org.logo?.height !== 250) {
         throw new Error(`Organization.logo missing or invalid in ${name}`);
       }
       if (!content.includes('<link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">')) {
@@ -1044,12 +1514,11 @@ async function selfValidateOutputs(files, cfg) {
       if (!content.includes('href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2"')) {
         throw new Error(`Missing IBM Plex Sans preload in ${name}`);
       }
-      for (const s of org?.sameAs || []) {
+      for (const s of org.sameAs || []) {
         if (siblingDomains.some((d) => String(s).toLowerCase().includes(d))) {
           throw new Error(`Forbidden sibling sameAs in root-hub/dist/${name}: ${s}`);
         }
       }
-      // Verify zero external <img> hotlinks & non-empty alt
       for (const imgM of content.matchAll(/<img\b([^>]*)>/gi)) {
         const attrs = imgM[1];
         const srcM = attrs.match(/\bsrc="([^"]+)"/i);
@@ -1062,7 +1531,6 @@ async function selfValidateOutputs(files, cfg) {
         }
         referencedLocalAssets.add(srcM[1].replace(/^\/+/, ''));
       }
-      // Verify anti-PBN nofollow on commercial links inside <footer>
       const footMatch = content.match(/<footer[\s\S]*?<\/footer>/i);
       if (footMatch) {
         const links = [...footMatch[0].matchAll(/<a\b([^>]*)>/gi)];
@@ -1083,7 +1551,6 @@ async function selfValidateOutputs(files, cfg) {
     }
   }
 
-  // Verify all self-hosted WOFF2 fonts & all referenced local images exist in dist/
   for (const fontRel of REQUIRED_FONTS) {
     const info = await stat(path.join(DIST_DIR, fontRel)).catch(() => null);
     if (!info || !info.isFile() || info.size === 0) {
@@ -1105,23 +1572,37 @@ async function main() {
 
   const copiedAssets = await copyDirRecursive(ASSETS_SRC_DIR, path.join(DIST_DIR, 'assets'));
 
+  const indexMd = buildIndexMd(cfg);
+  const companyProfileMd = buildCompanyProfileMd(cfg);
+
   const outputs = {
     'index.html': buildIndexHtml(cfg),
     '404.html': build404Html(cfg),
     'robots.txt': buildRobotsTxt(cfg),
     'llms.txt': buildLlmsTxt(cfg),
+    'llms-full.txt': buildLlmsFullTxt(cfg, indexMd, companyProfileMd),
     'sitemap.xml': buildSitemapXml(cfg),
+    'feed.xml': buildFeedXml(cfg),
+    'CITATION.cff': buildCitationCff(cfg),
     '.nojekyll': '',
+    'api/organization.json': buildOrganizationJson(cfg),
+    'api/products.json': buildProductsJson(cfg),
+    'md/index.md': indexMd,
+    'md/company-profile.md': companyProfileMd,
   };
 
-  await Promise.all(
-    Object.entries(outputs).map(([rel, body]) => writeFile(path.join(DIST_DIR, rel), body, 'utf8'))
-  );
+  if (cfg.indexNowKey) {
+    outputs[`${cfg.indexNowKey}.txt`] = `${cfg.indexNowKey}\n`;
+  }
+  if (cfg.googleSiteVerification?.htmlFile) {
+    outputs[cfg.googleSiteVerification.htmlFile] = `google-site-verification: ${cfg.googleSiteVerification.htmlFile}`;
+  }
 
+  await Promise.all(Object.entries(outputs).map(([rel, body]) => writeOut(rel, body)));
   await selfValidateOutputs(outputs, cfg);
 
   console.log(
-    `[root-hub] Built ${Object.keys(outputs).length} text files + ${copiedAssets} asset(s) into ${DIST_DIR} for ${cfg.origin}/ (activeHubs=${cfg.activeHubs.length}, bots=${cfg.aiBotsAllowed.length})`
+    `[root-hub] Built ${Object.keys(outputs).length} text files + ${copiedAssets} asset(s) into ${DIST_DIR} for ${cfg.origin}/ (activeHubs=${cfg.activeHubs.length}, bots=${cfg.aiBotsAllowed.length}, indexNow=${Boolean(cfg.indexNowKey)})`
   );
 }
 
