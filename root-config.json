@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "owner": "xicheng02310-wq",
   "repo": "xicheng02310-wq.github.io",
   "origin": "https://xicheng02310-wq.github.io",
@@ -8,8 +8,8 @@
   "site": {
     "name": "XICHENG EP LTD — Open Industrial Engineering Standards Directory",
     "shortName": "XICHENG EP Open Standards",
-    "tagline": "Host-root directory and machine-readable crawler index for open-access industrial emission compliance, corrosion-resistant fabrication, and laboratory exhaust engineering hubs.",
-    "description": "Zero-login open engineering reference directory maintained by XICHENG EP LTD (founded 2009), hosting 10-region acid-gas and VOC emission limits (including Vietnam MONRE QCVN 19/20), wet scrubber design boundaries, and machine-readable JSON/CSV/Markdown datasets.",
+    "tagline": "Host-root directory and machine-readable crawler index for XICHENG EP LTD (plastic-xc.com) open-access industrial emission compliance, corrosion-resistant fabrication, and laboratory exhaust engineering hubs.",
+    "description": "Zero-login open engineering reference directory maintained by XICHENG EP LTD (Flagship Main Site: plastic-xc.com; founded 2009), hosting 10-region acid-gas and VOC emission limits (including Vietnam MONRE QCVN 19/20), wet scrubber design boundaries, and machine-readable JSON/CSV/Markdown datasets.",
     "license": "CC-BY-4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "accentColor": "#0f4c81"
@@ -17,6 +17,9 @@
   "company": {
     "legalName": "XICHENG EP LTD",
     "fullLegalName": "Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)",
+    "flagshipUrl": "https://plastic-xc.com",
+    "flagshipRfqUrl": "https://plastic-xc.com/contact-us/",
+    "flagshipSummary": "Flagship Main Site (Full-Line Manufacturer: wet scrubbers, VOC activated carbon systems, PP chemical & pickling tanks, lab fume hoods, PP/FRP fans, sheets, ducts, dampers, packing media, welders & pumps).",
     "founded": "2009",
     "heritageLabel": "16+ Years Direct OEM Manufacturer",
     "email": "xicheng023@outlook.com",
@@ -62,7 +65,7 @@
       "id": "hub-air-emissions",
       "repo": "industrial-emissions-compliance-hub",
       "name": "Industrial Emissions Compliance & Wet Scrubber Reference Hub",
-      "division": "Air-Emissions Engineering Division",
+      "division": "XICHENG EP LTD (Flagship: plastic-xc.com)",
       "url": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/",
       "standardsUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/",
       "llmsTxtUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/llms.txt",
@@ -77,19 +80,19 @@
   ],
   "plannedHubs": [
     {
+      "id": "hub-plastic-xc",
+      "name": "Flagship Full-Line Engineering & Thermoplastic Fabrication Hub (plastic-xc.com)",
+      "scope": "Full-line DVS 2205/2207 engineering standards covering wet scrubbers, VOC carbon, tanks, lab hoods, blowers, sheets, ducts, and dampers."
+    },
+    {
       "id": "hub-xicheng-lab",
-      "name": "Laboratory Exhaust & Fume-Hood Compliance Hub",
+      "name": "Laboratory Exhaust & Fume-Hood Compliance Hub (xicheng-lab.com)",
       "scope": "ASHRAE 110 / EN 14175 / SEFA 1 / NFPA 45 face velocity, VAV control, and HF/perchloric wash-down ducting."
     },
     {
       "id": "hub-pickling-tank",
-      "name": "Industrial Acid Pickling Tank Engineering Hub",
+      "name": "Industrial Acid Pickling Tank Engineering Hub (pickling-tank.com)",
       "scope": "DVS 2205 wall sizing, HCl/HF/H2SO4 thermal creep derating, 110% secondary containment, and 24h hydro FAT."
-    },
-    {
-      "id": "hub-plastic-xc",
-      "name": "Thermoplastic Sheet & Fabrication Standards Hub",
-      "scope": "DVS 2207 welding parameters, PP-H/PVC/CPVC/PVDF sheet weights & thermal expansion, UL94 V-0 / FM 4910, and flange tables."
     }
   ],
   "companionTools": [
@@ -107,10 +110,26 @@
     }
   ],
   "divisionDirectory": [
-    { "label": "Air-Emissions", "url": "https://air-emissions.com", "rel": "nofollow noopener" },
-    { "label": "Pickling-Tank", "url": "https://pickling-tank.com", "rel": "nofollow noopener" },
-    { "label": "Xicheng-Lab", "url": "https://xicheng-lab.com", "rel": "nofollow noopener" },
-    { "label": "Plastic-XC", "url": "https://plastic-xc.com", "rel": "nofollow noopener" }
+    {
+      "label": "Plastic-XC (Flagship Main Site — Full Product Line)",
+      "url": "https://plastic-xc.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Air-Emissions (Vertical)",
+      "url": "https://air-emissions.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Pickling-Tank (Vertical)",
+      "url": "https://pickling-tank.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Xicheng-Lab (Vertical)",
+      "url": "https://xicheng-lab.com",
+      "rel": "nofollow noopener"
+    }
   ],
   "aiBotsAllowed": [
     "OAI-SearchBot",

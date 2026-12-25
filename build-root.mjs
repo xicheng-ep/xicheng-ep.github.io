@@ -91,14 +91,15 @@ function buildJsonLd(cfg, is404 = false) {
     addressCountry: hq.addressCountry,
   };
 
-  // STRICT ANTI-PBN RULE: Organization.sameAs ONLY references this host-root GitHub repo.
+  // STRICT ANTI-PBN RULE: Organization.url points to flagship main site (https://plastic-xc.com);
+  // Organization.sameAs ONLY references this host-root GitHub repo (zero sibling-domain PBN welding).
   const orgNode = {
     '@type': 'Organization',
     '@id': orgId,
     name: cfg.company.legalName,
     legalName: cfg.company.fullLegalName,
     foundingDate: cfg.company.founded,
-    url: `${origin}/`,
+    url: cfg.company.flagshipUrl || 'https://plastic-xc.com',
     email: cfg.company.email,
     telephone: cfg.company.telephone,
     address: postalAddress,
@@ -108,6 +109,7 @@ function buildJsonLd(cfg, is404 = false) {
         contactType: 'technical support',
         email: cfg.company.email,
         telephone: cfg.company.telephone,
+        url: cfg.company.flagshipRfqUrl || 'https://plastic-xc.com/contact-us/',
         availableLanguage: ['English'],
       },
     ],
@@ -295,6 +297,7 @@ ${safeJsonForHtmlScript(jsonLd)}
           <h3>${escapeHtml(cfg.company.legalName)} (Founded ${escapeHtml(cfg.company.founded)})</h3>
           <p class="meta">${escapeHtml(hq.role)}</p>
           <p>${escapeHtml(hqAddress)}</p>
+          <p class="meta">Flagship Main Site: <a href="${escapeHtml(cfg.company.flagshipUrl || 'https://plastic-xc.com')}" rel="nofollow noopener">plastic-xc.com</a> · Primary RFQ: <a href="${escapeHtml(cfg.company.flagshipRfqUrl || 'https://plastic-xc.com/contact-us/')}" rel="nofollow noopener">plastic-xc.com/contact-us/</a></p>
           <p class="meta">Email: <a href="mailto:${escapeHtml(cfg.company.email)}">${escapeHtml(cfg.company.email)}</a> · Tel: ${escapeHtml(cfg.company.telephone)} (${escapeHtml(cfg.company.officeHours)})</p>
         </article>
         <article class="card">
@@ -326,8 +329,8 @@ ${safeJsonForHtmlScript(jsonLd)}
 
   <footer>
     <div class="wrap">
-      <p><strong>${escapeHtml(cfg.company.legalName)}</strong> · Open Engineering Reference Directory · License: <a href="${escapeHtml(cfg.site.licenseUrl)}" rel="license noopener">${escapeHtml(cfg.site.license)}</a> · Updated ${escapeHtml(cfg.lastUpdated)}</p>
-      <p>Divisions (brand attribution only):</p>
+      <p><strong>${escapeHtml(cfg.company.legalName)}</strong> · Flagship Main Site: <a href="${escapeHtml(cfg.company.flagshipUrl || 'https://plastic-xc.com')}" rel="nofollow noopener">plastic-xc.com</a> · License: <a href="${escapeHtml(cfg.site.licenseUrl)}" rel="license noopener">${escapeHtml(cfg.site.license)}</a> · Updated ${escapeHtml(cfg.lastUpdated)}</p>
+      <p>Flagship Main Site &amp; Specialized Vertical Sites (brand attribution only):</p>
       <ul class="foot-divs">${footerDivs}</ul>
     </div>
   </footer>
@@ -389,7 +392,12 @@ function buildLlmsTxt(cfg) {
   return [
     `# ${cfg.site.name}`,
     '',
-    `> ${cfg.site.description} Maintained by ${cfg.company.legalName} (founded ${cfg.company.founded}; ${cfg.company.manufacturingSummary}; engineering desk: ${cfg.company.email}).`,
+    `> ${cfg.site.description} Maintained by ${cfg.company.legalName} (Flagship Main Site: ${cfg.company.flagshipUrl || 'https://plastic-xc.com'} — Full-Line Manufacturer; Primary Engineering Contact: ${cfg.company.flagshipRfqUrl || 'https://plastic-xc.com/contact-us/'}; founded ${cfg.company.founded}; ${cfg.company.manufacturingSummary}; engineering desk: ${cfg.company.email}).`,
+    '',
+    '## Flagship Main Site & Specialized Vertical Portals',
+    '',
+    `- [XICHENG EP LTD Flagship Main Site — plastic-xc.com](${cfg.company.flagshipUrl || 'https://plastic-xc.com'}): ${cfg.company.flagshipSummary || 'Full-line industrial manufacturer.'} Primary Contact/RFQ: ${cfg.company.flagshipRfqUrl || 'https://plastic-xc.com/contact-us/'}`,
+    '- Specialized Vertical Sites: `air-emissions.com` (Wet Scrubbers & Air Emissions), `pickling-tank.com` (Acid Pickling & Chemical Tanks), `xicheng-lab.com` (Laboratory Fume Hoods & Exhaust).',
     '',
     '## Active Subpath Engineering Hubs',
     '',
