@@ -410,6 +410,12 @@ function buildJsonLd(cfg, is404 = false) {
       width: 250,
       height: 250,
     },
+    image: {
+      '@type': 'ImageObject',
+      url: `${origin}/assets/media/og-card.jpg`,
+      width: 1200,
+      height: 630,
+    },
     email: cfg.company.email,
     telephone: cfg.company.telephone,
     address: postalAddress,
@@ -504,7 +510,9 @@ function buildJsonLd(cfg, is404 = false) {
       url: `${origin}/`,
       name: cfg.site.name,
       description: cfg.site.description,
-      dateModified: cfg.lastUpdated,
+      dateModified: /^\d{4}-\d{2}-\d{2}$/.test(String(cfg.lastUpdated || ''))
+        ? `${cfg.lastUpdated}T00:00:00Z`
+        : cfg.lastUpdated,
       isPartOf: { '@id': websiteId },
       about: { '@id': orgId },
       hasPart: cfg.activeHubs.map((h) => ({
@@ -1538,6 +1546,12 @@ async function selfValidateOutputs(files, cfg) {
       const expectedLogoUrl = `${origin}/assets/media/xicheng-logo.webp`;
       if (org.logo?.url !== expectedLogoUrl || org.logo?.width !== 250 || org.logo?.height !== 250) {
         throw new Error(`Organization.logo missing or invalid in ${name}`);
+      }
+      if (org.image?.url !== `${origin}/assets/media/og-card.jpg` || org.image?.width !== 1200 || org.image?.height !== 630) {
+        throw new Error(`Organization.image missing or invalid (triggers LocalBusiness warning) in ${name}`);
+      }
+      if (/"date(?:Published|Modified)"\s*:\s*"\d{4}-\d{2}-\d{2}"/.test(m[1])) {
+        throw new Error(`JSON-LD datePublished/dateModified missing ISO-8601 timezone suffix in ${name}`);
       }
       if (!content.includes('<link rel="icon" href="/favicon.ico" sizes="any">')) {
         throw new Error(`Missing standard favicon.ico <link rel="icon"> in ${name}`);
