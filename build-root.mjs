@@ -558,9 +558,30 @@ function buildJsonLd(cfg, is404 = false) {
     }
   }
 
+  function enrichImageObjects(val, acquireLicensePage) {
+    if (Array.isArray(val)) return val.map((item) => enrichImageObjects(item, acquireLicensePage));
+    if (val && typeof val === 'object') {
+      const out = {};
+      for (const [k, v] of Object.entries(val)) out[k] = enrichImageObjects(v, acquireLicensePage);
+      const types = Array.isArray(out['@type']) ? out['@type'] : [out['@type']];
+      if (types.includes('ImageObject')) {
+        if (!out.contentUrl && out.url) out.contentUrl = out.url;
+        if (!out.license) out.license = cfg.site.licenseUrl || 'https://creativecommons.org/licenses/by/4.0/';
+        if (!out.acquireLicensePage) out.acquireLicensePage = acquireLicensePage;
+        if (!out.creditText) out.creditText = 'XICHENG EP LTD (plastic-xc.com)';
+        if (!out.copyrightNotice) {
+          out.copyrightNotice = '© 2009–2026 XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd.)';
+        }
+        if (!out.creator) out.creator = { '@type': 'Organization', name: 'XICHENG EP LTD' };
+      }
+      return out;
+    }
+    return val;
+  }
+
   return {
     '@context': 'https://schema.org',
-    '@graph': graph,
+    '@graph': enrichImageObjects(graph, `${origin}/`),
   };
 }
 
@@ -1553,6 +1574,18 @@ async function selfValidateOutputs(files, cfg) {
       if (/"date(?:Published|Modified)"\s*:\s*"\d{4}-\d{2}-\d{2}"/.test(m[1])) {
         throw new Error(`JSON-LD datePublished/dateModified missing ISO-8601 timezone suffix in ${name}`);
       }
+      const checkImageObjs = (v) => {
+        if (Array.isArray(v)) { v.forEach(checkImageObjs); return; }
+        if (!v || typeof v !== 'object') return;
+        const ts = Array.isArray(v['@type']) ? v['@type'] : [v['@type']];
+        if (ts.includes('ImageObject')) {
+          for (const reqField of ['contentUrl', 'license', 'acquireLicensePage', 'creditText', 'copyrightNotice', 'creator']) {
+            if (!v[reqField]) throw new Error(`ImageObject missing "${reqField}" (triggers GSC Image Metadata warning) in ${name}`);
+          }
+        }
+        Object.values(v).forEach(checkImageObjs);
+      };
+      checkImageObjs(parsed);
       if (!content.includes('<link rel="icon" href="/favicon.ico" sizes="any">')) {
         throw new Error(`Missing standard favicon.ico <link rel="icon"> in ${name}`);
       }
