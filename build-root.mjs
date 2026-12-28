@@ -468,7 +468,12 @@ function buildJsonLd(cfg, is404 = false) {
         },
       })),
     ],
-    sameAs: [cfg.orgGithubUrl || 'https://github.com/xicheng-ep', cfg.repoUrl],
+    sameAs: [
+      cfg.orgGithubUrl || 'https://github.com/xicheng-ep',
+      cfg.repoUrl,
+      'https://www.youtube.com/@XICHENGEPLTD',
+      'https://www.linkedin.com/company/clean-air-clear-skies/',
+    ],
   };
 
   const websiteNode = {
@@ -670,7 +675,7 @@ function buildIndexHtml(cfg) {
   const flagshipUrl = cfg.company.flagshipUrl || 'https://plastic-xc.com';
   const flagshipRfqUrl = cfg.company.flagshipRfqUrl || 'https://plastic-xc.com/contact-us/';
   const heroMedia = cfg.heroMedia;
-  const ogImageUrl = `${origin}${heroMedia.path}`;
+  const ogImageUrl = `${origin}/assets/media/og-card.jpg`;
   const jsonLd = buildJsonLd(cfg, false);
 
   const kpiHtml = (cfg.kpis || [])
@@ -686,7 +691,7 @@ function buildIndexHtml(cfg) {
     .map(
       (h, idx) => `<article class="hub-cell">
           <div class="hub-photo">
-            <img src="${escapeHtml(h.image)}" alt="${escapeHtml(h.imageAlt || h.name)}" width="${escapeHtml(h.imageWidth || 1280)}" height="${escapeHtml(h.imageHeight || 720)}" decoding="async">
+            <img src="${escapeHtml(h.image)}" alt="${escapeHtml(h.imageAlt || h.name)}" width="${escapeHtml(h.imageWidth || 1280)}" height="${escapeHtml(h.imageHeight || 720)}" loading="lazy" decoding="async">
           </div>
           <p class="hub-code">${escapeHtml(h.indexCode || String(idx + 1).padStart(2, '0'))} &middot; ${escapeHtml(h.domainLabel || '')}</p>
           <h3 class="hub-title"><a class="card-stretched-link" href="${escapeHtml(h.url)}">${escapeHtml(h.name)}</a></h3>
@@ -734,7 +739,7 @@ function buildIndexHtml(cfg) {
     .map(
       (g) => `<figure class="proof-fig">
           <div class="proof-img-wrap">
-            <img src="${escapeHtml(g.path)}" alt="${escapeHtml(g.alt)}" width="${escapeHtml(g.width)}" height="${escapeHtml(g.height)}" decoding="async">
+            <img src="${escapeHtml(g.path)}" alt="${escapeHtml(g.alt)}" width="${escapeHtml(g.width)}" height="${escapeHtml(g.height)}" loading="lazy" decoding="async">
           </div>
           <figcaption class="proof-cap">
             <span class="proof-cap-head"><span class="fig-code">${escapeHtml(g.figCode)}</span><span class="proof-cap-title">${escapeHtml(g.title)}</span></span>
@@ -787,21 +792,33 @@ function buildIndexHtml(cfg) {
   <title>${escapeHtml(cfg.site.metaTitle)}</title>
   <meta name="description" content="${escapeHtml(cfg.site.metaDescription)}">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  ${cfg.googleSiteVerification?.metaContent ? `<meta name="google-site-verification" content="${escapeHtml(cfg.googleSiteVerification.metaContent)}">\n  ` : ''}<meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0056A3">
+  ${cfg.googleSiteVerification?.metaContent ? `<meta name="google-site-verification" content="${escapeHtml(cfg.googleSiteVerification.metaContent)}">\n  ` : ''}${cfg.bingSiteVerification ? `<meta name="msvalidate.01" content="${escapeHtml(cfg.bingSiteVerification)}">\n  ` : ''}<meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="${escapeHtml(origin)}/">
-  <link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/media/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/media/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" type="text/markdown" title="Markdown Twin" href="${escapeHtml(origin)}/md/index.md">
   <link rel="alternate" type="application/rss+xml" title="XICHENG EP Open Engineering Feed" href="${escapeHtml(origin)}/feed.xml">
   <link rel="describedby" type="text/markdown" title="Open Engineering Directory (llms.txt)" href="${escapeHtml(origin)}/llms.txt">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${escapeHtml(cfg.site.name)}">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="${escapeHtml(cfg.site.metaTitle)}">
   <meta property="og:description" content="${escapeHtml(cfg.site.metaDescription)}">
   <meta property="og:url" content="${escapeHtml(origin)}/">
   <meta property="og:image" content="${escapeHtml(ogImageUrl)}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeHtml(heroMedia.alt)}">
   <meta property="article:modified_time" content="${escapeHtml(cfg.lastUpdated)}T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(cfg.site.metaTitle)}">
+  <meta name="twitter:description" content="${escapeHtml(cfg.site.metaDescription)}">
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(heroMedia.alt)}">
   <style>${INLINE_CSS}</style>
   <script type="application/ld+json">
 ${safeJsonForHtmlScript(jsonLd)}
@@ -1031,7 +1048,9 @@ function build404Html(cfg) {
   <meta name="robots" content="noindex, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="${escapeHtml(origin)}/404.html">
-  <link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/media/apple-touch-icon.png">
+  <meta name="theme-color" content="#0056A3">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" type="text/markdown" title="Markdown Twin" href="${escapeHtml(origin)}/md/index.md">
   <link rel="alternate" type="application/rss+xml" title="XICHENG EP Open Engineering Feed" href="${escapeHtml(origin)}/feed.xml">
@@ -1325,27 +1344,39 @@ function buildLlmsFullTxt(cfg, indexMd, companyProfileMd) {
   );
 }
 
+function buildSitemapRootXml(cfg) {
+  const origin = cfg.origin.replace(/\/+$/, '');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${escapeXml(`${origin}/`)}</loc>
+    <lastmod>${escapeXml(cfg.lastUpdated)}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+`;
+}
+
 function buildSitemapXml(cfg) {
   const origin = cfg.origin.replace(/\/+$/, '');
-  const entries = [
-    { loc: `${origin}/`, lastmod: cfg.lastUpdated, priority: '1.0' },
-    ...cfg.activeHubs.map((h) => ({ loc: h.url, lastmod: h.lastUpdated || cfg.lastUpdated, priority: '0.9' })),
+  const childSitemaps = [
+    { loc: `${origin}/sitemap-root.xml`, lastmod: cfg.lastUpdated },
+    ...cfg.activeHubs.map((h) => ({ loc: h.sitemapUrl, lastmod: h.lastUpdated || cfg.lastUpdated })),
   ];
-  const urls = entries
+  const entries = childSitemaps
     .map(
-      (u) => `  <url>
-    <loc>${escapeXml(u.loc)}</loc>
-    <lastmod>${escapeXml(u.lastmod)}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${escapeXml(u.priority)}</priority>
-  </url>`
+      (s) => `  <sitemap>
+    <loc>${escapeXml(s.loc)}</loc>
+    <lastmod>${escapeXml(s.lastmod)}</lastmod>
+  </sitemap>`
     )
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</sitemapindex>
 `;
 }
 
@@ -1429,7 +1460,7 @@ async function selfValidateOutputs(files, cfg) {
     /made-in-china\.com/i,
     /\bbao['’ -]?an\b/i,
     /\+518000\b/,
-    /youtube\.com\/@XichengEP/i,
+    /youtube\.com\/@XichengEP\b/i,
     /xicheng02310-wq/i,
     /github\.com\/openabatement/i,
     /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com/i,
@@ -1508,8 +1539,11 @@ async function selfValidateOutputs(files, cfg) {
       if (org.logo?.url !== expectedLogoUrl || org.logo?.width !== 250 || org.logo?.height !== 250) {
         throw new Error(`Organization.logo missing or invalid in ${name}`);
       }
-      if (!content.includes('<link rel="icon" type="image/webp" href="/assets/media/xicheng-logo.webp">')) {
-        throw new Error(`Missing favicon <link rel="icon"> in ${name}`);
+      if (!content.includes('<link rel="icon" href="/favicon.ico" sizes="any">')) {
+        throw new Error(`Missing standard favicon.ico <link rel="icon"> in ${name}`);
+      }
+      if (/"@type"\s*:\s*"Product"/i.test(m[1])) {
+        throw new Error(`Forbidden bare @type:Product in JSON-LD (triggers GSC Product Snippet error) in ${name}`);
       }
       if (!content.includes('href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2"')) {
         throw new Error(`Missing IBM Plex Sans preload in ${name}`);
@@ -1571,6 +1605,7 @@ async function main() {
   await mkdir(DIST_DIR, { recursive: true });
 
   const copiedAssets = await copyDirRecursive(ASSETS_SRC_DIR, path.join(DIST_DIR, 'assets'));
+  await copyFile(path.join(ASSETS_SRC_DIR, 'media', 'favicon.ico'), path.join(DIST_DIR, 'favicon.ico'));
 
   const indexMd = buildIndexMd(cfg);
   const companyProfileMd = buildCompanyProfileMd(cfg);
@@ -1582,6 +1617,7 @@ async function main() {
     'llms.txt': buildLlmsTxt(cfg),
     'llms-full.txt': buildLlmsFullTxt(cfg, indexMd, companyProfileMd),
     'sitemap.xml': buildSitemapXml(cfg),
+    'sitemap-root.xml': buildSitemapRootXml(cfg),
     'feed.xml': buildFeedXml(cfg),
     'CITATION.cff': buildCitationCff(cfg),
     '.nojekyll': '',
