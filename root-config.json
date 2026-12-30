@@ -514,5 +514,67 @@
     "MistralAI-User",
     "Amazonbot",
     "YouBot"
+  ],
+  "fleetUrlCatalog": [
+    {
+      "hubId": "hub-plastic-xc",
+      "hubName": "Thermoplastic Fabrication & DVS 2207 Standards Hub",
+      "pages": [
+        { "title": "Hub Overview — Thermoplastic Fabrication Standards", "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/" },
+        { "title": "7-Resin Material Properties, DVS 2207 & Ducting Workbench", "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/standards/" },
+        { "title": "DVS 2207 Thermoplastic Extrusion Welding Parameters", "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/articles/dvs-2207-thermoplastic-extrusion-welding-parameters/" },
+        { "title": "PP, PPs & PVDF Sheet Thermal Expansion & Flame Ratings", "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/articles/pp-pps-pvdf-sheet-thermal-expansion-and-flame-ratings/" },
+        { "title": "DN15–DN1500 PP Ventilation Duct Sizing & DIN/ANSI/JIS Flanges", "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/articles/dn15-dn1500-pp-ventilation-duct-sizing-and-flanges/" },
+        { "title": "Scrubber Packing Media Fp & FRP Blower Matching", "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/articles/scrubber-packing-media-fp-and-frp-blower-matching/" },
+        { "title": "Full-Line Corrosive Exhaust Turnkey Sourcing Guide", "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/articles/full-line-corrosive-exhaust-turnkey-sourcing-guide/" },
+        { "title": "Thermoplastic Fabrication Technical FAQ & Glossary", "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/faq/" },
+        { "title": "Fabrication Methodology, Global Bases & Citation Policy", "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/methodology/" }
+      ]
+    },
+    {
+      "hubId": "hub-air-emissions",
+      "hubName": "Industrial Emissions Compliance & Wet Scrubber Hub",
+      "pages": [
+        { "title": "Hub Overview — 10-Region Industrial Emissions Registry", "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/" },
+        { "title": "10-Region Acid/VOC Emission Standards & Scrubber Screener", "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/" },
+        { "title": "Ten-Region Industrial Acid-Gas & Ammonia Stack Emission Limits", "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/articles/ten-region-acid-gas-emission-limits/" },
+        { "title": "HCl, NH3 & HF Segregation and Quench Limits", "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/articles/hcl-nh3-hf-segregation-and-quench-limits/" },
+        { "title": "40HQ Containerized Wet Scrubber Shipping Economics", "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/articles/40hq-containerized-scrubber-shipping-economics/" },
+        { "title": "EPC Wet Scrubber Bid Red-Flag Audit Rubric", "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/articles/epc-scrubber-bid-red-flag-audit-rubric/" },
+        { "title": "Multi-Stage Scrubbing for Strict <=5 mg/Nm3 Limits", "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/articles/multi-stage-scrubbing-for-strict-5mg-limits/" },
+        { "title": "Wet Scrubber Engineering FAQ & Scrubbing Glossary", "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/faq/" },
+        { "title": "Data Methodology, Verification Guardrails & Citation Policy", "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/methodology/" }
+      ]
+    },
+    {
+      "hubId": "hub-xicheng-lab",
+      "hubName": "Laboratory Exhaust & ASHRAE 110 / EN 14175 Hub",
+      "pages": [
+        { "title": "Hub Overview — Laboratory Exhaust Compliance Hub", "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/" },
+        { "title": "7 Lab Exhaust Standards & VAV Venturi Airflow Screener", "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/standards/" },
+        { "title": "ASHRAE 110 vs. EN 14175 Fume Hood Standards Comparison", "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/articles/ashrae-110-vs-en-14175-fume-hood-standards-comparison/" },
+        { "title": "VAV Venturi Valve vs. CAV Laboratory Airflow Economics", "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/articles/vav-venturi-valve-vs-cav-laboratory-airflow-economics/" },
+        { "title": "Perchloric Acid & HF Digestion Fume Hood Safety", "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/articles/perchloric-acid-and-hf-digestion-fume-hood-safety/" },
+        { "title": "Laboratory Negative Pressure Room Cascade & ACH Design", "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/articles/laboratory-negative-pressure-room-cascade-and-ach/" },
+        { "title": "PP Fume Hood Procurement & Factory Acceptance Checklist", "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/articles/pp-fume-hood-procurement-and-factory-acceptance-checklist/" },
+        { "title": "Laboratory Exhaust & Fume Hood Technical FAQ + Glossary", "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/faq/" },
+        { "title": "Sizing Methodology, Safety Interlocks & Manufacturer Footprint", "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/methodology/" }
+      ]
+    },
+    {
+      "hubId": "hub-pickling-tank",
+      "hubName": "DVS 2205 Pickling & Chemical Tank Engineering Hub",
+      "pages": [
+        { "title": "Hub Overview — Pickling & Acid Tank Engineering Hub", "url": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/" },
+        { "title": "7 Tank Standards, 110% Bund & ACGIH VS-70 Rim-Exhaust Workbench", "url": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/standards/" },
+        { "title": "DVS 2205 vs. EN 12573 Rectangular & Cylindrical Tank Sizing", "url": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/articles/dvs-2205-vs-en-12573-rectangular-and-cylindrical-tank-sizing/" },
+        { "title": "Pickling & Galvanizing Tank Rim-Exhaust Capture Design", "url": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/articles/pickling-and-galvanizing-tank-rim-exhaust-capture-design/" },
+        { "title": "110% Secondary Containment Bund & Double-Wall Tanks", "url": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/articles/110-percent-secondary-containment-bund-and-double-wall-tanks/" },
+        { "title": "Hot HCl, H2SO4 & HF Pickling Bath Liner & Heating Limits", "url": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/articles/hot-hcl-h2so4-and-hf-pickling-bath-liner-and-heating-limits/" },
+        { "title": "25 kV Spark Test & 24-Hour Hydrostatic Tank FAT Protocol", "url": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/articles/25kv-spark-test-and-24-hour-hydrostatic-tank-fat-protocol/" },
+        { "title": "Pickling & Chemical Tank Technical FAQ & Glossary", "url": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/faq/" },
+        { "title": "Tank Engineering Methodology, Global Bases & FAT Policy", "url": "https://xicheng-ep.github.io/pickling-tank-engineering-hub/methodology/" }
+      ]
+    }
   ]
 }

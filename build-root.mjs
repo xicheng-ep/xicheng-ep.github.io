@@ -686,7 +686,9 @@ function buildFooterHtml(cfg) {
           <a href="/api/products.json">products.json</a>
           <a href="/md/company-profile.md">company-profile.md</a>
           <a href="/robots.txt">robots.txt</a>
+          <a href="/sitemap.html">HTML Sitemap</a>
           <a href="/sitemap.xml">sitemap.xml</a>
+          <a href="/sitemap.txt">sitemap.txt</a>
           <a href="/feed.xml">feed.xml</a>
           <a href="/CITATION.cff">CITATION.cff</a>
         </div>
@@ -1373,6 +1375,97 @@ function buildLlmsFullTxt(cfg, indexMd, companyProfileMd) {
   );
 }
 
+function buildSitemapHtml(cfg) {
+  const origin = cfg.origin.replace(/\/+$/, '');
+  const jsonLd = buildJsonLd(cfg, false);
+  const ogImageUrl = `${origin}/assets/media/og-card.jpg`;
+  const catalog = cfg.fleetUrlCatalog || [];
+  const totalPages = 2 + catalog.reduce((sum, g) => sum + (g.pages || []).length, 0);
+
+  const hubSectionsHtml = catalog
+    .map((g, idx) => {
+      const items = (g.pages || [])
+        .map(
+          (p) =>
+            `<li style="padding:0.45rem 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;"><a href="${escapeHtml(p.url)}" style="font-weight:500;color:#0056A3;">${escapeHtml(p.title)}</a><span style="font-size:0.8rem;color:#64748b;font-family:monospace;">${escapeHtml(p.url.replace(origin, ''))}</span></li>`
+        )
+        .join('\n          ');
+      return `<section class="hub-sitemap-card" style="background:#fff;border:1px solid #cbd5e1;padding:1.5rem;margin-bottom:1.5rem;">
+        <p class="section-eyebrow">Hub 0${idx + 1} &middot; ${(g.pages || []).length} Pages</p>
+        <h2 style="font-size:1.25rem;margin:0.25rem 0 1rem;">${escapeHtml(g.hubName)}</h2>
+        <ul style="list-style:none;margin:0;padding:0;">
+          ${items}
+        </ul>
+      </section>`;
+    })
+    .join('\n      ');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Complete HTML Sitemap (${totalPages} Pages) | XICHENG EP Registry</title>
+  <meta name="description" content="Complete ${totalPages}-page HTML directory of all XICHENG EP LTD open engineering hubs, 10-region standards, DVS 2205/2207 guides, ASHRAE 110 lab docs, and FAQs.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="${escapeHtml(origin)}/sitemap.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/media/apple-touch-icon.png">
+  <meta name="theme-color" content="#0056A3">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="text/markdown" title="Markdown Twin" href="${escapeHtml(origin)}/md/index.md">
+  <link rel="alternate" type="application/rss+xml" title="XICHENG EP Open Engineering Feed" href="${escapeHtml(origin)}/feed.xml">
+  <link rel="describedby" type="text/markdown" href="${escapeHtml(origin)}/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Complete HTML Sitemap (${totalPages} Pages) | XICHENG EP Registry">
+  <meta property="og:description" content="Direct index of all ${totalPages} pages across XICHENG EP LTD's 5 open industrial engineering standards hubs.">
+  <meta property="og:url" content="${escapeHtml(origin)}/sitemap.html">
+  <meta property="og:image" content="${escapeHtml(ogImageUrl)}">
+  <meta property="article:modified_time" content="${escapeHtml(cfg.lastUpdated)}T00:00:00Z">
+  <style>${INLINE_CSS}</style>
+  <script type="application/ld+json">
+${safeJsonForHtmlScript(jsonLd)}
+  </script>
+</head>
+<body>
+  ${buildTopbarHtml(cfg, { isHome: false })}
+  <main id="main-content" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-eyebrow">Complete Crawl Directory &middot; ${totalPages} Live Pages</p>
+        <h1>XICHENG EP Open Engineering Standards — Full HTML Sitemap</h1>
+        <p>Direct single-hop HTML index to all ${totalPages} pages across the XICHENG EP LTD host root and four specialized vertical compliance hubs. Machine-readable equivalents: <a href="/sitemap.xml">sitemap.xml</a> &middot; <a href="/sitemap.txt">sitemap.txt</a> &middot; <a href="/llms.txt">llms.txt</a>.</p>
+      </div>
+      <section class="hub-sitemap-card" style="background:#fff;border:1px solid #cbd5e1;padding:1.5rem;margin-bottom:1.5rem;">
+        <p class="section-eyebrow">Host Root &middot; 2 Pages</p>
+        <h2 style="font-size:1.25rem;margin:0.25rem 0 1rem;">XICHENG EP LTD Open Engineering Standards Directory</h2>
+        <ul style="list-style:none;margin:0;padding:0;">
+          <li style="padding:0.45rem 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;"><a href="${escapeHtml(origin)}/" style="font-weight:500;color:#0056A3;">Host-Root Engineering Standards Directory &amp; OEM Profile</a><span style="font-size:0.8rem;color:#64748b;font-family:monospace;">/</span></li>
+          <li style="padding:0.45rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;"><a href="${escapeHtml(origin)}/sitemap.html" style="font-weight:500;color:#0056A3;">Complete HTML Sitemap (${totalPages} Pages)</a><span style="font-size:0.8rem;color:#64748b;font-family:monospace;">/sitemap.html</span></li>
+        </ul>
+      </section>
+      ${hubSectionsHtml}
+    </div>
+  </main>
+  ${buildFooterHtml(cfg)}
+  ${MOBILE_NAV_SCRIPT}
+</body>
+</html>
+`;
+}
+
+function buildSitemapTxt(cfg) {
+  const origin = cfg.origin.replace(/\/+$/, '');
+  const urls = [`${origin}/`, `${origin}/sitemap.html`];
+  for (const g of cfg.fleetUrlCatalog || []) {
+    for (const p of g.pages || []) {
+      if (p.url) urls.push(p.url);
+    }
+  }
+  return urls.join('\n') + '\n';
+}
+
 function buildSitemapRootXml(cfg) {
   const origin = cfg.origin.replace(/\/+$/, '');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -1382,6 +1475,12 @@ function buildSitemapRootXml(cfg) {
     <lastmod>${escapeXml(cfg.lastUpdated)}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${escapeXml(`${origin}/sitemap.html`)}</loc>
+    <lastmod>${escapeXml(cfg.lastUpdated)}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
 `;
@@ -1659,12 +1758,14 @@ async function main() {
 
   const outputs = {
     'index.html': buildIndexHtml(cfg),
+    'sitemap.html': buildSitemapHtml(cfg),
     '404.html': build404Html(cfg),
     'robots.txt': buildRobotsTxt(cfg),
     'llms.txt': buildLlmsTxt(cfg),
     'llms-full.txt': buildLlmsFullTxt(cfg, indexMd, companyProfileMd),
     'sitemap.xml': buildSitemapXml(cfg),
     'sitemap-root.xml': buildSitemapRootXml(cfg),
+    'sitemap.txt': buildSitemapTxt(cfg),
     'feed.xml': buildFeedXml(cfg),
     'CITATION.cff': buildCitationCff(cfg),
     '.nojekyll': '',
